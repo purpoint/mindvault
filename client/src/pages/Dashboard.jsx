@@ -5,11 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import api from '../services/api'
 
 const aiTips = [
-  { icon: '🧠', title: 'RAG Architecture', desc: 'Retrieval-Augmented Generation grounds AI answers in your actual documents, eliminating hallucinations completely.' },
+  { icon: '🧠', title: 'RAG Architecture', desc: 'Retrieval-Augmented Generation grounds answers in your actual documents, eliminating hallucinations completely.' },
   { icon: '📐', title: 'Vector Embeddings', desc: 'Each chunk of your document becomes 384 numbers representing its semantic meaning in high-dimensional space.' },
   { icon: '🔍', title: 'Cosine Similarity', desc: 'MindVault finds relevant chunks by measuring the mathematical angle between your query vector and stored vectors.' },
   { icon: '✂️', title: 'Smart Chunking', desc: 'Documents split into 500-word overlapping chunks to preserve context at boundaries — no information lost.' },
-  { icon: '⚡', title: 'Groq Speed', desc: 'Groq runs Llama 3.1 on custom LPU hardware — delivering AI responses up to 10x faster than standard GPUs.' },
+  { icon: '⚡', title: 'Groq Speed', desc: 'Groq runs Llama 3.1 on custom LPU hardware — delivering responses up to 10x faster than standard GPUs.' },
   { icon: '🗄️', title: 'Pinecone Index', desc: 'Your vectors live in a distributed index optimized for millisecond-level similarity search across millions of vectors.' },
 ]
 
@@ -102,7 +102,7 @@ function Sidebar({ user, logout, navigate, docs }) {
                 </div>
               </div>
 
-              {/* AI Tips */}
+              {/* Search tips */}
               <div className="flex-1 glass-card p-4 overflow-hidden"
                 style={{ background: 'linear-gradient(135deg, rgba(124,58,237,0.07), rgba(56,189,248,0.03))' }}>
                 <p className="text-zinc-500 text-xs font-medium uppercase tracking-wider mb-3">Did you know?</p>
@@ -253,7 +253,7 @@ export default function Dashboard() {
                 <div className="w-12 h-12 rounded-2xl bg-violet-600/20 border border-violet-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">💬</div>
                 <div>
                   <p className="text-white font-semibold group-hover:text-violet-300 transition-colors">Ask MindVault</p>
-                  <p className="text-zinc-500 text-xs mt-0.5">Chat with your knowledge base using AI</p>
+                  <p className="text-zinc-500 text-xs mt-0.5">Chat with your knowledge base using retrieval</p>
                 </div>
               </div>
             </div>

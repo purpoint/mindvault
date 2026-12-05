@@ -2,8 +2,8 @@ import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 
 const features = [
-  { icon: '📄', title: 'Upload Any PDF', desc: 'Notes, research papers, textbooks — any PDF becomes part of your AI knowledge base instantly.' },
-  { icon: '🧠', title: 'Semantic Understanding', desc: 'AI embeddings understand meaning, not just keywords. Ask naturally and get intelligent answers.' },
+  { icon: '📄', title: 'Upload Any PDF', desc: 'Notes, research papers, textbooks — any PDF becomes part of your knowledge base instantly.' },
+  { icon: '🧠', title: 'Semantic Understanding', desc: 'Text embeddings understand meaning, not just keywords. Ask naturally and get intelligent answers.' },
   { icon: '⚡', title: 'RAG Architecture', desc: 'Retrieval-Augmented Generation finds relevant chunks and generates grounded, hallucination-free answers.' },
   { icon: '🔒', title: 'Your Data Only', desc: 'Every answer comes exclusively from your uploaded documents. Private, secure, and trustworthy.' },
   { icon: '📌', title: 'Source Citations', desc: 'Every response tells you exactly which document and section it came from. Full transparency.' },
@@ -66,7 +66,7 @@ export default function Landing() {
           </motion.div>
 
           <h1 className="text-5xl md:text-7xl font-display font-bold text-white leading-[1.1] mb-6 tracking-tight">
-            Your AI-Powered
+            Your Personal
             <span className="block gradient-text mt-2">Second Brain</span>
           </h1>
 
@@ -76,9 +76,9 @@ export default function Landing() {
 
           <div className="flex items-center justify-center gap-4">
             <motion.button whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('/register')}
+              onClick={() => navigate('/demo')}
               className="bg-violet-600 hover:bg-violet-500 text-white font-medium px-8 py-4 rounded-xl transition-all shadow-xl shadow-violet-500/30 text-lg">
-              Start building your vault →
+              Try the guest demo →
             </motion.button>
             <motion.button whileHover={{ scale: 1.02 }}
               onClick={() => navigate('/login')}
@@ -142,13 +142,13 @@ export default function Landing() {
       <section className="px-6 py-24 max-w-4xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
           <p className="text-violet-400 text-sm font-medium mb-2">HOW IT WORKS</p>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white">Three steps to your AI assistant</h2>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-white">Three steps to your document assistant</h2>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {[
             { step: '01', title: 'Upload PDFs', desc: 'Drag and drop any PDF. Text is extracted and cleaned automatically.', icon: '📤' },
-            { step: '02', title: 'AI Processes', desc: 'Documents are chunked, embedded into 384-dimensional vectors, and stored in Pinecone.', icon: '⚡' },
+            { step: '02', title: 'Index passages', desc: 'Documents are chunked, embedded into 384-dimensional vectors, and stored in Pinecone.', icon: '⚡' },
             { step: '03', title: 'Ask Anything', desc: 'Type a question. RAG retrieves relevant chunks and generates a grounded answer.', icon: '💬' },
           ].map((s, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }}
@@ -169,7 +169,7 @@ export default function Landing() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
           <p className="text-violet-400 text-sm font-medium mb-2">FEATURES</p>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-3">Built for real knowledge work</h2>
-          <p className="text-zinc-500 max-w-xl mx-auto">Production-grade AI architecture — not another chatbot wrapper.</p>
+          <p className="text-zinc-500 max-w-xl mx-auto">Search a single document or explore your whole library.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-4">
@@ -228,7 +228,7 @@ export default function Landing() {
               Ready to build your second brain?
             </h2>
             <p className="text-zinc-400 mb-8 max-w-md mx-auto">
-              Upload your first document and experience the power of AI-driven semantic search.
+              Upload your first document and experience the power of document-based semantic search.
             </p>
             <motion.button whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}
               onClick={() => navigate('/register')}
@@ -249,7 +249,7 @@ export default function Landing() {
           <p className="text-zinc-600 text-xs">
             Built with React • Node.js • Pinecone • Hugging Face • Groq
           </p>
-          <p className="text-zinc-700 text-xs">© 2026 Manan Patel</p>
+          <p className="text-zinc-700 text-xs">© 2026 Manan N. Ghodasara</p>
         </div>
       </footer>
     </div>

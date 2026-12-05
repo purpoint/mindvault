@@ -389,7 +389,7 @@ export default function Chat() {
             </motion.div>
             <div>
               <h1 className="text-white font-semibold text-sm">
-                {selectedDoc ? selectedDoc.originalName.replace('.pdf', '') : 'MindVault AI'}
+                {selectedDoc ? selectedDoc.originalName.replace('.pdf', '') : 'MindVault'}
               </h1>
               <p className="text-zinc-500 text-xs flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block" />

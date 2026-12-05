@@ -80,14 +80,14 @@ export default function Register() {
               transition={{ duration: 2, repeat: Infinity }} />
           </motion.div>
           <h1 className="text-3xl font-display font-bold gradient-text">MindVault</h1>
-          <p className="text-zinc-500 mt-1.5 text-sm">Your AI-powered second brain</p>
+          <p className="text-zinc-500 mt-1.5 text-sm">Your personal knowledge library</p>
         </div>
 
         <div className="rounded-2xl border border-white/8 p-8"
           style={{ background: 'rgba(255,255,255,0.03)', backdropFilter: 'blur(24px)' }}>
 
           <h2 className="text-xl font-semibold text-white mb-1">Create your account</h2>
-          <p className="text-zinc-500 text-sm mb-6">Start building your AI knowledge vault today</p>
+          <p className="text-zinc-500 text-sm mb-6">Start building your knowledge vault today</p>
 
           {error && (
             <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}

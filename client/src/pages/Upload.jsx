@@ -121,7 +121,7 @@ export default function Upload() {
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <h1 className="text-3xl font-display font-bold text-white mb-1">Knowledge Vault</h1>
-          <p className="text-zinc-500 text-sm">Upload PDFs to build your personal AI knowledge base</p>
+          <p className="text-zinc-500 text-sm">Upload PDFs to build your personal knowledge base</p>
         </motion.div>
 
         {/* Stats row */}

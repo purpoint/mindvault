@@ -112,7 +112,7 @@ export default function Login() {
               transition={{ duration: 2, repeat: Infinity }} />
           </motion.div>
           <h1 className="text-3xl font-display font-bold gradient-text">MindVault</h1>
-          <p className="text-zinc-500 mt-1.5 text-sm">Your AI-powered second brain</p>
+          <p className="text-zinc-500 mt-1.5 text-sm">Your personal knowledge library</p>
         </div>
 
         {/* Form card */}
