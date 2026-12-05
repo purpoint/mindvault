@@ -6,19 +6,22 @@ exports.queryKnowledge = async (req, res) => {
   try {
     const { question, documentId, chatId } = req.body
 
-    if (!question || question.trim().length === 0) {
+    if (typeof question !== 'string' || question.trim().length === 0) {
       return res.status(400).json({ message: 'Question is required' })
     }
 
     console.log(`\n💬 Query from user ${req.user.id}: "${question}"`)
 
-    const { answer, sources } = await runRAG(question, req.user.id, documentId || null)
-
-    // Save to chat history
     let chat
-    if (chatId) {
-      chat = await Chat.findById(chatId)
+    if (chatId !== undefined && chatId !== null) {
+      if (typeof chatId !== 'string' || !/^[0-9a-f]{24}$/i.test(chatId)) {
+        return res.status(400).json({ message: 'Invalid chat ID' })
+      }
+      chat = await Chat.findOne({ _id: chatId, userId: req.user.id })
+      if (!chat) return res.status(404).json({ message: 'Chat not found' })
     }
+
+    const { answer, sources } = await runRAG(question, req.user.id, documentId || null)
     if (!chat) {
       chat = await Chat.create({
         userId: req.user.id,

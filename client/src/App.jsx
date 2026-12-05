@@ -1,5 +1,4 @@
-import { Routes, Route, useNavigate } from 'react-router-dom'
-import { useAuth } from './context/AuthContext'
+import { Routes, Route } from 'react-router-dom'
 import GuestDemo from './pages/GuestDemo'
 import Landing from './pages/Landing'
 import Login from './pages/Login'

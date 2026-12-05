@@ -1,186 +1,60 @@
-# 🧠 MindVault — AI Personal Knowledge System
+# MindVault
 
-> Upload your PDFs. Ask anything. Get intelligent answers grounded in your own knowledge.
+Ask a question about a PDF and see the passages used to answer it.
 
-MindVault is a full-stack AI SaaS application that implements a complete **RAG (Retrieval-Augmented Generation)** pipeline. Upload documents, ask natural language questions, and receive AI-generated answers with source citations.
+**[Try the guest demo](https://mindvault-pink.vercel.app/demo)** · [Open your own vault](https://mindvault-pink.vercel.app/)
 
-![RAG](https://img.shields.io/badge/RAG-Architecture-violet?style=for-the-badge)
-![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react)
-![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=node.js)
-![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb)
-![Pinecone](https://img.shields.io/badge/Pinecone-Vector_DB-6C47FF?style=for-the-badge)
+## Try the workshop guide
 
----
+Open the guest demo and ask **What should I bring?** The answer quotes the equipment list and links to page 1 of the [sample PDF](client/public/samples/atlas-workshop.pdf). You can also ask about the schedule, lunch, or guest Wi-Fi. The demo searches a small set of prepared passages in your browser and needs no account or API key.
 
-## 🚀 Live Demo
+## How the signed-in workspace works
 
-Coming soon — deploying to Vercel + Render
+1. Upload a PDF. The Express server extracts text and attempts OCR when there is little embedded text.
+2. The server splits text into 500-word passages with a 50-word overlap. Transformers.js runs MiniLM locally and produces 384-dimensional embeddings, which are indexed in Pinecone.
+3. A question searches the signed-in user's library or one selected document. MindVault retrieves up to five passages and filters weak matches before sending context to Groq.
+4. The chat shows source references and saves the exchange in MongoDB. When no passage meets the relevance threshold, the app reports that it could not find an answer.
 
----
+## Run the guest demo locally
 
-## 🎯 What This Project Does
+Use Node.js 22.12 or later and npm. From the repository root:
 
-Modern users store knowledge across fragmented sources — PDFs, notes, research papers. Traditional search relies on keywords, making retrieval inefficient and unintelligent.
-
-**MindVault solves this** by creating a semantic AI knowledge assistant that:
-- Understands meaning, not just keywords
-- Retrieves contextually relevant information
-- Generates grounded answers from YOUR documents
-- Cites exactly which document the answer came from
-
----
-
-## 🏗️ Architecture
-
-Upload PDF → Extract Text → Chunk (500w, 50 overlap) → Embed (HuggingFace)
-↓
-Pinecone Vector DB (384-dim cosine similarity index)
-↓
-User Query → Embed Query → Similarity Search → Retrieve Top-K Chunks
-↓
-RAG Prompt → Groq LLM (Llama 3.1) → Grounded Answer + Source Citations
-
----
-
-## ⚙️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | React 18 + Vite + Tailwind CSS + Framer Motion |
-| Backend | Node.js + Express.js |
-| Database | MongoDB Atlas |
-| Vector Database | Pinecone (384-dim, cosine similarity) |
-| Embeddings | Hugging Face (sentence-transformers/all-MiniLM-L6-v2) |
-| LLM | Groq API (Llama 3.1 8B Instant) |
-| Auth | JWT + bcrypt |
-| PDF Processing | pdf-parse + Tesseract.js (OCR) |
-| Security | express-rate-limit |
-
----
-
-## ✨ Features
-
-- 🔐 **JWT Authentication** — Secure register/login with bcrypt password hashing
-- 📤 **PDF Upload** — Drag-and-drop with upload progress bar
-- 🔄 **Auto Processing** — PDF text extraction → chunking → embedding → vector storage
-- 🧠 **Semantic Search** — Cosine similarity search across your knowledge base
-- 💬 **AI Chat** — RAG-powered answers grounded in your documents
-- 📄 **Document Selector** — Focus chat on specific documents or search all
-- 📌 **Source Citations** — Every answer shows which document it came from
-- 💾 **Chat History** — Conversations saved to MongoDB
-- 🛡️ **Rate Limiting** — 10 AI queries/min to prevent abuse
-- 🎨 **Premium UI** — Dark theme, glassmorphism, Framer Motion animations
-- 📸 **OCR Support** — Scanned PDFs processed with Tesseract.js
-
----
-
-## 🧠 Key AI Concepts Implemented
-
-**Retrieval-Augmented Generation (RAG)**
-Instead of relying on LLM memory (which causes hallucinations), MindVault retrieves relevant chunks from your documents and injects them into the prompt as context.
-
-**Vector Embeddings**
-Each text chunk is converted into a 384-dimensional vector using sentence-transformers. Similar meanings produce mathematically similar vectors.
-
-**Cosine Similarity Search**
-Pinecone finds the most relevant chunks by measuring the angle between the query vector and stored document vectors.
-
-**Smart Chunking**
-Documents split into 500-word chunks with 50-word overlap, ensuring no context is lost at boundaries.
-
----
-
-## 📁 Project Structure
-
-mindvault/
-├── client/                 # React frontend
-│   └── src/
-│       ├── components/     # Reusable UI components
-│       ├── pages/          # Route pages
-│       ├── context/        # Auth context
-│       ├── services/       # API calls
-│       └── hooks/          # Custom hooks
-└── server/                 # Node.js backend
-├── routes/             # API routes
-├── controllers/        # Business logic
-├── services/           # PDF parsing, chunking, embeddings, Pinecone
-├── ai/                 # RAG pipeline + prompt builder
-├── models/             # MongoDB schemas
-└── middleware/         # Auth + upload + rate limiting
-
----
-
-## 🏃 Running Locally
-
-### Prerequisites
-- Node.js 18+
-- MongoDB Atlas account (free)
-- Pinecone account (free)
-- Hugging Face account (free)
-- Groq account (free)
-
-### Setup
-
-```bash
-# Clone the repo
-git clone https://github.com/purpoint/mindvault.git
-cd mindvault
-
-# Install frontend dependencies
-cd client && npm install
-
-# Install backend dependencies
-cd ../server && npm install
+```sh
+cd client
+npm ci
+npm run dev
 ```
 
-### Environment Variables
+Open [the local guest demo](http://localhost:5173/demo). Run `npm run build` in the same directory to produce the frontend bundle.
 
-Create `server/.env`:
+## Run the upload and chat service
 
-PORT=8000
-MONGO_URI=your_mongodb_atlas_uri
-JWT_SECRET=your_secret_key
-HF_API_KEY=your_huggingface_key
-GROQ_API_KEY=your_groq_key
-PINECONE_API_KEY=your_pinecone_key
-PINECONE_INDEX=mindvault
+Use a MongoDB database, a 384-dimensional cosine index in Pinecone, and a Groq API key. The embedding model downloads on first use.
 
-Create `client/.env`:
+Create `server/.env` with your own values:
 
-VITE_API_URL=http://localhost:8000
-
-### Run
-
-```bash
-# Terminal 1 — Frontend
-cd client && npm run dev
-
-# Terminal 2 — Backend
-cd server && npm run dev
+```dotenv
+PORT=5000
+MONGO_URI=
+JWT_SECRET=
+PINECONE_API_KEY=
+PINECONE_INDEX=
+GROQ_API_KEY=
 ```
 
-Open `http://localhost:5173`
+Set `VITE_API_URL=http://localhost:5000` in `client/.env` and restart the frontend. In a second terminal, from the repository root:
 
----
+```sh
+cd server
+npm ci
+npm run dev
+```
 
-## 💡 Interview Talking Points
+## Project layout
 
-| Question | Answer |
-|---|---|
-| What is RAG? | Retrieve relevant chunks from documents, inject as context, generate grounded answers |
-| Why Pinecone over MongoDB? | MongoDB does keyword match; Pinecone does cosine similarity on vectors — finds meaning |
-| Why chunk documents? | LLMs have token limits; smaller chunks = precise retrieval; overlap = no context loss |
-| What is cosine similarity? | Measures angle between vectors — 1.0 = identical meaning, 0 = unrelated |
-| How do you prevent hallucination? | RAG grounds answers in retrieved chunks; prompt says only use this context |
-| Why Groq? | Groq is faster and free; RAG context does the heavy lifting, not raw LLM knowledge |
+- `client/src/pages/` contains the guest guide, library, upload flow, and chat interface.
+- `server/services/` handles PDF extraction, chunking, embedding, and vector storage.
+- `server/ai/` handles passage selection and answer generation.
+- `server/controllers/` and `server/routes/` expose the authentication, document, and conversation endpoints.
 
----
-
-## 👨‍💻 Built By
-
-**Manan Ghodasara** — JSS Academy of Technical Education, Bengaluru
-
----
-
-*Built with React, Node.js, Pinecone, Hugging Face and Groq*
-
+Built by Manan N. Ghodasara.
