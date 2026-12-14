@@ -68,12 +68,14 @@ async function limited(promise, deadline) {
   finally { clearTimeout(timer) }
 }
 async function ocrImage(filePath, worker, deadline) {
-  const result = await limited(worker.recognize(filePath),deadline)
+  const result = await limited(worker.recognize(filePath, {}, {blocks:true}),deadline)
   const data = result.data
-  const regions = (data.words || []).filter(w => clean(w.text)).map(w => ({
+  const words=data.words || (data.blocks || []).flatMap(b=>(b.paragraphs || []).flatMap(p=>(p.lines || []).flatMap(l=>l.words || [])))
+  const regions = words.filter(w => clean(w.text)).map(w => ({
     text: clean(w.text), bbox: w.bbox ? { x0:w.bbox.x0, y0:w.bbox.y0, x1:w.bbox.x1, y1:w.bbox.y1 } : null
   }))
-  return { text: clean(data.text), regions }
+  const rows=require('./layout.service').groupWords(regions)
+  return { text: rows.length?rows.map(r=>r.text).join('\n'):clean(data.text), regions }
 }
 
 async function extractDocument(filePath, options = {}) {
@@ -196,6 +198,7 @@ function extractFields(type, pages) {
       break
     }
   }
+  if(type==='receipt'){const amounts=require('./receipt.service').receiptAmounts(pages);Object.assign(result,amounts.values);Object.assign(evidence,amounts.evidence);warnings.push(...amounts.warnings)}
   if (type === 'invoice' && result.subtotal != null && result.tax != null && result.totalAmount != null && Math.abs(result.subtotal + result.tax - result.totalAmount) > 0.02) warnings.push('Subtotal plus tax does not match total amount')
   warnings.push(...validateFields(type,result))
   const {lineItems,warnings:tableWarnings}=require('./tables.service').extractTables(pages)

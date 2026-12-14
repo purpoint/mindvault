@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T13:46:40.209Z",
+  "generatedAt": "2026-12-14T14:32:16.773Z",
   "dataset": "Three synthetic raster paths derived from the same invoice image; not independent documents",
   "results": [
     {
@@ -8,7 +8,7 @@
       "method": "ocr",
       "cer": 0,
       "wer": 0,
-      "latencyMs": 187.77095799999998,
+      "latencyMs": 200.828792,
       "expectedCharacters": 43,
       "expectedWords": 6,
       "error": null
@@ -19,7 +19,7 @@
       "method": "ocr",
       "cer": 0,
       "wer": 0,
-      "latencyMs": 304.456042,
+      "latencyMs": 345.024041,
       "expectedCharacters": 43,
       "expectedWords": 6,
       "error": null
@@ -30,7 +30,7 @@
       "method": "ocr",
       "cer": 0,
       "wer": 0,
-      "latencyMs": 280.907334,
+      "latencyMs": 279.611667,
       "expectedCharacters": 43,
       "expectedWords": 6,
       "error": null

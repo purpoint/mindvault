@@ -1,18 +1,15 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto')
-const {extractFields}=require('../server/services/intelligence.service')
-const file=path.join(__dirname,'public/cord-test-10.json'),bytes=fs.readFileSync(file),samples=JSON.parse(bytes)
-// Reconstruct reading order using annotation geometry only; semantic labels are used solely as truth.
-const rows=samples.map(({id,annotation:a})=>{
- const lines=a.valid_line.map(l=>({text:l.words.map(w=>w.text).join(' '),y:Math.min(...l.words.map(w=>w.quad.y1)),x:Math.min(...l.words.map(w=>w.quad.x1))})).sort((a,b)=>a.y-b.y||a.x-b.x)
- const text=lines.map(l=>l.text).join('\n'),actual=extractFields('receipt',[{number:1,text,method:'native'}]).fields
- const total=a.gt_parse.total?.total_price, tax=a.gt_parse.sub_total?.tax_price
- // Indonesian separators: dots group thousands and commas separate decimals.
- const number=v=>v==null?null:Number(String(v).replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'))
- const truth={total:number(total),tax:number(tax)}
- return {id,truth,predicted:{total:actual.total,tax:actual.tax},correct:Object.keys(truth).filter(k=>truth[k]===actual[k]).length,comparisons:2}
-})
-const report={dataset:'CORD v2',license:'CC BY 4.0',source:'https://huggingface.co/datasets/naver-clova-ix/cord-v2',subset:'test rows 0–9, fixed before evaluation; no tuning',sha256:crypto.createHash('sha256').update(bytes).digest('hex'),method:'Deterministic receipt extractor on annotated text, oracle receipt type; OCR unmeasured',documents:rows.length,fieldComparisons:rows.length*2,fieldAccuracy:rows.reduce((s,r)=>s+r.correct,0)/(rows.length*2),rows}
-fs.writeFileSync(path.join(__dirname,'public-results.json'),JSON.stringify(report,null,2)+'\n')
-fs.writeFileSync(path.join(__dirname,'../client/src/data/public-results.json'),JSON.stringify(report,null,2)+'\n')
-fs.writeFileSync(path.join(__dirname,'PUBLIC_RESULTS.md'),`# Public CORD extraction benchmark\n\nCORD v2 test rows 0–9, fixed subset, CC BY 4.0. Credit: NAVER Clova and Park et al., CORD: A Consolidated Receipt Dataset for Post-OCR Parsing. [Source](${report.source}).\n\n${report.documents} receipts; ${report.fieldComparisons} total/tax comparisons; exact normalized numeric accuracy ${report.fieldAccuracy}. Receipt type is supplied. Annotated text is reconstructed using geometry without semantic labels; semantic labels provide the reference. Indonesian monetary normalization applies to reference values only. No parameters were tuned on these cases. OCR, classification, other fields and table accuracy are unmeasured. These results are separate from synthetic results.\n\nFailures and per-field predictions are retained in public-results.json. Snapshot SHA256: ${report.sha256}.\n`)
-console.log(JSON.stringify({documents:report.documents,comparisons:report.fieldComparisons,accuracy:report.fieldAccuracy}))
+const {evaluate,metrics}=require('./receipt-benchmark')
+const manifest=require('./public/split-manifest.json')
+for(const [file,hash] of Object.entries(manifest.inferenceHashes))if(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'..',file))).digest('hex')!==hash)throw new Error('Inference changed after held-out freeze: '+file)
+const report={dataset:'CORD v2',license:'CC BY 4.0',source:'https://huggingface.co/datasets/naver-clova-ix/cord-v2',method:'Annotated words/quadrilaterals; oracle receipt type; total/tax only; OCR recognition unmeasured',manifest,partitions:{}}
+for(const [split,file] of [['development','cord-dev-50.json'],['heldOut','cord-heldout-50.json']]){
+ const bytes=fs.readFileSync(path.join(__dirname,'public',file)),rows=evaluate(JSON.parse(bytes))
+ report.partitions[split]={sha256:crypto.createHash('sha256').update(bytes).digest('hex'),baseline:metrics(rows,'baseline'),improved:metrics(rows,'predicted'),rows}
+}
+report.documents=100;report.fieldComparisons=200;report.fieldAccuracy=report.partitions.heldOut.improved.accuracy
+const serialized=JSON.stringify(report,null,2)+'\n';fs.writeFileSync(path.join(__dirname,'public-results.json'),serialized)
+// The browser receives aggregates only; public annotation text stays out of its bundle.
+fs.writeFileSync(path.join(__dirname,'../client/src/data/public-results.json'),JSON.stringify({...report,manifest:undefined,partitions:Object.fromEntries(Object.entries(report.partitions).map(([k,v])=>[k,{baseline:v.baseline,improved:v.improved}]))},null,2)+'\n')
+fs.writeFileSync(path.join(__dirname,'PUBLIC_RESULTS.md'),`# Public CORD extraction evaluation\n\nCORD v2, CC BY 4.0. Credit NAVER Clova and Park et al., CORD: A Consolidated Receipt Dataset for Post-OCR Parsing. [Source](${report.source}).\n\nDevelopment: validation indices 0–49. Held out: test indices 10–59. Previously inspected test indices 0–9 are excluded. Inference files were hashed before downloading held-out annotations; the evaluator refuses changed code. No tuning on held-out outcomes.\n\nBoth methods receive identical text reconstructed from annotated word geometry, with median quadrilateral slope correction. Receipt type is supplied. The frozen 4cd329d baseline and improved extractor are measured against the same corrected references: three-digit separators group thousands, two-digit suffixes denote decimals. The old 35% result used a faulty reference currency normalization and is superseded.\n\n| Partition | Documents | Field comparisons | Baseline accuracy | Improved accuracy | Improved precision | Recall | F1 |\n|---|---:|---:|---:|---:|---:|---:|---:|\n${Object.entries(report.partitions).map(([k,p])=>`| ${k} | ${p.improved.documents} | ${p.improved.comparisons} | ${p.baseline.accuracy.toFixed(3)} | ${p.improved.accuracy.toFixed(3)} | ${p.improved.precision.toFixed(3)} | ${p.improved.recall.toFixed(3)} | ${p.improved.f1.toFixed(3)} |`).join('\n')}\n\nExact numeric total/tax comparisons include missing-field nulls. Precision counts correct present values / all predicted present values; recall counts correct present values / reference present values. Predictions, failures, missing-field denominators and snapshot hashes are in public-results.json. Annotation geometry is oracle input; these scores do not measure OCR, classification, merchant/date extraction or public receipt tables. Synthetic OCR tables are evaluated separately. Small fixed subsets and annotation quality limit generalization.\n`)
+console.log(Object.fromEntries(Object.entries(report.partitions).map(([k,v])=>[k,{baseline:v.baseline.accuracy,improved:v.improved.accuracy}])))

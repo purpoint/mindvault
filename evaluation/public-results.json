@@ -2,142 +2,2565 @@
   "dataset": "CORD v2",
   "license": "CC BY 4.0",
   "source": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
-  "subset": "test rows 0–9, fixed before evaluation; no tuning",
-  "sha256": "e7a051610703bb831e031097aeeae79c9404b15eafe8e17fdb2c5f38025edc8e",
-  "method": "Deterministic receipt extractor on annotated text, oracle receipt type; OCR unmeasured",
-  "documents": 10,
-  "fieldComparisons": 20,
-  "fieldAccuracy": 0.35,
-  "rows": [
-    {
-      "id": 0,
-      "truth": {
-        "total": 60000,
-        "tax": 5455
-      },
-      "predicted": {
-        "total": 60,
-        "tax": 5.455
-      },
-      "correct": 0,
-      "comparisons": 2
+  "method": "Annotated words/quadrilaterals; oracle receipt type; total/tax only; OCR recognition unmeasured",
+  "manifest": {
+    "dataset": "CORD v2",
+    "development": {
+      "split": "validation",
+      "offset": 0,
+      "length": 50
     },
-    {
-      "id": 1,
-      "truth": {
-        "total": 91000,
-        "tax": null
-      },
-      "predicted": {
-        "total": 91000,
-        "tax": null
-      },
-      "correct": 2,
-      "comparisons": 2
+    "heldOut": {
+      "split": "test",
+      "offset": 10,
+      "length": 50
     },
-    {
-      "id": 2,
-      "truth": {
-        "total": 28,
-        "tax": null
-      },
-      "predicted": {
-        "total": 28000,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
-    },
-    {
-      "id": 3,
-      "truth": {
-        "total": 11,
-        "tax": null
-      },
-      "predicted": {
-        "total": 11000,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
-    },
-    {
-      "id": 4,
-      "truth": {
-        "total": 174.6,
-        "tax": null
-      },
-      "predicted": {
-        "total": 174600,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
-    },
-    {
-      "id": 5,
-      "truth": {
-        "total": 31000,
-        "tax": 2818
-      },
-      "predicted": {
-        "total": 31,
-        "tax": null
-      },
-      "correct": 0,
-      "comparisons": 2
-    },
-    {
-      "id": 6,
-      "truth": {
-        "total": 46,
-        "tax": null
-      },
-      "predicted": {
-        "total": 46000,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
-    },
-    {
-      "id": 7,
-      "truth": {
-        "total": 111,
-        "tax": 10.091
-      },
-      "predicted": {
-        "total": 111000,
-        "tax": null
-      },
-      "correct": 0,
-      "comparisons": 2
-    },
-    {
-      "id": 8,
-      "truth": {
-        "total": 50,
-        "tax": 4.545
-      },
-      "predicted": {
-        "total": 45455,
-        "tax": null
-      },
-      "correct": 0,
-      "comparisons": 2
-    },
-    {
-      "id": 9,
-      "truth": {
-        "total": null,
-        "tax": null
-      },
-      "predicted": {
-        "total": 36000,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
+    "excluded": "Test indices 0–9 were previously inspected and are excluded from the expanded evaluation.",
+    "frozenBeforeHeldOutDownload": "2026-12-14T14:29:05.636Z",
+    "inferenceHashes": {
+      "server/services/receipt.service.js": "495b281354d89f4eee921253033fb93a1e51af18cb75333c86b6566e183620f8",
+      "server/services/money.service.js": "59974e2c62dac850bd6e5f1d4f14dbe8596e4ee4824f4fe864d93175d40ff21c",
+      "server/services/layout.service.js": "2e64c64cb6b7e75e19ad01286c25a8830b0e0c328fdfa898c91dc90bb82c509d",
+      "server/services/tables.service.js": "4bc1fdab7bbd1c6542cb897eddc8eb96490e03afedb7b17b553fc15ed3a2f53b",
+      "evaluation/receipt-benchmark.js": "8515d91df467aa5a1845e02975609cae60e19cc0fb645b52833b047fa4f25066"
     }
-  ]
+  },
+  "partitions": {
+    "development": {
+      "sha256": "493d74e241e7f73b0af87e57f33d59997d57f2d36876a6fe4700ed0ecf638e44",
+      "baseline": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.61,
+        "precision": 0.7,
+        "recall": 0.4794520547945205,
+        "f1": 0.5691056910569106,
+        "missingComparisons": 27,
+        "missingCorrect": 26,
+        "evidencePresent": 0,
+        "evidenceDenominator": 0
+      },
+      "improved": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.99,
+        "precision": 1,
+        "recall": 0.9863013698630136,
+        "f1": 0.993103448275862,
+        "missingComparisons": 27,
+        "missingCorrect": 27,
+        "evidencePresent": 72,
+        "evidenceDenominator": 72
+      },
+      "rows": [
+        {
+          "id": 0,
+          "truth": {
+            "total": 45500,
+            "tax": null
+          },
+          "baseline": {
+            "total": 45500,
+            "tax": null
+          },
+          "predicted": {
+            "total": 45500,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 45,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 1,
+          "truth": {
+            "total": 23000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 23,
+            "tax": null
+          },
+          "predicted": {
+            "total": 23000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 23.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 2,
+          "truth": {
+            "total": 20000,
+            "tax": 1818
+          },
+          "baseline": {
+            "total": 20000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 20000,
+            "tax": 1818
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total: 20,000",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1: 1,818",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 3,
+          "truth": {
+            "total": 28000,
+            "tax": 0
+          },
+          "baseline": {
+            "total": 28000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 28000,
+            "tax": 0
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total: 28,000",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1: 0",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 4,
+          "truth": {
+            "total": 41000,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": 41000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total. 50.000 41,000",
+              "bbox": null
+            }
+          },
+          "warnings": [
+            "Invalid total on page 1"
+          ]
+        },
+        {
+          "id": 5,
+          "truth": {
+            "total": 8000,
+            "tax": 727
+          },
+          "baseline": {
+            "total": 8000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 8000,
+            "tax": 727
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 8,000",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "TAX AMT 727",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 6,
+          "truth": {
+            "total": 123000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 123000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 123000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 123,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 7,
+          "truth": {
+            "total": 59500,
+            "tax": 5409
+          },
+          "baseline": {
+            "total": 59500,
+            "tax": null
+          },
+          "predicted": {
+            "total": 59500,
+            "tax": 5409
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total: 59,500",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1: 5,409",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 8,
+          "truth": {
+            "total": 11700,
+            "tax": null
+          },
+          "baseline": {
+            "total": 11700,
+            "tax": null
+          },
+          "predicted": {
+            "total": 11700,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 11,700",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 9,
+          "truth": {
+            "total": 20000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 20000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 20000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 20,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 10,
+          "truth": {
+            "total": 60000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 60,
+            "tax": null
+          },
+          "predicted": {
+            "total": 60000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 60.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 11,
+          "truth": {
+            "total": 89100,
+            "tax": 8100
+          },
+          "baseline": {
+            "total": 89.1,
+            "tax": null
+          },
+          "predicted": {
+            "total": 89100,
+            "tax": 8100
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 89.100",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB 1 10% 8.100",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 12,
+          "truth": {
+            "total": 72000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 72,
+            "tax": null
+          },
+          "predicted": {
+            "total": 72000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 72.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 13,
+          "truth": {
+            "total": 45500,
+            "tax": 4136
+          },
+          "baseline": {
+            "total": 45500,
+            "tax": 4136
+          },
+          "predicted": {
+            "total": 45500,
+            "tax": 4136
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "Tax 4,136",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "Total 45,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 14,
+          "truth": {
+            "total": 39600,
+            "tax": 3600
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": 39600,
+            "tax": 3600
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total Rp 39.600",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "Tax (10.0%) Rp 3.600",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 15,
+          "truth": {
+            "total": 59400,
+            "tax": 5400
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": 59400,
+            "tax": 5400
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total Rp 59.400",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "Tax (10.0%) Rp 5.400",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 16,
+          "truth": {
+            "total": 20000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 20000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 20000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 20,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 17,
+          "truth": {
+            "total": 20000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 20000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 20000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "GRAND TOTAL 20,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 18,
+          "truth": {
+            "total": 25000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 25000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 25000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "2 TOTAL 25,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 19,
+          "truth": {
+            "total": 42500,
+            "tax": null
+          },
+          "baseline": {
+            "total": 42500,
+            "tax": null
+          },
+          "predicted": {
+            "total": 42500,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 42,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 20,
+          "truth": {
+            "total": 16500,
+            "tax": 1500
+          },
+          "baseline": {
+            "total": 16500,
+            "tax": null
+          },
+          "predicted": {
+            "total": 16500,
+            "tax": 1500
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 16,500",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 10% 1,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 21,
+          "truth": {
+            "total": 224908,
+            "tax": 20446
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": 224908,
+            "tax": 20446
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL: Rp 224,908",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "TAX Rp 20,446",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 22,
+          "truth": {
+            "total": 308000,
+            "tax": 28000
+          },
+          "baseline": {
+            "total": 308000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 308000,
+            "tax": 28000
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 308,000",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 28,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 23,
+          "truth": {
+            "total": 20000,
+            "tax": 1818
+          },
+          "baseline": {
+            "total": 20,
+            "tax": null
+          },
+          "predicted": {
+            "total": 20000,
+            "tax": 1818
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "1 Total 20.000",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PAJAK 10% 1,818",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 24,
+          "truth": {
+            "total": 80500,
+            "tax": null
+          },
+          "baseline": {
+            "total": 80500,
+            "tax": null
+          },
+          "predicted": {
+            "total": 80500,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 80,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 25,
+          "truth": {
+            "total": 207900,
+            "tax": 18900
+          },
+          "baseline": {
+            "total": 207900,
+            "tax": null
+          },
+          "predicted": {
+            "total": 207900,
+            "tax": 18900
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 207,900",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "Pb 1 18,900",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 26,
+          "truth": {
+            "total": 35000,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": 35000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total Rp. 35.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 27,
+          "truth": {
+            "total": 17999,
+            "tax": 1636
+          },
+          "baseline": {
+            "total": 16363,
+            "tax": null
+          },
+          "predicted": {
+            "total": 17999,
+            "tax": 1636
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Grand Total 17,999",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "Pajak Resto 1,636",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 28,
+          "truth": {
+            "total": 22000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 22000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 22000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "2 TOTAL 22,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 29,
+          "truth": {
+            "total": null,
+            "tax": null
+          },
+          "baseline": {
+            "total": 30000,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total\n30000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 30,
+          "truth": {
+            "total": 21000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 21000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 21000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 21,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 31,
+          "truth": {
+            "total": 24000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 24000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 24000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 24,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 32,
+          "truth": {
+            "total": 6000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 6,
+            "tax": null
+          },
+          "predicted": {
+            "total": 6000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 6.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 33,
+          "truth": {
+            "total": 57500,
+            "tax": null
+          },
+          "baseline": {
+            "total": 57500,
+            "tax": null
+          },
+          "predicted": {
+            "total": 57500,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 57,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 34,
+          "truth": {
+            "total": 283338,
+            "tax": 25758
+          },
+          "baseline": {
+            "total": 283338,
+            "tax": null
+          },
+          "predicted": {
+            "total": 283338,
+            "tax": 25758
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 283,338",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 10% 25,758",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 35,
+          "truth": {
+            "total": 304326,
+            "tax": 27666
+          },
+          "baseline": {
+            "total": 304326,
+            "tax": null
+          },
+          "predicted": {
+            "total": 304326,
+            "tax": 27666
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 304,326",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 10% 27,666",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 36,
+          "truth": {
+            "total": 18999,
+            "tax": 1727
+          },
+          "baseline": {
+            "total": 18999,
+            "tax": null
+          },
+          "predicted": {
+            "total": 18999,
+            "tax": 1727
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total: 18,999",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1: 1,727",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 37,
+          "truth": {
+            "total": 70000,
+            "tax": 6364
+          },
+          "baseline": {
+            "total": 70000,
+            "tax": 6364
+          },
+          "predicted": {
+            "total": 70000,
+            "tax": 6364
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "PB1-TAX Tax 6,364",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "For Here Total 70,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 38,
+          "truth": {
+            "total": 20000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 20000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 20000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 20,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 39,
+          "truth": {
+            "total": 97900,
+            "tax": 8900
+          },
+          "baseline": {
+            "total": 97900,
+            "tax": 10
+          },
+          "predicted": {
+            "total": 97900,
+            "tax": 8900
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "TAX 10% 8,900",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "TOTAL 97,900",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 40,
+          "truth": {
+            "total": 379500,
+            "tax": 34500
+          },
+          "baseline": {
+            "total": 345000,
+            "tax": 34500
+          },
+          "predicted": {
+            "total": 379500,
+            "tax": 34500
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "Tax 34,500",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "TOTAL 379,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 41,
+          "truth": {
+            "total": 2352460,
+            "tax": 212460
+          },
+          "baseline": {
+            "total": 2000000,
+            "tax": 212460
+          },
+          "predicted": {
+            "total": null,
+            "tax": 212460
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "Tax 212,460",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "Total 2,000,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 42,
+          "truth": {
+            "total": 53000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 53000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 53000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "GRAND TOTAL 53,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 43,
+          "truth": {
+            "total": 278000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 278,
+            "tax": null
+          },
+          "predicted": {
+            "total": 278000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 278.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 44,
+          "truth": {
+            "total": 17999,
+            "tax": 1636
+          },
+          "baseline": {
+            "total": 16.363,
+            "tax": null
+          },
+          "predicted": {
+            "total": 17999,
+            "tax": 1636
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Grand Total 17,999",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "Pajak Resto 1,636",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 45,
+          "truth": {
+            "total": 287760,
+            "tax": 26160
+          },
+          "baseline": {
+            "total": 287760,
+            "tax": null
+          },
+          "predicted": {
+            "total": 287760,
+            "tax": 26160
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 287,760",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 26,160",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 46,
+          "truth": {
+            "total": 22000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 22000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 22000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "1 TOTAL 22,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 47,
+          "truth": {
+            "total": 42000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 42000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 42000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 42,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 48,
+          "truth": {
+            "total": 61500,
+            "tax": 5592
+          },
+          "baseline": {
+            "total": 55908,
+            "tax": null
+          },
+          "predicted": {
+            "total": 61500,
+            "tax": 5592
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 61,500",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "P.Rest 10 % 5,592",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 49,
+          "truth": {
+            "total": null,
+            "tax": 7400
+          },
+          "baseline": {
+            "total": null,
+            "tax": 7.4
+          },
+          "predicted": {
+            "total": null,
+            "tax": 7400
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "TAX 7.400",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        }
+      ]
+    },
+    "heldOut": {
+      "sha256": "f7cf5f3e52eed6f61c08f04da6311def870c258bf747b5966f60428ae8577921",
+      "baseline": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.58,
+        "precision": 0.6222222222222222,
+        "recall": 0.4057971014492754,
+        "f1": 0.49122807017543857,
+        "missingComparisons": 31,
+        "missingCorrect": 30,
+        "evidencePresent": 0,
+        "evidenceDenominator": 0
+      },
+      "improved": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.85,
+        "precision": 0.9649122807017544,
+        "recall": 0.7971014492753623,
+        "f1": 0.873015873015873,
+        "missingComparisons": 31,
+        "missingCorrect": 30,
+        "evidencePresent": 57,
+        "evidenceDenominator": 57
+      },
+      "rows": [
+        {
+          "id": 10,
+          "truth": {
+            "total": 17000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 17000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 17000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "GRAND TOTAL 17,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 11,
+          "truth": {
+            "total": 230000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 230000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 230000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 230,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 12,
+          "truth": {
+            "total": 120000,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {},
+          "warnings": [
+            "Conflicting total amounts; review required"
+          ]
+        },
+        {
+          "id": 13,
+          "truth": {
+            "total": 51300,
+            "tax": 4664
+          },
+          "baseline": {
+            "total": 46.636,
+            "tax": 10
+          },
+          "predicted": {
+            "total": null,
+            "tax": 4664
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "TAX 10.00 % 4.664",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "TOTAL 46.636",
+              "bbox": null
+            }
+          },
+          "warnings": [
+            "Conflicting total amounts; review required"
+          ]
+        },
+        {
+          "id": 14,
+          "truth": {
+            "total": 281435,
+            "tax": 25585
+          },
+          "baseline": {
+            "total": 281435,
+            "tax": null
+          },
+          "predicted": {
+            "total": 281435,
+            "tax": 25585
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 281,435",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 25,585",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 15,
+          "truth": {
+            "total": 63000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 63,
+            "tax": null
+          },
+          "predicted": {
+            "total": 63000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 63.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 16,
+          "truth": {
+            "total": 70000,
+            "tax": 6364
+          },
+          "baseline": {
+            "total": 63636,
+            "tax": null
+          },
+          "predicted": {
+            "total": 70000,
+            "tax": 6364
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 70,000",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 (10%) 6,364",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 17,
+          "truth": {
+            "total": 91000,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": 91000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL Rp. 91,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 18,
+          "truth": {
+            "total": 156000,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {},
+          "warnings": []
+        },
+        {
+          "id": 19,
+          "truth": {
+            "total": 176000,
+            "tax": 16000
+          },
+          "baseline": {
+            "total": null,
+            "tax": 16000
+          },
+          "predicted": {
+            "total": 176000,
+            "tax": 16000
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "TAX 16000",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "AMOUNT DUE 176000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 20,
+          "truth": {
+            "total": 377859,
+            "tax": 34351
+          },
+          "baseline": {
+            "total": 377859,
+            "tax": null
+          },
+          "predicted": {
+            "total": 377859,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 377,859",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 21,
+          "truth": {
+            "total": 38000,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {},
+          "warnings": []
+        },
+        {
+          "id": 22,
+          "truth": {
+            "total": 40000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 40000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 40000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 40,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 23,
+          "truth": {
+            "total": 63000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 63000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 63000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 63,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 24,
+          "truth": {
+            "total": 118000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 0,
+            "tax": null
+          },
+          "predicted": {
+            "total": 118000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total, Rp.118.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 25,
+          "truth": {
+            "total": 43000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 43000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 43000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 43,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 26,
+          "truth": {
+            "total": 138000,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": 138000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total Rp 138.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 27,
+          "truth": {
+            "total": 61600,
+            "tax": 5600
+          },
+          "baseline": {
+            "total": 61600,
+            "tax": 10
+          },
+          "predicted": {
+            "total": 61600,
+            "tax": 5600
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "TAX 10% 5,600",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "TOTAL 61,600",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 28,
+          "truth": {
+            "total": 426195,
+            "tax": 38745
+          },
+          "baseline": {
+            "total": 369000,
+            "tax": 38745
+          },
+          "predicted": {
+            "total": 426195,
+            "tax": 38745
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "VAT 38,745",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "TOTAL 426,195",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 29,
+          "truth": {
+            "total": 145900,
+            "tax": 13264
+          },
+          "baseline": {
+            "total": 132636,
+            "tax": 13264
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "TAX 13,264",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "TOTAL 132,636",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 30,
+          "truth": {
+            "total": 31500,
+            "tax": 2864
+          },
+          "baseline": {
+            "total": 31500,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": 2864
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 31,500",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 (10%) 2,864",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 31,
+          "truth": {
+            "total": 113886,
+            "tax": 18126
+          },
+          "baseline": {
+            "total": 113886,
+            "tax": null
+          },
+          "predicted": {
+            "total": 113886,
+            "tax": 18126
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 113,886",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 10% 18,126",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 32,
+          "truth": {
+            "total": 24000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 24,
+            "tax": null
+          },
+          "predicted": {
+            "total": 24000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "GRANDTOTAL 24.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 33,
+          "truth": {
+            "total": 148127,
+            "tax": 19557
+          },
+          "baseline": {
+            "total": 148127,
+            "tax": null
+          },
+          "predicted": {
+            "total": 148127,
+            "tax": 19557
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 148,127",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 10% 19,557",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 34,
+          "truth": {
+            "total": 93500,
+            "tax": 8500
+          },
+          "baseline": {
+            "total": 93.5,
+            "tax": null
+          },
+          "predicted": {
+            "total": 93500,
+            "tax": 8500
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 93.500",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "Pajak (10%) 8.500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 35,
+          "truth": {
+            "total": 54000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 54000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 54000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 54,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 36,
+          "truth": {
+            "total": 40000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 40000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 40000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 40,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 37,
+          "truth": {
+            "total": null,
+            "tax": null
+          },
+          "baseline": {
+            "total": 20,
+            "tax": null
+          },
+          "predicted": {
+            "total": 20000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 20.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 38,
+          "truth": {
+            "total": 664329,
+            "tax": 60394
+          },
+          "baseline": {
+            "total": 664329,
+            "tax": null
+          },
+          "predicted": {
+            "total": 664329,
+            "tax": 60394
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 664,329",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 60,394",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 39,
+          "truth": {
+            "total": null,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {},
+          "warnings": []
+        },
+        {
+          "id": 40,
+          "truth": {
+            "total": 68000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 68000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 68000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 68,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 41,
+          "truth": {
+            "total": 365000,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {},
+          "warnings": []
+        },
+        {
+          "id": 42,
+          "truth": {
+            "total": 16500,
+            "tax": 1500
+          },
+          "baseline": {
+            "total": 15000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 16500,
+            "tax": 1500
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 16,500",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "P.Rest 10 % 1,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 43,
+          "truth": {
+            "total": 165000,
+            "tax": 15000
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {},
+          "warnings": [
+            "Conflicting total amounts; review required"
+          ]
+        },
+        {
+          "id": 44,
+          "truth": {
+            "total": 30000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 30,
+            "tax": null
+          },
+          "predicted": {
+            "total": 30000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 30.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 45,
+          "truth": {
+            "total": 88000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 88000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 88000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 88,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 46,
+          "truth": {
+            "total": 40000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 40000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 40000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total: 40,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 47,
+          "truth": {
+            "total": null,
+            "tax": null
+          },
+          "baseline": {
+            "total": 63000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 63000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 63,000.00",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 48,
+          "truth": {
+            "total": 25000,
+            "tax": 2272
+          },
+          "baseline": {
+            "total": 25000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 25000,
+            "tax": 2272
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total: 25,000",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1: 2,272",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 49,
+          "truth": {
+            "total": 23000,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {},
+          "warnings": []
+        },
+        {
+          "id": 50,
+          "truth": {
+            "total": 19500,
+            "tax": 1773
+          },
+          "baseline": {
+            "total": 19500,
+            "tax": null
+          },
+          "predicted": {
+            "total": 19500,
+            "tax": 1773
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total: 19,500",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1: 1,773",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 51,
+          "truth": {
+            "total": 334000,
+            "tax": 30365
+          },
+          "baseline": {
+            "total": 334000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 334000,
+            "tax": 30365
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total 334,000",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "Pb1 10% 30,365",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 52,
+          "truth": {
+            "total": 40000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 40,
+            "tax": null
+          },
+          "predicted": {
+            "total": 40000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "GRANDTOTAL 40.000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 53,
+          "truth": {
+            "total": 123585,
+            "tax": 11235
+          },
+          "baseline": {
+            "total": 123.585,
+            "tax": null
+          },
+          "predicted": {
+            "total": 123585,
+            "tax": 11235
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "4 Total 123.585",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "Pajak Rest 10% 11.235",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 54,
+          "truth": {
+            "total": 10000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 10000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 10000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 10,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 55,
+          "truth": {
+            "total": 54000,
+            "tax": null
+          },
+          "baseline": {
+            "total": 54000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 54000,
+            "tax": null
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "TOTAL 54,000",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 56,
+          "truth": {
+            "total": 8999,
+            "tax": 818
+          },
+          "baseline": {
+            "total": null,
+            "tax": 818
+          },
+          "predicted": {
+            "total": null,
+            "tax": 818
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "TAX 818",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 57,
+          "truth": {
+            "total": null,
+            "tax": null
+          },
+          "baseline": {
+            "total": null,
+            "tax": null
+          },
+          "predicted": {
+            "total": null,
+            "tax": null
+          },
+          "evidence": {},
+          "warnings": []
+        },
+        {
+          "id": 58,
+          "truth": {
+            "total": 60500,
+            "tax": 5500
+          },
+          "baseline": {
+            "total": 55000,
+            "tax": null
+          },
+          "predicted": {
+            "total": 60500,
+            "tax": 5500
+          },
+          "evidence": {
+            "total": {
+              "page": 1,
+              "text": "Total: 60,500",
+              "bbox": null
+            },
+            "tax": {
+              "page": 1,
+              "text": "PB1 5,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        },
+        {
+          "id": 59,
+          "truth": {
+            "total": 680500,
+            "tax": 61849
+          },
+          "baseline": {
+            "total": 680500,
+            "tax": 61849
+          },
+          "predicted": {
+            "total": 680500,
+            "tax": 61849
+          },
+          "evidence": {
+            "tax": {
+              "page": 1,
+              "text": "Tax 61,849",
+              "bbox": null
+            },
+            "total": {
+              "page": 1,
+              "text": "Total 680,500",
+              "bbox": null
+            }
+          },
+          "warnings": []
+        }
+      ]
+    }
+  },
+  "documents": 100,
+  "fieldComparisons": 200,
+  "fieldAccuracy": 0.85
 }

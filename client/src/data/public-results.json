@@ -2,142 +2,62 @@
   "dataset": "CORD v2",
   "license": "CC BY 4.0",
   "source": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
-  "subset": "test rows 0–9, fixed before evaluation; no tuning",
-  "sha256": "e7a051610703bb831e031097aeeae79c9404b15eafe8e17fdb2c5f38025edc8e",
-  "method": "Deterministic receipt extractor on annotated text, oracle receipt type; OCR unmeasured",
-  "documents": 10,
-  "fieldComparisons": 20,
-  "fieldAccuracy": 0.35,
-  "rows": [
-    {
-      "id": 0,
-      "truth": {
-        "total": 60000,
-        "tax": 5455
+  "method": "Annotated words/quadrilaterals; oracle receipt type; total/tax only; OCR recognition unmeasured",
+  "partitions": {
+    "development": {
+      "baseline": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.61,
+        "precision": 0.7,
+        "recall": 0.4794520547945205,
+        "f1": 0.5691056910569106,
+        "missingComparisons": 27,
+        "missingCorrect": 26,
+        "evidencePresent": 0,
+        "evidenceDenominator": 0
       },
-      "predicted": {
-        "total": 60,
-        "tax": 5.455
-      },
-      "correct": 0,
-      "comparisons": 2
+      "improved": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.99,
+        "precision": 1,
+        "recall": 0.9863013698630136,
+        "f1": 0.993103448275862,
+        "missingComparisons": 27,
+        "missingCorrect": 27,
+        "evidencePresent": 72,
+        "evidenceDenominator": 72
+      }
     },
-    {
-      "id": 1,
-      "truth": {
-        "total": 91000,
-        "tax": null
+    "heldOut": {
+      "baseline": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.58,
+        "precision": 0.6222222222222222,
+        "recall": 0.4057971014492754,
+        "f1": 0.49122807017543857,
+        "missingComparisons": 31,
+        "missingCorrect": 30,
+        "evidencePresent": 0,
+        "evidenceDenominator": 0
       },
-      "predicted": {
-        "total": 91000,
-        "tax": null
-      },
-      "correct": 2,
-      "comparisons": 2
-    },
-    {
-      "id": 2,
-      "truth": {
-        "total": 28,
-        "tax": null
-      },
-      "predicted": {
-        "total": 28000,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
-    },
-    {
-      "id": 3,
-      "truth": {
-        "total": 11,
-        "tax": null
-      },
-      "predicted": {
-        "total": 11000,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
-    },
-    {
-      "id": 4,
-      "truth": {
-        "total": 174.6,
-        "tax": null
-      },
-      "predicted": {
-        "total": 174600,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
-    },
-    {
-      "id": 5,
-      "truth": {
-        "total": 31000,
-        "tax": 2818
-      },
-      "predicted": {
-        "total": 31,
-        "tax": null
-      },
-      "correct": 0,
-      "comparisons": 2
-    },
-    {
-      "id": 6,
-      "truth": {
-        "total": 46,
-        "tax": null
-      },
-      "predicted": {
-        "total": 46000,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
-    },
-    {
-      "id": 7,
-      "truth": {
-        "total": 111,
-        "tax": 10.091
-      },
-      "predicted": {
-        "total": 111000,
-        "tax": null
-      },
-      "correct": 0,
-      "comparisons": 2
-    },
-    {
-      "id": 8,
-      "truth": {
-        "total": 50,
-        "tax": 4.545
-      },
-      "predicted": {
-        "total": 45455,
-        "tax": null
-      },
-      "correct": 0,
-      "comparisons": 2
-    },
-    {
-      "id": 9,
-      "truth": {
-        "total": null,
-        "tax": null
-      },
-      "predicted": {
-        "total": 36000,
-        "tax": null
-      },
-      "correct": 1,
-      "comparisons": 2
+      "improved": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.85,
+        "precision": 0.9649122807017544,
+        "recall": 0.7971014492753623,
+        "f1": 0.873015873015873,
+        "missingComparisons": 31,
+        "missingCorrect": 30,
+        "evidencePresent": 57,
+        "evidenceDenominator": 57
+      }
     }
-  ]
+  },
+  "documents": 100,
+  "fieldComparisons": 200,
+  "fieldAccuracy": 0.85
 }

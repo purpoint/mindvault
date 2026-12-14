@@ -1,7 +1,14 @@
-# Public CORD extraction benchmark
+# Public CORD extraction evaluation
 
-CORD v2 test rows 0–9, fixed subset, CC BY 4.0. Credit: NAVER Clova and Park et al., CORD: A Consolidated Receipt Dataset for Post-OCR Parsing. [Source](https://huggingface.co/datasets/naver-clova-ix/cord-v2).
+CORD v2, CC BY 4.0. Credit NAVER Clova and Park et al., CORD: A Consolidated Receipt Dataset for Post-OCR Parsing. [Source](https://huggingface.co/datasets/naver-clova-ix/cord-v2).
 
-10 receipts; 20 total/tax comparisons; exact normalized numeric accuracy 0.35. Receipt type is supplied. Annotated text is reconstructed using geometry without semantic labels; semantic labels provide the reference. Indonesian monetary normalization applies to reference values only. No parameters were tuned on these cases. OCR, classification, other fields and table accuracy are unmeasured. These results are separate from synthetic results.
+Development: validation indices 0–49. Held out: test indices 10–59. Previously inspected test indices 0–9 are excluded. Inference files were hashed before downloading held-out annotations; the evaluator refuses changed code. No tuning on held-out outcomes.
 
-Failures and per-field predictions are retained in public-results.json. Snapshot SHA256: e7a051610703bb831e031097aeeae79c9404b15eafe8e17fdb2c5f38025edc8e.
+Both methods receive identical text reconstructed from annotated word geometry, with median quadrilateral slope correction. Receipt type is supplied. The frozen 4cd329d baseline and improved extractor are measured against the same corrected references: three-digit separators group thousands, two-digit suffixes denote decimals. The old 35% result used a faulty reference currency normalization and is superseded.
+
+| Partition | Documents | Field comparisons | Baseline accuracy | Improved accuracy | Improved precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| development | 50 | 100 | 0.610 | 0.990 | 1.000 | 0.986 | 0.993 |
+| heldOut | 50 | 100 | 0.580 | 0.850 | 0.965 | 0.797 | 0.873 |
+
+Exact numeric total/tax comparisons include missing-field nulls. Precision counts correct present values / all predicted present values; recall counts correct present values / reference present values. Predictions, failures, missing-field denominators and snapshot hashes are in public-results.json. Annotation geometry is oracle input; these scores do not measure OCR, classification, merchant/date extraction or public receipt tables. Synthetic OCR tables are evaluated separately. Small fixed subsets and annotation quality limit generalization.

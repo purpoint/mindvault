@@ -36,6 +36,8 @@ jobs:
       - run: node evaluation/run-public.js
       - run: node evaluation/run.js
       - run: node evaluation/run-ocr.js
+      - run: node evaluation/run-tables.js
+      - run: node -e "const r=require('./evaluation/table-results.json'); if(Object.values(r.partitions).some(p=>p.failures || p.rowRecall<1)) process.exit(1)"
       - run: node -e "const t=require('./evaluation/results.json'),o=require('./evaluation/ocr-results.json'); if(t.development.documents+t.heldOut.documents!==120 || o.results.length!==3 || o.results.some(r=>r.error)) process.exit(1)"
       - run: npm ci
         working-directory: client

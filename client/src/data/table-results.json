@@ -1,0 +1,23 @@
+{
+  "method": "Tesseract.js 7 English + word-coordinate columns; six synthetic PNGs, 3 development and 3 held-out fixtures; no public table accuracy claim",
+  "partitions": {
+    "development": {
+      "documents": 3,
+      "expectedRows": 6,
+      "predictedRows": 6,
+      "rowRecall": 1,
+      "rowPrecision": 1,
+      "cellAccuracy": 1,
+      "failures": 0
+    },
+    "heldOut": {
+      "documents": 3,
+      "expectedRows": 6,
+      "predictedRows": 6,
+      "rowRecall": 1,
+      "rowPrecision": 1,
+      "cellAccuracy": 1,
+      "failures": 0
+    }
+  }
+}

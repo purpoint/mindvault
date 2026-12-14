@@ -1,0 +1,110 @@
+[
+  {
+    "file": "table-0.png",
+    "split": "development",
+    "items": [
+      {
+        "description": "Office paper",
+        "quantity": 1,
+        "unitPrice": 3.5,
+        "lineTotal": 3.5
+      },
+      {
+        "description": "Folders",
+        "quantity": 2,
+        "unitPrice": 4,
+        "lineTotal": 8
+      }
+    ]
+  },
+  {
+    "file": "table-1.png",
+    "split": "development",
+    "items": [
+      {
+        "description": "Blue pens",
+        "quantity": 2,
+        "unitPrice": 3.5,
+        "lineTotal": 7
+      },
+      {
+        "description": "Folders",
+        "quantity": 2,
+        "unitPrice": 4,
+        "lineTotal": 8
+      }
+    ]
+  },
+  {
+    "file": "table-2.png",
+    "split": "development",
+    "items": [
+      {
+        "description": "Office paper",
+        "quantity": 3,
+        "unitPrice": 3.5,
+        "lineTotal": 10.5
+      },
+      {
+        "description": "Folders",
+        "quantity": 2,
+        "unitPrice": 4,
+        "lineTotal": 8
+      }
+    ]
+  },
+  {
+    "file": "table-3.png",
+    "split": "heldOut",
+    "items": [
+      {
+        "description": "Blue pens",
+        "quantity": 4,
+        "unitPrice": 3.5,
+        "lineTotal": 14
+      },
+      {
+        "description": "Folders",
+        "quantity": 2,
+        "unitPrice": 4,
+        "lineTotal": 8
+      }
+    ]
+  },
+  {
+    "file": "table-4.png",
+    "split": "heldOut",
+    "items": [
+      {
+        "description": "Office paper",
+        "quantity": 5,
+        "unitPrice": 3.5,
+        "lineTotal": 17.5
+      },
+      {
+        "description": "Folders",
+        "quantity": 2,
+        "unitPrice": 4,
+        "lineTotal": 8
+      }
+    ]
+  },
+  {
+    "file": "table-5.png",
+    "split": "heldOut",
+    "items": [
+      {
+        "description": "Blue pens",
+        "quantity": 6,
+        "unitPrice": 3.5,
+        "lineTotal": 21
+      },
+      {
+        "description": "Folders",
+        "quantity": 2,
+        "unitPrice": 4,
+        "lineTotal": 8
+      }
+    ]
+  }
+]
