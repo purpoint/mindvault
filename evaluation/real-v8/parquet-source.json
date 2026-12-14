@@ -1,0 +1,27 @@
+{
+  "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/main/data/train-00001-of-00004-7dbbe248962764c5.parquet",
+  "sha256": "cce4def16a0d6a6c75f80be712f7494c56c318a8829b712f5c62650155c9e58e",
+  "size": 441418432,
+  "rows": 200,
+  "globalOffset": 200,
+  "cache": "evaluation/.cache/receipts/cord-train-1.parquet",
+  "selectedRows": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215
+  ],
+  "inspection": "Opaque shard cache/schema/hash only before inference freeze; no rows decoded. Entire train200\u2013399 excluded from future fresh cohorts."
+}

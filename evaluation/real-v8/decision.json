@@ -1,0 +1,7 @@
+{
+  "status": "not-accepted",
+  "reason": "No held-out noisy precision improvement:0/33 exact predictions in both methods. No per-case row/cell losses or extra OCR rejections. Primary improvement gate failed.",
+  "production": "Keep 47264d4 extraction unchanged. Candidate code is frozen experimental source only.",
+  "noisyRejectedCases": 5,
+  "noisyCases": 16
+}

@@ -1,0 +1,5 @@
+{
+  "status": "not-accepted",
+  "reason": "No held-out noisy gain: zero exact rows out of 13 predictions in both methods. All quality-preservation guards pass, but primary strict-improvement endpoint fails.",
+  "nextDevelopment": "Explicitly promote validation82\u201399; train0\u201315 remains fresh and is not inspected before next freeze."
+}

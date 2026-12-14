@@ -44,14 +44,19 @@ jobs:
       - run: node evaluation/real-v3/check.js
       - run: node evaluation/real-v4/check.js
       - run: node evaluation/real-v5/check.js
+      - run: node evaluation/real-v6/check.js
+      - run: node evaluation/real-v7/check.js
+      - run: node evaluation/real-v8/check.js
+      - run: node --test evaluation/tests/*.test.js
       - if: github.event_name == 'workflow_dispatch' && inputs.real_images
         run: |
-          node evaluation/real-v5/acquire.js development
-          node evaluation/real-v5/acquire.js heldOut
-          node evaluation/real-v5/run.js development
-          node evaluation/real-v5/run.js heldOut
-          node evaluation/real-v5/report.js
-          node evaluation/real-v5/check.js
+          python3 -m pip install -r evaluation/real-v8/requirements.txt
+          node evaluation/real-v8/acquire.js development
+          node evaluation/real-v8/acquire.js heldOut
+          node evaluation/real-v8/run.js development
+          node evaluation/real-v8/run.js heldOut
+          node evaluation/real-v8/report.js
+          node evaluation/real-v8/check.js
       - run: node evaluation/run-public.js
       - run: node evaluation/run.js
       - run: node evaluation/run-ocr.js

@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),{tableScore,referenceItems}=require('./metrics'),{aggregate}=require('./report')
 const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),freeze=require('./freeze.json'),results=require('./results.json')
-for(const [file,digest]of Object.entries({...freeze.inferenceHashes,...freeze.baselineHashes}))if(hash(path.join(__dirname,'../..',file))!==digest)throw Error('Frozen source changed: '+file)
+for(const [file,digest]of Object.entries({...freeze.inferenceHashes,...freeze.baselineHashes}))if(hash((file.startsWith('server/')||file==='evaluation/real-v5/run.js'?path.join(__dirname,'frozen-code',file):path.join(__dirname,'../..',file)))!==digest)throw Error('Frozen source changed: '+file)
 const manifests={development:require('./development.json'),heldOut:require('./heldOut.json')},allHashes=new Set()
 for(const [split,manifest]of Object.entries(manifests)){
  const expected=split==='development'?40:16,start=split==='development'?50:66,keys=new Set()
@@ -32,14 +32,14 @@ for(const [split,manifest]of Object.entries(manifests)){
  for(const metric of ['rowPrecision','rowRecall','cellAccuracy'])if(m.improved.overall[metric]<m.baseline.overall[metric])throw Error('Aggregate regression: '+metric)
  if(m.improved.overall.failures>m.baseline.overall.failures)throw Error('More OCR rejections')
 }
-for(const name of ['ocr.service.js','ocr-rows.service.js','receipt-table.service.js','layout.service.js','money.service.js'])if(!fs.readFileSync(path.join(__dirname,'../../server/services',name)).equals(fs.readFileSync(path.join(__dirname,'../baselines/image-v5',name))))throw Error('OCR dependency changed')
+for(const name of ['ocr.service.js','ocr-rows.service.js','receipt-table.service.js','layout.service.js','money.service.js'])if(!fs.readFileSync(path.join(__dirname,'frozen-code/server/services',name)).equals(fs.readFileSync(path.join(__dirname,'../baselines/image-v5',name))))throw Error('OCR dependency changed')
 const original=require('./development-improved.json').results.filter(r=>r.id>=50&&r.id<=57),cells=original.reduce((n,r)=>n+r.table.exactCells,0)
 for(const method of ['baseline','improved']){
  const previous=require('../real-v3/development-'+method+'.json').results.reduce((n,r)=>n+r.table.exactCells,0)
  if(cells<previous)throw Error('Original development aggregate cell regression not recovered')
 }
 const inputs=require('./development-ocr-inputs.json')
-for(const [file,digest]of Object.entries(inputs.ocrDependencyHashes))if(hash(path.join(__dirname,'../..',file))!==digest)throw Error('Cached development OCR source differs')
+for(const [file,digest]of Object.entries(inputs.ocrDependencyHashes))if(hash((file.startsWith('server/')||file==='evaluation/real-v5/run.js'?path.join(__dirname,'frozen-code',file):path.join(__dirname,'../..',file)))!==digest)throw Error('Cached development OCR source differs')
 if(inputs.results.length!==160||results.independentReceipts!==56)throw Error('Invalid independent sample counts')
 console.log('Iteration 5: frozen source, separate fresh data, per-case recall/cells, fixed OCR acceptance and original aggregate cell recovery verified')
 for(const file of ['metrics.js','variants.js'])if(!fs.readFileSync(path.join(__dirname,file)).equals(fs.readFileSync(path.join(__dirname,'../real-v3',file))))throw Error('Historical scorer or perturbations changed')

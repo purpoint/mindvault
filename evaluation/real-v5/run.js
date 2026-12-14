@@ -2,11 +2,11 @@ const fs=require('fs/promises'),path=require('path'),crypto=require('crypto'),os
 const {createWorker}=require('../../server/node_modules/tesseract.js'),{variants,unrotateBox}=require('./variants'),{ocrScore,referenceItems,tableScore}=require('./metrics'),{dir}=require('./acquire')
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex')
 async function run(partition='development'){
- const freeze=require('fs').existsSync(path.join(__dirname,'freeze.json'))?require('./freeze.json'):(partition==='development'?{inferenceHashes:{},baselineHashes:{}}:(()=>{throw Error('Freeze before held-out evaluation')})());for(const [file,digest]of Object.entries({...freeze.inferenceHashes,...freeze.baselineHashes}))if(hash(await fs.readFile(path.join(__dirname,'../..',file)))!==digest)throw new Error('Frozen experiment changed: '+file)
+ const freeze=require('fs').existsSync(path.join(__dirname,'freeze.json'))?require('./freeze.json'):(partition==='development'?{inferenceHashes:{},baselineHashes:{}}:(()=>{throw Error('Freeze before held-out evaluation')})());for(const [file,digest]of Object.entries({...freeze.inferenceHashes,...freeze.baselineHashes}))if(hash(await fs.readFile((file.startsWith('server/')||file==='evaluation/real-v5/run.js'?path.join(__dirname,'frozen-code',file):path.join(__dirname,'../..',file))))!==digest)throw new Error('Frozen experiment changed: '+file)
  const manifest=require('./'+partition+'.json'),results={baseline:[],improved:[]},worker=await createWorker('eng',1,{cachePath:os.tmpdir()})
  const reuse=partition==='development'&&process.argv.includes('--reuse-development');const inputFile=path.join(__dirname,'development-ocr-inputs.json');const prior=reuse?require(inputFile).results:[]
- if(reuse)for(const name of ['ocr.service.js','ocr-rows.service.js','receipt-table.service.js','layout.service.js','money.service.js'])if(!Buffer.from(await fs.readFile(path.join(__dirname,'../../server/services',name))).equals(await fs.readFile(path.join(__dirname,'../baselines/image-v5',name))))throw Error('Reused OCR dependencies differ')
- const methods={baseline:require('../load-snapshot').loadSnapshot(path.join(__dirname,'../baselines/image-v5/tables.service.js')),improved:require('../../server/services/tables.service')}
+ if(reuse)for(const name of ['ocr.service.js','ocr-rows.service.js','receipt-table.service.js','layout.service.js','money.service.js'])if(!Buffer.from(await fs.readFile(path.join(__dirname,'frozen-code/server/services',name))).equals(await fs.readFile(path.join(__dirname,'../baselines/image-v5',name))))throw Error('Reused OCR dependencies differ')
+ const methods={baseline:require('../load-snapshot').loadSnapshot(path.join(__dirname,'../baselines/image-v5/tables.service.js')),improved:require('../load-snapshot').loadSnapshot(path.join(__dirname,'frozen-code/server/services/tables.service.js'))}
  try{for(const sample of manifest.samples){const bytes=await fs.readFile(path.join(dir,sample.file));if(hash(bytes)!==sample.sha256)throw new Error('Image hash mismatch')
  for(const variant of await variants(bytes)){
  const reused=prior.find(r=>r.id===sample.id&&r.variant===variant.name);if(reused&&reused.imageSha256!==hash(variant.bytes))throw Error('Reused OCR input differs')
@@ -15,7 +15,7 @@ async function run(partition='development'){
  // One shared OCR pass isolates table inference. Raw OCR recovery dependencies are frozen
  // byte-identically to the baseline; annotations are only passed to the scorers below.
  if(reused?.error)throw Error(reused.error)
- page=reused?JSON.parse(await fs.readFile(path.join(dir,reused.traceFile))):await require('../../server/services/ocr.service').recognize(worker,variant.bytes,Date.now()+120000)
+ page=reused?JSON.parse(await fs.readFile(path.join(dir,reused.traceFile))):await require('../load-snapshot').loadSnapshot(path.join(__dirname,'frozen-code/server/services/ocr.service.js')).recognize(worker,variant.bytes,Date.now()+120000)
  if(reused&&hash(JSON.stringify(page))!==reused.ocrSha256)throw Error('Reused OCR trace differs')
  if(!page.text.trim())throw new Error('OCR found no readable text')
  const meta=page.normalizedDimensions||{width:variant.width,height:variant.height}

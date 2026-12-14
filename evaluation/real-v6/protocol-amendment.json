@@ -1,0 +1,10 @@
+{
+  "stage": "Before any held-out evaluation or outcome inspection",
+  "originalHeldOut": "validation82\u201399 plus train0\u20135 (24 receipts)",
+  "finalHeldOut": "validation82\u201399 (18 receipts)",
+  "reason": "Provider /rows train returns422 and /first-rows returns501: 491545270-byte scan exceeds300000000-byte provider limit. Train metadata/images not acquired. Already acquired validation images are unchanged.",
+  "originalAcquisitionSha256": "567918314482d9dc050593aa843fc2ab9b982ab1bcd53d8a1a11d93633007683",
+  "finalAcquisitionSha256": "4c99e4dc045ff663320d75fc19dcfe1752f589acfdd62403d05146cce7551218",
+  "inferenceScorerRunnerHashesChanged": false,
+  "amendedAt": "2026-12-14T19:41:52.316017+00:00"
+}
