@@ -11,6 +11,9 @@ integration('real MongoDB claims once under contention and recovers expired leas
  let saved=await Document.findById(doc._id);assert.equal(saved.status,'completed');assert.equal(saved.attempts,1)
  await Document.updateOne({_id:doc._id},{$set:{status:'processing',leaseToken:'dead-owner',leaseUntil:new Date(0)}})
  await tick({spawn});saved=await Document.findById(doc._id);assert.equal(saved.status,'completed');assert.equal(saved.attempts,2)
+ await Document.updateOne({_id:doc._id},{$set:{status:'uploaded',attempts:2,failureReason:''}})
+ await tick({spawn:()=>{const child=new EventEmitter();Document.updateOne({_id:doc._id},{$set:{failureReason:'OCR quality below minimum'}}).then(()=>child.emit('exit',1));return child}})
+ saved=await Document.findById(doc._id);assert.equal(saved.status,'failed');assert.equal(saved.failureReason,'OCR quality below minimum')
  await Document.updateOne({_id:doc._id},{$set:{status:'uploaded',attempts:3}})
  await tick({spawn});saved=await Document.findById(doc._id);assert.equal(saved.status,'failed');assert.equal(spawned,2)
  }finally{await Document.deleteOne({_id:doc._id});await mongoose.disconnect()}

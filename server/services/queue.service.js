@@ -19,7 +19,10 @@ async function tick({ model=Document, spawn=fork, now=new Date() }={}) {
     let finished=false
     async function finish(ok) {
       if(finished)return; finished=true;clearTimeout(timer)
-      try { await model.updateOne({_id:doc._id,leaseToken:token},{$set:{status:ok?'completed':doc.attempts>=MAX_ATTEMPTS?'failed':'uploaded',leaseToken:null,leaseUntil:null,...(!ok?{failureReason:'Worker failed or exceeded execution limit'}:{})}}) } catch { console.error('Queue completion write failed; lease will recover') } finally {resolve()}
+      try {
+        if(!ok) await model.updateOne({_id:doc._id,leaseToken:token,$or:[{failureReason:''},{failureReason:null}]},{$set:{failureReason:'Worker failed or exceeded execution limit'}})
+        await model.updateOne({_id:doc._id,leaseToken:token},{$set:{status:ok?'completed':doc.attempts>=MAX_ATTEMPTS?'failed':'uploaded',leaseToken:null,leaseUntil:null}})
+      } catch { console.error('Queue completion write failed; lease will recover') } finally {resolve()}
     }
   })
   return true

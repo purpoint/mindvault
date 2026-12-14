@@ -50,3 +50,9 @@ test('reading order deskews supplied word quadrilateral slopes',()=>{
  const rows=groupWords([w('Total',10,10),w('100',210,30),w('Cash',10,40),w('200',210,60)])
  assert.deepEqual(rows.map(r=>r.text),['Total 100','Cash 200'])
 })
+
+test('queue retains specific OCR failure reasons instead of replacing them with generic worker errors',async()=>{
+ const state={failureReason:'OCR quality below minimum'},model={updateMany:async()=>{},findOneAndUpdate:async()=>({_id:'doc',attempts:3}),updateOne:async(filter,update)=>{if(!filter.$or||filter.$or.some(condition=>Object.entries(condition).every(([k,v])=>state[k]===v)))Object.assign(state,update.$set)}}
+ await tick({model,spawn:()=>{const child=new EventEmitter();queueMicrotask(()=>child.emit('exit',1));return child}})
+ assert.equal(state.status,'failed');assert.equal(state.failureReason,'OCR quality below minimum')
+})
