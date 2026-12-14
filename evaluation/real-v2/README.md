@@ -13,3 +13,5 @@ Recovery retains the existing confidence gate (global OCR confidence >=30 and at
 Reproduce with `node evaluation/real-v2/acquire.js development`, `node evaluation/real-v2/acquire.js heldOut`, and `node evaluation/real-v2/run.js <development|heldOut> <baseline|improved>`, then `node evaluation/real-v2/report.js` and `node evaluation/real-v2/check.js`. Language assets must be cached or downloadable. Reported latencies include local warm-worker preprocessing, OCR, scoring and trace writes under concurrent benchmark processes; they exclude model download and synthetic variant generation and are not a controlled production throughput comparison. No paid APIs are used.
 
 The earlier experiment is preserved under evaluation/real with its own immutable source archive. Its results and the new fresh-held-out results are separate; rates from different held-out receipts must not be compared as a paired gain.
+
+The production method for this historical experiment is now archived unchanged in frozen-code/server/services. Run/report/check resolve its frozen hashes there so newer production changes cannot rewrite this result.

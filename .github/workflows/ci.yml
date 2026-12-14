@@ -41,16 +41,15 @@ jobs:
           RUN_EMBEDDING_TESTS: '1'
       - run: node evaluation/real/check.js
       - run: node evaluation/real-v2/check.js
+      - run: node evaluation/real-v3/check.js
       - if: github.event_name == 'workflow_dispatch' && inputs.real_images
         run: |
-          node evaluation/real-v2/acquire.js development
-          node evaluation/real-v2/acquire.js heldOut
-          node evaluation/real-v2/run.js development baseline
-          node evaluation/real-v2/run.js development improved
-          node evaluation/real-v2/run.js heldOut baseline
-          node evaluation/real-v2/run.js heldOut improved
-          node evaluation/real-v2/report.js
-          node evaluation/real-v2/check.js
+          node evaluation/real-v3/acquire.js development
+          node evaluation/real-v3/acquire.js heldOut
+          node evaluation/real-v3/run.js development
+          node evaluation/real-v3/run.js heldOut
+          node evaluation/real-v3/report.js
+          node evaluation/real-v3/check.js
       - run: node evaluation/run-public.js
       - run: node evaluation/run.js
       - run: node evaluation/run-ocr.js

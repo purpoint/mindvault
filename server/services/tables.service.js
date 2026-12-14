@@ -34,7 +34,11 @@ function extractTables(pages,options={}){
       lineItems.push({description,quantity,unitPrice,lineTotal,evidence:{page:page.number,text:line,bbox:row.bbox || null}})
     }
   }
-  if(options.receipt && !lineItems.length){const receipt=require('./receipt-table.service').receiptTable(pages);return {lineItems:receipt.lineItems,warnings:[...warnings,...receipt.warnings]}}
+  if(options.receipt && !lineItems.length){
+    const receipt=require('./receipt-table.service').receiptTable(pages)
+    const filtered=require('./receipt-precision.service').filterReceiptRows(receipt.lineItems)
+    return {...filtered,warnings:[...warnings,...receipt.warnings,...filtered.excludedRows.map(r=>`Page ${r.evidence.page}: excluded financial row from items: ${r.description}; source evidence retained`)]}
+  }
   return {lineItems,warnings}
 }
 module.exports={extractTables}
