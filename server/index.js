@@ -35,6 +35,7 @@ const PORT = process.env.PORT || 5000
 
 // Connect to MongoDB
 connectDB()
+mongoose.connection.once('open', () => require('./services/queue.service').startQueue())
 
 // Middleware
 app.use(cors({

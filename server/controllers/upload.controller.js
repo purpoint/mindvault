@@ -1,11 +1,8 @@
 const Document = require('../models/Document.model')
-const { processDocument } = require('../services/processor.service')
 const { deleteVectorsByDocument } = require('../services/pinecone.service')
 const { detectType } = require('../services/intelligence.service')
 const fs = require('fs/promises')
 const path = require('path')
-let active = 0
-const maxJobs = Number(process.env.MAX_CONCURRENT_JOBS || 2)
 const fileOf = doc => path.join(__dirname, '../uploads', doc.filename)
 const findOwned = (id,userId) => Document.findOne({ _id:id, userId })
 const publicFields = '-filename -pages -metadata -extraction -corrections'
@@ -16,12 +13,10 @@ exports.uploadDocument = async (req,res) => {
     const buffer = await fs.readFile(req.file.path)
     const mimeType = detectType(buffer)
     if (mimeType !== req.file.mimetype) throw new Error('File content does not match declared MIME type')
-    if (active >= maxJobs) return res.status(429).json({ code:'BUSY', message:'Processing capacity is full. Try again shortly.' })
+    const extractionMode=req.body.extractionMode || 'offline'
+    if (!['offline','groq'].includes(extractionMode) || (extractionMode==='groq' && process.env.ENABLE_GROQ_EXTRACTION!=='true')) throw new Error('Requested extraction mode is unavailable')
     const document = await Document.create({ userId:req.user.id, filename:req.file.filename,
-      originalName:path.basename(req.file.originalname).slice(0,200), fileSize:req.file.size, mimeType })
-    active++
-    processDocument(document._id).catch(error => console.error('Document processing failed:', error.message))
-      .finally(() => { active-- })
+      originalName:path.basename(req.file.originalname).slice(0,200), fileSize:req.file.size, mimeType, extractionMode })
     return res.status(201).json({ message:'Document uploaded and processing', document })
   } catch (error) {
     return res.status(400).json({ code:'INVALID_FILE', message:error.message })

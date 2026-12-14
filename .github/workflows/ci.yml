@@ -6,6 +6,10 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
     strategy:
       matrix:
         node: ['22']
@@ -26,8 +30,10 @@ jobs:
       - run: npm test
         working-directory: server
         env:
+          QUEUE_TEST_URI: mongodb://127.0.0.1:27017/mindvault_ci
           RUN_OCR_TESTS: '1'
           RUN_EMBEDDING_TESTS: '1'
+      - run: node evaluation/run-public.js
       - run: node evaluation/run.js
       - run: node evaluation/run-ocr.js
       - run: node -e "const t=require('./evaluation/results.json'),o=require('./evaluation/ocr-results.json'); if(t.development.documents+t.heldOut.documents!==120 || o.results.length!==3 || o.results.some(r=>r.error)) process.exit(1)"

@@ -9,6 +9,7 @@ export default function Upload() {
   const navigate = useNavigate()
   const fileInputRef = useRef(null)
 
+  const [extractionMode,setExtractionMode] = useState('offline')
   const [dragging, setDragging] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -55,6 +56,7 @@ export default function Upload() {
 
     const formData = new FormData()
     formData.append('pdf', file)
+    formData.append('extractionMode',extractionMode)
 
     try {
       await api.post('/api/upload', formData, {
@@ -145,6 +147,7 @@ export default function Upload() {
           ))}
         </motion.div>
 
+        <label className="block mb-4 text-sm text-zinc-300">Extraction method <select aria-label="Extraction method" value={extractionMode} onChange={e=>setExtractionMode(e.target.value)} className="bg-zinc-900 p-2 rounded ml-2"><option value="offline">Offline</option><option value="groq">Groq (requires server opt-in)</option></select></label>
         {/* Drop Zone */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
           className={`relative rounded-2xl border-2 border-dashed p-12 text-center cursor-pointer transition-all duration-300 mb-4 ${

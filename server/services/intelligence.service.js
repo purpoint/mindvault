@@ -198,20 +198,8 @@ function extractFields(type, pages) {
   }
   if (type === 'invoice' && result.subtotal != null && result.tax != null && result.totalAmount != null && Math.abs(result.subtotal + result.tax - result.totalAmount) > 0.02) warnings.push('Subtotal plus tax does not match total amount')
   warnings.push(...validateFields(type,result))
-  const lineItems = []
-  for (const page of pages) {
-    const lines = page.text.split('\n')
-    const header = lines.findIndex(line => /description|item/i.test(line) && /qty|quantity/i.test(line) && /price|amount/i.test(line))
-    if (header < 0) continue
-    for (const line of lines.slice(header + 1)) {
-      if (/\b(?:subtotal|tax|total)\b/i.test(line)) break
-      const match = line.match(/^(.+?)\s{2,}(\d+(?:\.\d+)?)\s+([$€£₹]?[\d,.]+)\s+([$€£₹]?[\d,.]+)\s*$/)
-      if (!match) continue
-      const quantity = Number(match[2]), unitPrice = normalize('total', match[3]), lineTotal = normalize('total', match[4])
-      if (Math.abs(quantity * unitPrice - lineTotal) > 0.02) warnings.push(`Line item on page ${page.number} has inconsistent total`)
-      lineItems.push({ description:match[1].trim(), quantity, unitPrice, lineTotal, evidence:{ page:page.number, text:line, bbox:null } })
-    }
-  }
+  const {lineItems,warnings:tableWarnings}=require('./tables.service').extractTables(pages)
+  warnings.push(...tableWarnings)
   return { fields:result, evidence, warnings, lineItems }
 }
 module.exports = { detectType, extractDocument, classify, extractFields, normalize, schemas, validateFields }

@@ -19,7 +19,7 @@ flowchart LR
 
 Uploads are signature-checked and constrained to 10 MB by default. The parser extracts each PDF page's embedded text. Pages with fewer than 24 characters are rendered with Poppler and recognized by Tesseract.js in **local OCR mode**. PNG and JPEG files use Tesseract.js directly. A missing renderer causes an explicit failure for scanned PDF pages. OCR text and page references are stored separately from extracted values and user corrections. Native PDF text does not currently have reliable bounding boxes; OCR word boxes are stored when Tesseract returns them, but the UI only highlights page-level evidence.
 
-The deterministic classifier returns `invoice`, `receipt`, `purchase_order`, `general`, or `unknown` from explicit keywords. Conflicting keywords return `unknown`. Extraction supports labeled fields from these three schemas, explicit nulls, normalized ISO dates and numeric amounts, page evidence, and warnings for invalid or inconsistent totals. Simple whitespace-aligned line-item tables are supported. There is no statistical confidence score. Groq remains used for document Q&A; structured extraction is offline only at present.
+The deterministic classifier returns `invoice`, `receipt`, `purchase_order`, `general`, or `unknown` from explicit keywords. Conflicting keywords return `unknown`. Extraction supports labeled fields from these three schemas, explicit nulls, normalized ISO dates and numeric amounts, page evidence, and warnings for invalid or inconsistent totals. Simple whitespace-aligned line-item tables are supported. There is no statistical confidence score. Groq remains used for document Q&A and can be enabled explicitly for structured extraction.
 
 RAG chunks now retain page numbers and user/document metadata. A document can finish extraction even if optional RAG indexing fails; its `ragStatus` and reason show this. Queries verify document ownership and filter retrieved vectors by user and selected document. Answers may still contain model errors and should be checked against the source.
 
@@ -52,7 +52,7 @@ OCR_DPI=150
 
 Set `VITE_API_URL=http://localhost:5000` in `client/.env`. The Pinecone index must use cosine distance and 384 dimensions for `Xenova/all-MiniLM-L6-v2` via `@huggingface/transformers` 4.x. Hosted lightweight mode can process native PDFs and images if Tesseract assets are available; scanned PDFs need Poppler.
 
-For extraction-only lightweight mode, install the server with `npm ci --omit=optional` and leave Pinecone/Groq variables unset. This omits the local embedding runtime: the observed `node_modules` size on this Mac fell from about 706 MB to 128 MB. Full `npm ci` retains chat support. The current in-process job queue is bounded but not durable across server restarts. Files are stored on local disk and require persistent storage on the backend host.
+For extraction-only lightweight mode, install the server with `npm ci --omit=optional` and leave Pinecone/Groq variables unset. This omits the local embedding runtime: the observed `node_modules` size on this Mac fell from about 706 MB to 128 MB. Full `npm ci` retains chat support. The MongoDB queue persists jobs across restarts; uploaded files require a persistent shared volume. Files are stored on local disk and require persistent storage on the backend host.
 
 ## API
 
@@ -62,14 +62,26 @@ All document endpoints require `Authorization: Bearer <token>` and use the exist
 
 Run `cd server && npm test`, `cd client && npm run lint && npm run build`, and `node evaluation/run.js` from the root. With Poppler, Tesseract English assets, and the MiniLM model available, run `cd server && RUN_OCR_TESTS=1 RUN_EMBEDDING_TESTS=1 npm test` and `node evaluation/run-ocr.js` from the root. [Synthetic text results](evaluation/RESULTS.md) cover 120 generated documents, split into 92 development and 28 held-out examples. The held-out split is reserved by document index; it is not tuned on. The test patterns resemble the supported extraction grammar, so the results are a regression signal, not a production accuracy estimate. [Synthetic OCR results](evaluation/OCR_RESULTS.md) use one generated invoice image via PNG, scanned PDF, and a mixed PDF page. Real receipt OCR accuracy, end-to-end latency, and multi-page table accuracy are unmeasured. The evaluation page in the UI displays recorded synthetic results only.
 
-[CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) was assessed as a potential receipt benchmark. Its official dataset is CC BY 4.0, has 1,000 rows and 2.31 GB of files; it was not downloaded or evaluated within this run's resource and network budget. No public benchmark score is claimed. SROIE license and annotation compatibility require further verification before use.
+[CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) was assessed as a potential receipt benchmark. Its official dataset is CC BY 4.0, has 1,000 rows and 2.31 GB of files; the follow-up evaluates a fixed ten-receipt annotation subset without downloading images. Public annotated-text results for a ten-receipt subset are linked below. SROIE license and annotation compatibility require further verification before use.
 
 ## Known limitations
 
-- Label-based extraction misses unlabeled, multilingual, or complex layouts. Only simple line-item tables are reconstructed; multi-page continuation and OCR-derived columns are not reliable.
+- Label-based extraction misses unlabeled, multilingual, or complex layouts. Explicit four-column tables with repeated headers are reconstructed across pages; OCR-derived columns require review.
 - Native PDF coordinates and image orientation are not normalized. OCR word boxes are stored but not visually highlighted.
 - Tesseract.js and Poppler can exceed free-tier hosting limits. The extraction timeout is best-effort for worker initialization; a durable queue and external object store are needed for reliable hosted background processing.
-- Structured extraction has no Groq mode or bounded model-output retries yet. Chat uses Groq when configured, but generated answers and citations remain advisory.
+- Optional Groq extraction validates schema and source quotes with two bounded attempts. Generated values still require review.
 - CSV includes scalar fields and a separate line-item section. Review edits have original-versus-current values but no per-edit audit history.
 - The public guest demo remains a prepared PDF search sample, distinct from the live signed-in pipeline. This branch has not been deployed.
 - The backend now uses the maintained Transformers.js package. The latest npm audits reported zero known advisories in both dependency trees. This is a snapshot of the registry advisories, not a security guarantee.
+
+## Additional processing modes
+
+Uploads now persist as `uploaded` jobs in MongoDB. Atomic claims set a unique lease token and increment an attempt counter. A pool of at most four isolated Node processes executes jobs; each process enforces `JOB_TIMEOUT_MS` (default 300000). Expired leases are recovered after the timeout plus a 30-second grace period. Failed jobs retry up to three times. Completion updates require the lease token. Keep uploaded files on a persistent volume shared by every worker host; MongoDB preserves jobs, while file durability depends on that volume. Processing is at least once; vector IDs are deterministic for retry upserts. Queue database failures are retried. Do not run this on an ephemeral serverless filesystem.
+
+Optional Groq extraction requires `ENABLE_GROQ_EXTRACTION=true`, `GROQ_API_KEY`, and optionally `GROQ_EXTRACTION_MODEL`. Select Groq on upload or submit multipart `extractionMode=groq`. It uses JSON output, exact field schema validation and source quote/value checks, with at most two attempts and a 20-second provider timeout. Invalid output fails the job visibly. Default uploads remain offline. Tests mock the provider; no live or paid Groq request was made during this upgrade. Source quote checks reduce unsupported values but cannot prove that a model interpreted a document correctly.
+
+Table extraction supports four explicit columns (description, quantity, unit price, amount) separated by tabs, pipes or multiple spaces, with a matching header on every page. Repeated headers allow continuation across pages. Malformed rows produce warnings instead of silently disappearing. OCR spacing is unreliable, so OCR tables are flagged for review rather than reconstructed from collapsed text. Complex merged cells, headerless continuation and wrapped descriptions require manual review.
+
+[Public CORD benchmark](evaluation/PUBLIC_RESULTS.md): ten fixed test receipts, with 20 total/tax comparisons from annotated text and oracle receipt type. Accuracy is 35%; failures are retained. This exposes multilingual label and numeric-format limitations. It measures extraction from public annotations, not OCR. Run `node evaluation/run-public.js`; the small annotation snapshot is CC BY 4.0 with NAVER Clova attribution. No images or model weights are committed.
+
+Run real queue tests using a disposable MongoDB database: `QUEUE_TEST_URI=mongodb://127.0.0.1:27017/mindvault_test RUN_OCR_TESTS=1 RUN_EMBEDDING_TESTS=1 npm test` inside `server`. Use a test database with no user documents; integration tests exercise job claims and create/delete synthetic fixture records. CI provides a dedicated MongoDB 7 service.

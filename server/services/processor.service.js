@@ -14,11 +14,12 @@ async function processDocument(documentId) {
     const filePath = path.join(__dirname, '../uploads', doc.filename)
     const result = await extractDocument(filePath)
     const classification = classify(result.pages)
-    const extraction = extractFields(classification.type, result.pages)
+    let extraction = extractFields(classification.type, result.pages)
+    if(doc.extractionMode==='groq') extraction=await require('./structured.service').extractWithGroq(classification.type,result.pages,extraction)
     const pageData = result.pages.map(page => ({ number:page.number, text:page.text, method:page.method, regions:page.regions }))
     await Document.findByIdAndUpdate(documentId, {
       mimeType:result.mimeType, pageCount:result.pageCount, metadata:result.metadata,
-      pages:pageData, classification, extraction, reviewStatus:'unreviewed', status:'completed'
+      pages:pageData, classification, extraction, reviewStatus:'unreviewed'
     })
 
     let ragStatus = 'unavailable', ragFailureReason = '', chunkCount = 0
@@ -45,7 +46,7 @@ async function processDocument(documentId) {
     await Document.findByIdAndUpdate(documentId, { ragStatus, ragFailureReason, chunkCount })
     return { documentId, totalChunks:chunkCount, pages:result.pageCount }
   } catch (error) {
-    await Document.findByIdAndUpdate(documentId, { status:'failed', failureReason:error.message })
+    await Document.findByIdAndUpdate(documentId, { failureReason:error.message })
     throw error
   }
 }

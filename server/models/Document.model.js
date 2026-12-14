@@ -6,6 +6,10 @@ const documentSchema = new mongoose.Schema({
   fileSize:{ type:Number, required:true },
   mimeType:{ type:String, default:'' },
   status:{ type:String, enum:['uploaded','processing','completed','failed'], default:'uploaded' },
+  attempts:{type:Number,default:0},
+  leaseToken:{type:String,default:null},
+  leaseUntil:{type:Date,default:null},
+  extractionMode:{type:String,enum:['offline','groq'],default:'offline'},
   pageCount:{ type:Number, default:0 },
   pages:{ type:[mongoose.Schema.Types.Mixed], default:[] },
   metadata:{ type:mongoose.Schema.Types.Mixed, default:{} },
@@ -19,4 +23,6 @@ const documentSchema = new mongoose.Schema({
   summary:{ type:String, default:'' },
   failureReason:{ type:String, default:'' }
 }, { timestamps:true })
+documentSchema.index({status:1,createdAt:1})
+documentSchema.index({status:1,leaseUntil:1})
 module.exports = mongoose.model('Document', documentSchema)

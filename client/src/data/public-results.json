@@ -1,0 +1,143 @@
+{
+  "dataset": "CORD v2",
+  "license": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
+  "subset": "test rows 0–9, fixed before evaluation; no tuning",
+  "sha256": "e7a051610703bb831e031097aeeae79c9404b15eafe8e17fdb2c5f38025edc8e",
+  "method": "Deterministic receipt extractor on annotated text, oracle receipt type; OCR unmeasured",
+  "documents": 10,
+  "fieldComparisons": 20,
+  "fieldAccuracy": 0.35,
+  "rows": [
+    {
+      "id": 0,
+      "truth": {
+        "total": 60000,
+        "tax": 5455
+      },
+      "predicted": {
+        "total": 60,
+        "tax": 5.455
+      },
+      "correct": 0,
+      "comparisons": 2
+    },
+    {
+      "id": 1,
+      "truth": {
+        "total": 91000,
+        "tax": null
+      },
+      "predicted": {
+        "total": 91000,
+        "tax": null
+      },
+      "correct": 2,
+      "comparisons": 2
+    },
+    {
+      "id": 2,
+      "truth": {
+        "total": 28,
+        "tax": null
+      },
+      "predicted": {
+        "total": 28000,
+        "tax": null
+      },
+      "correct": 1,
+      "comparisons": 2
+    },
+    {
+      "id": 3,
+      "truth": {
+        "total": 11,
+        "tax": null
+      },
+      "predicted": {
+        "total": 11000,
+        "tax": null
+      },
+      "correct": 1,
+      "comparisons": 2
+    },
+    {
+      "id": 4,
+      "truth": {
+        "total": 174.6,
+        "tax": null
+      },
+      "predicted": {
+        "total": 174600,
+        "tax": null
+      },
+      "correct": 1,
+      "comparisons": 2
+    },
+    {
+      "id": 5,
+      "truth": {
+        "total": 31000,
+        "tax": 2818
+      },
+      "predicted": {
+        "total": 31,
+        "tax": null
+      },
+      "correct": 0,
+      "comparisons": 2
+    },
+    {
+      "id": 6,
+      "truth": {
+        "total": 46,
+        "tax": null
+      },
+      "predicted": {
+        "total": 46000,
+        "tax": null
+      },
+      "correct": 1,
+      "comparisons": 2
+    },
+    {
+      "id": 7,
+      "truth": {
+        "total": 111,
+        "tax": 10.091
+      },
+      "predicted": {
+        "total": 111000,
+        "tax": null
+      },
+      "correct": 0,
+      "comparisons": 2
+    },
+    {
+      "id": 8,
+      "truth": {
+        "total": 50,
+        "tax": 4.545
+      },
+      "predicted": {
+        "total": 45455,
+        "tax": null
+      },
+      "correct": 0,
+      "comparisons": 2
+    },
+    {
+      "id": 9,
+      "truth": {
+        "total": null,
+        "tax": null
+      },
+      "predicted": {
+        "total": 36000,
+        "tax": null
+      },
+      "correct": 1,
+      "comparisons": 2
+    }
+  ]
+}
