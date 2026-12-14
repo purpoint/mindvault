@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T14:32:15.912Z",
+  "generatedAt": "2026-12-14T14:58:48.645Z",
   "source": "Deterministic synthetic text generator; no OCR, PDFs, or real receipts",
   "runtime": {
     "node": "v25.2.1",
@@ -19,7 +19,7 @@
     "evidenceDenominator": 419,
     "lineItemCountAccuracy": 1,
     "lineItemDenominator": 46,
-    "meanLatencyMs": 0.03426769565217399,
+    "meanLatencyMs": 0.03487273913043482,
     "failures": 0,
     "confusion": {
       "invoice": {
@@ -49,7 +49,7 @@
     "evidenceDenominator": 130,
     "lineItemCountAccuracy": 1,
     "lineItemDenominator": 14,
-    "meanLatencyMs": 0.009233607142857814,
+    "meanLatencyMs": 0.009418142857142773,
     "failures": 0,
     "confusion": {
       "invoice": {

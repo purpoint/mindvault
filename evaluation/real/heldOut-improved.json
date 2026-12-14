@@ -1,0 +1,1544 @@
+{
+  "partition": "heldOut",
+  "mode": "improved",
+  "model": "Tesseract.js 7.0.0, eng",
+  "sharp": {
+    "aom": "3.15.3",
+    "archive": "3.8.11",
+    "cairo": "1.18.6",
+    "cgif": "0.5.4",
+    "exif": "0.6.26",
+    "expat": "2.11.0",
+    "ffi": "3.8.2",
+    "fontconfig": "2.18.4",
+    "freetype": "2.15.0",
+    "fribidi": "1.0.18",
+    "glib": "2.91.0",
+    "harfbuzz": "15.2.0",
+    "heif": "1.23.7",
+    "highway": "1.4.0",
+    "imagequant": "2.4.1",
+    "lcms": "2.20",
+    "mozjpeg": "0826579",
+    "pango": "1.58.2",
+    "pixman": "0.46.4",
+    "png": "1.6.59",
+    "proxy-libintl": "0.5",
+    "rsvg": "2.63.4",
+    "tiff": "4.7.2",
+    "uhdr": "2.0.2",
+    "vips": "8.18.8",
+    "webp": "1.6.0",
+    "xml2": "2.15.4",
+    "zlib-ng": "2.3.3",
+    "sharp": "0.35.6"
+  },
+  "runtime": {
+    "node": "v25.2.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 10
+  },
+  "results": [
+    {
+      "id": 60,
+      "variant": "original",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "d57ab96e4fee8256129979500abae021dc5f3a678f293392ec1147d68c382f02",
+      "ocr": {
+        "characters": 146,
+        "words": 28,
+        "charErrors": 21,
+        "wordErrors": 11,
+        "cer": 0.14383561643835616,
+        "wer": 0.39285714285714285
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 71,
+      "error": null,
+      "latencyMs": 27505.570499999998
+    },
+    {
+      "id": 60,
+      "variant": "noise",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "3c033bcc9450966a059176aeb14529753d7e6254a7d00dd4ebd225ac3d2cbb1d",
+      "ocr": {
+        "characters": 146,
+        "words": 28,
+        "charErrors": 88,
+        "wordErrors": 33,
+        "cer": 0.6027397260273972,
+        "wer": 1.1785714285714286
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "rotationDegrees": -7,
+      "confidence": 35,
+      "error": null,
+      "latencyMs": 8849.818291
+    },
+    {
+      "id": 60,
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "ddfcfb98c7f11ba0c4b3a7d369b76be97a54e045ed70ca5e013885bf61fdf8b9",
+      "ocr": {
+        "characters": 146,
+        "words": 28,
+        "charErrors": 25,
+        "wordErrors": 14,
+        "cer": 0.17123287671232876,
+        "wer": 0.5
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "i ZX",
+          "quantity": null,
+          "unitPrice": 12500,
+          "lineTotal": 24000,
+          "evidence": {
+            "page": 1,
+            "text": "i ZX 12.500 24.000",
+            "bbox": {
+              "x0": 66,
+              "y0": 908,
+              "x1": 793,
+              "y1": 974
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 270,
+      "confidence": 66,
+      "error": null,
+      "latencyMs": 3126.2722499999945
+    },
+    {
+      "id": 60,
+      "variant": "skew7",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "8a1f363dfe32d88f0fecb1d65e1b501179bc614c71a646b0d513f7aed85f98c5",
+      "ocr": {
+        "characters": 146,
+        "words": 28,
+        "charErrors": 19,
+        "wordErrors": 8,
+        "cer": 0.13013698630136986,
+        "wer": 0.2857142857142857
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "ee tm mm mmm et mmm —— §",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 7,
+          "evidence": {
+            "page": 1,
+            "text": "ee tm mm mmm et mmm —— § 7.",
+            "bbox": {
+              "x0": 414,
+              "y0": 860,
+              "x1": 1271,
+              "y1": 910
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": -7,
+      "confidence": 45,
+      "error": null,
+      "latencyMs": 2818.386958999996
+    },
+    {
+      "id": 61,
+      "variant": "original",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "ed461eed7ef82e4aca26397d26bc32359e4ad384219f09f65a527aeb7e815657",
+      "ocr": {
+        "characters": 257,
+        "words": 54,
+        "charErrors": 113,
+        "wordErrors": 36,
+        "cer": 0.4396887159533074,
+        "wer": 0.6666666666666666
+      },
+      "table": {
+        "expectedRows": 6,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 12,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "AREN - AREW",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 8,
+          "evidence": {
+            "page": 1,
+            "text": "AREN - AREW 8.0",
+            "bbox": {
+              "x0": 63,
+              "y0": 866,
+              "x1": 565,
+              "y1": 898
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "DISC ITEM",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 1000,
+          "evidence": {
+            "page": 1,
+            "text": "DISC ITEM 1.000",
+            "bbox": {
+              "x0": 60,
+              "y0": 906,
+              "x1": 583,
+              "y1": 938
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "AMOUNT y",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 21,
+          "evidence": {
+            "page": 1,
+            "text": "AMOUNT y 21",
+            "bbox": {
+              "x0": 59,
+              "y0": 949,
+              "x1": 574,
+              "y1": 982
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 70,
+      "error": null,
+      "latencyMs": 2906.7784580000007
+    },
+    {
+      "id": 61,
+      "variant": "noise",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "b4d505b630a77031deb01160a858fab96534e5b10ad5a1a902143b28ec132206",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 257,
+        "words": 54,
+        "charErrors": 257,
+        "wordErrors": 54,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 6,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 12
+      },
+      "latencyMs": 4920.069457999998
+    },
+    {
+      "id": 61,
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "7f3ba5db8df15465f705842a04f2c780b988cd46b2db6758b9c297d5844dfb82",
+      "ocr": {
+        "characters": 257,
+        "words": 54,
+        "charErrors": 93,
+        "wordErrors": 29,
+        "cer": 0.36186770428015563,
+        "wer": 0.5370370370370371
+      },
+      "table": {
+        "expectedRows": 6,
+        "predictedRows": 3,
+        "exactRows": 1,
+        "exactCells": 3,
+        "expectedCells": 12,
+        "rowPrecision": 0.3333333333333333,
+        "rowRecall": 0.16666666666666666,
+        "cellAccuracy": 0.25
+      },
+      "predicted": [
+        {
+          "description": "DISC ITEM",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 10,
+          "evidence": {
+            "page": 1,
+            "text": "DISC ITEM 10.00",
+            "bbox": {
+              "x0": 52,
+              "y0": 595,
+              "x1": 451,
+              "y1": 623
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "AREM - AREW",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 8000,
+          "evidence": {
+            "page": 1,
+            "text": "AREM - AREW 8.000",
+            "bbox": {
+              "x0": 50,
+              "y0": 691,
+              "x1": 480,
+              "y1": 719
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "MIKA SEDANG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "MIKA SEDANG 0",
+            "bbox": {
+              "x0": 37,
+              "y0": 955,
+              "x1": 490,
+              "y1": 982
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 270,
+      "confidence": 54,
+      "error": null,
+      "latencyMs": 2248.8568340000056
+    },
+    {
+      "id": 61,
+      "variant": "skew7",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "238d4194eb4be696a28e21139681048fa7973961d374facf3249fd470318566e",
+      "ocr": {
+        "characters": 257,
+        "words": 54,
+        "charErrors": 219,
+        "wordErrors": 56,
+        "cer": 0.8521400778210116,
+        "wer": 1.037037037037037
+      },
+      "table": {
+        "expectedRows": 6,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 12,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "re, A {5 A 22% jf 3 2's",
+          "quantity": 3,
+          "unitPrice": null,
+          "lineTotal": 2,
+          "evidence": {
+            "page": 1,
+            "text": "3 re, A {5 A 22% jf 3 2's 2.",
+            "bbox": {
+              "x0": 2,
+              "y0": 1846,
+              "x1": 534,
+              "y1": 1940
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 180,
+      "confidence": 35,
+      "error": null,
+      "latencyMs": 1370.6827090000006
+    },
+    {
+      "id": 62,
+      "variant": "original",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "bf54643d2aea31d04abd5699963dc55b3599a7bb7cfe690ff0b14eb775e9e77f",
+      "ocr": {
+        "characters": 73,
+        "words": 16,
+        "charErrors": 10,
+        "wordErrors": 6,
+        "cer": 0.136986301369863,
+        "wer": 0.375
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.25
+      },
+      "predicted": [
+        {
+          "description": "XK] Java Tea (4",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 18000,
+          "evidence": {
+            "page": 1,
+            "text": "1 XK] Java Tea (4 18.000",
+            "bbox": {
+              "x0": 82,
+              "y0": 953,
+              "x1": 1166,
+              "y1": 1083
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 58,
+      "error": null,
+      "latencyMs": 2414.0547080000033
+    },
+    {
+      "id": 62,
+      "variant": "noise",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "a2e19164befc20ec8f8091fe48de4a673335358e9d5768cddf8c1621588a6a0c",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 73,
+        "words": 16,
+        "charErrors": 73,
+        "wordErrors": 16,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4
+      },
+      "latencyMs": 5351.237333999998
+    },
+    {
+      "id": 62,
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "47262ba971c40f87fa75e791b0b0ae2df98f3150526b3a112478a0e01ad0733b",
+      "ocr": {
+        "characters": 73,
+        "words": 16,
+        "charErrors": 30,
+        "wordErrors": 12,
+        "cer": 0.410958904109589,
+        "wer": 0.75
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.25
+      },
+      "predicted": [
+        {
+          "description": "Combo 2",
+          "quantity": 1,
+          "unitPrice": 30,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "1 Combo 2 30. 000",
+            "bbox": {
+              "x0": 63,
+              "y0": 853,
+              "x1": 909,
+              "y1": 919
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 270,
+      "confidence": 56,
+      "error": null,
+      "latencyMs": 2879.630250000002
+    },
+    {
+      "id": 62,
+      "variant": "skew7",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "bc2da3205315367029f2dcbbf4f7630f9efced81cdcc0083c0b9d89faee50177",
+      "ocr": {
+        "characters": 73,
+        "words": 16,
+        "charErrors": 14,
+        "wordErrors": 11,
+        "cer": 0.1917808219178082,
+        "wer": 0.6875
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "XX] Java Tea (M)",
+          "quantity": 1,
+          "unitPrice": 18,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "1 XX] Java Tea (M) 18. 000",
+            "bbox": {
+              "x0": 189,
+              "y0": 935,
+              "x1": 1159,
+              "y1": 1128
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 72,
+      "error": null,
+      "latencyMs": 1822.2632079999967
+    },
+    {
+      "id": 63,
+      "variant": "original",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "0c2a40bde981801e8e1d5aa4427ff68ed9aca7d572c1d19030ff4e3446e373d2",
+      "ocr": {
+        "characters": 135,
+        "words": 26,
+        "charErrors": 0,
+        "wordErrors": 0,
+        "cer": 0,
+        "wer": 0
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 3,
+        "exactRows": 2,
+        "exactCells": 4,
+        "expectedCells": 4,
+        "rowPrecision": 0.6666666666666666,
+        "rowRecall": 1,
+        "cellAccuracy": 1
+      },
+      "predicted": [
+        {
+          "description": "Kopi Susu Kampung.",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 19000,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung. x1 19.000",
+            "bbox": {
+              "x0": 24,
+              "y0": 1271,
+              "x1": 1163,
+              "y1": 1322
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Kopi Susu Kampung Less Ice",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung Less Ice 0",
+            "bbox": {
+              "x0": 70,
+              "y0": 1392,
+              "x1": 852,
+              "y1": 1442
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Kopi Susu Kampung.",
+          "quantity": 2,
+          "unitPrice": null,
+          "lineTotal": 38000,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung. X2 38.000",
+            "bbox": {
+              "x0": 26,
+              "y0": 1448,
+              "x1": 1160,
+              "y1": 1502
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 86,
+      "error": null,
+      "latencyMs": 2793.3299160000024
+    },
+    {
+      "id": 63,
+      "variant": "noise",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "d43bc8dbe5919202c6c6a714da271b7047dc3e2f33d7fc1c97fa3438a6adcf39",
+      "ocr": {
+        "characters": 135,
+        "words": 26,
+        "charErrors": 10,
+        "wordErrors": 4,
+        "cer": 0.07407407407407407,
+        "wer": 0.15384615384615385
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 4,
+        "exactRows": 1,
+        "exactCells": 3,
+        "expectedCells": 4,
+        "rowPrecision": 0.25,
+        "rowRecall": 0.5,
+        "cellAccuracy": 0.75
+      },
+      "predicted": [
+        {
+          "description": "Kopi Susu Kampung.",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 19000,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung. x1 19.000",
+            "bbox": {
+              "x0": 24,
+              "y0": 1271,
+              "x1": 1163,
+              "y1": 1322
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Kopi Susu Kampung Less Ice",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung Less Ice 0",
+            "bbox": {
+              "x0": 70,
+              "y0": 1391,
+              "x1": 852,
+              "y1": 1442
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Kopi Susu Kampung. X2 +",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 38000,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung. X2 + 38.000",
+            "bbox": {
+              "x0": 26,
+              "y0": 1448,
+              "x1": 1160,
+              "y1": 1502
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Subtota) |",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 57000,
+          "evidence": {
+            "page": 1,
+            "text": "Subtota) | 57.000",
+            "bbox": {
+              "x0": 28,
+              "y0": 1624,
+              "x1": 1157,
+              "y1": 1678
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 65,
+      "error": null,
+      "latencyMs": 3317.639791999987
+    },
+    {
+      "id": 63,
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "42a75f9931cc82274a4f081eef4fe0e65bab7449e13b3be16a64e582ce069f55",
+      "ocr": {
+        "characters": 135,
+        "words": 26,
+        "charErrors": 0,
+        "wordErrors": 0,
+        "cer": 0,
+        "wer": 0
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 3,
+        "exactRows": 2,
+        "exactCells": 4,
+        "expectedCells": 4,
+        "rowPrecision": 0.6666666666666666,
+        "rowRecall": 1,
+        "cellAccuracy": 1
+      },
+      "predicted": [
+        {
+          "description": "Kopi Susu Kampung.",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 19000,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung. x1 19.000",
+            "bbox": {
+              "x0": 19,
+              "y0": 1016,
+              "x1": 930,
+              "y1": 1057
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Kopi Susu Kampung Less Ice",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung Less Ice 0",
+            "bbox": {
+              "x0": 56,
+              "y0": 1113,
+              "x1": 682,
+              "y1": 1153
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Kopi Susu Kampung.",
+          "quantity": 2,
+          "unitPrice": null,
+          "lineTotal": 38000,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung. x2 38.000",
+            "bbox": {
+              "x0": 21,
+              "y0": 1158,
+              "x1": 928,
+              "y1": 1201
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 270,
+      "confidence": 86,
+      "error": null,
+      "latencyMs": 2885.8719580000034
+    },
+    {
+      "id": 63,
+      "variant": "skew7",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "7b66dac108bb51fa27848cab04912d700cd9c5ac8f7a27337a23eac2cd50720b",
+      "ocr": {
+        "characters": 135,
+        "words": 26,
+        "charErrors": 1,
+        "wordErrors": 1,
+        "cer": 0.007407407407407408,
+        "wer": 0.038461538461538464
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 3,
+        "exactRows": 2,
+        "exactCells": 4,
+        "expectedCells": 4,
+        "rowPrecision": 0.6666666666666666,
+        "rowRecall": 1,
+        "cellAccuracy": 1
+      },
+      "predicted": [
+        {
+          "description": "Kopi Susu Kampung.",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 19000,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung. x1 19.000",
+            "bbox": {
+              "x0": 249,
+              "y0": 1329,
+              "x1": 1317,
+              "y1": 1377
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Kopi Susu Kampung Less Ice",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung Less Ice 0",
+            "bbox": {
+              "x0": 292,
+              "y0": 1442,
+              "x1": 1026,
+              "y1": 1490
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Kopi Susu Kampung.",
+          "quantity": 2,
+          "unitPrice": null,
+          "lineTotal": 38000,
+          "evidence": {
+            "page": 1,
+            "text": "Kopi Susu Kampung. x2 38.000",
+            "bbox": {
+              "x0": 251,
+              "y0": 1495,
+              "x1": 1315,
+              "y1": 1546
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": -7,
+      "confidence": 87,
+      "error": null,
+      "latencyMs": 2744.650416999997
+    },
+    {
+      "id": 64,
+      "variant": "original",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "0f501a47ee03d130bf39fbef7213cbb46f7b353b5205dd913b7ad91ff0e04b47",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 56,
+        "words": 9,
+        "charErrors": 56,
+        "wordErrors": 9,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2
+      },
+      "latencyMs": 2196.467625000005
+    },
+    {
+      "id": 64,
+      "variant": "noise",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "0eb3ba4fa35dad3160d68ce807dd1e24336abfb87e84091c30b58d00b87f9f5e",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 56,
+        "words": 9,
+        "charErrors": 56,
+        "wordErrors": 9,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2
+      },
+      "latencyMs": 22672.085208000004
+    },
+    {
+      "id": 64,
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "09c565e758aae11239de328cec5208bb9a3de7d1217796a386eaf5dbc2e24b1f",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 56,
+        "words": 9,
+        "charErrors": 56,
+        "wordErrors": 9,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2
+      },
+      "latencyMs": 2316.5179579999967
+    },
+    {
+      "id": 64,
+      "variant": "skew7",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "5fb09281fd435de2091e97b1611af0d7a4066da6e3b1e11b4528aa4c8dfe7958",
+      "ocr": {
+        "characters": 56,
+        "words": 9,
+        "charErrors": 34,
+        "wordErrors": 7,
+        "cer": 0.6071428571428571,
+        "wer": 0.7777777777777778
+      },
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.5
+      },
+      "predicted": [
+        {
+          "description": "SINGLE rope",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 16000,
+          "evidence": {
+            "page": 1,
+            "text": "SINGLE rope 16.000",
+            "bbox": {
+              "x0": 266,
+              "y0": 1021,
+              "x1": 928,
+              "y1": 1172
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 48,
+      "error": null,
+      "latencyMs": 1072.2027909999888
+    },
+    {
+      "id": 65,
+      "variant": "original",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "1ab333598e2106517664e863403bfc3e651b3f07c92eac52451f92d7a5fc8ab8",
+      "ocr": {
+        "characters": 66,
+        "words": 13,
+        "charErrors": 6,
+        "wordErrors": 6,
+        "cer": 0.09090909090909091,
+        "wer": 0.46153846153846156
+      },
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.5
+      },
+      "predicted": [
+        {
+          "description": "otal",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 13000,
+          "evidence": {
+            "page": 1,
+            "text": "otal 13.000",
+            "bbox": {
+              "x0": 92,
+              "y0": 1274,
+              "x1": 975,
+              "y1": 1332
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 56,
+      "error": null,
+      "latencyMs": 1431.5235409999877
+    },
+    {
+      "id": 65,
+      "variant": "noise",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "932d611d1b2b2e66376c0db7feedf59ba1064c849303e6c3c9875e452e228bd9",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 66,
+        "words": 13,
+        "charErrors": 66,
+        "wordErrors": 13,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2
+      },
+      "latencyMs": 10256.74949999999
+    },
+    {
+      "id": 65,
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "dcd8e1aea213ba8b74677968b278e9d0cd23b4ddbaaeddc16251aefe66067730",
+      "ocr": {
+        "characters": 66,
+        "words": 13,
+        "charErrors": 6,
+        "wordErrors": 6,
+        "cer": 0.09090909090909091,
+        "wer": 0.46153846153846156
+      },
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.5
+      },
+      "predicted": [
+        {
+          "description": "otal",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 13000,
+          "evidence": {
+            "page": 1,
+            "text": "otal 13.000",
+            "bbox": {
+              "x0": 73,
+              "y0": 1019,
+              "x1": 779,
+              "y1": 1065
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": 270,
+      "confidence": 59,
+      "error": null,
+      "latencyMs": 1661.7064580000006
+    },
+    {
+      "id": 65,
+      "variant": "skew7",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "e87d55ff9d9fa74fa1ff2c6b17cf17a7bc1c98d68f4a8472fb0e347ef8cbb9b2",
+      "ocr": {
+        "characters": 66,
+        "words": 13,
+        "charErrors": 33,
+        "wordErrors": 12,
+        "cer": 0.5,
+        "wer": 0.9230769230769231
+      },
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 41,
+      "error": null,
+      "latencyMs": 1523.4052909999882
+    },
+    {
+      "id": 66,
+      "variant": "original",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "15399c3b013941b4719a91ff3441ca5a187b0f1fdb58b81d111eef60caad7082",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 108,
+        "words": 19,
+        "charErrors": 108,
+        "wordErrors": 19,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4
+      },
+      "latencyMs": 5085.853749999995
+    },
+    {
+      "id": 66,
+      "variant": "noise",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "5c695f4f2aea11372643a085a7d1b55dfa3282a86f137b043b93b3e0c78f87ad",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 108,
+        "words": 19,
+        "charErrors": 108,
+        "wordErrors": 19,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4
+      },
+      "latencyMs": 21318.28175000001
+    },
+    {
+      "id": 66,
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "e9388e15512cce8802faee3fa9e00a7b48c158683323f8c5bb458c3144ff6f3c",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 108,
+        "words": 19,
+        "charErrors": 108,
+        "wordErrors": 19,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4
+      },
+      "latencyMs": 3061.856541999994
+    },
+    {
+      "id": 66,
+      "variant": "skew7",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "10356d0104b70546a082f210e279fef1cbc27b8d6cefe04b59f2fa27c4b4365b",
+      "ocr": {
+        "characters": 108,
+        "words": 19,
+        "charErrors": 211,
+        "wordErrors": 68,
+        "cer": 1.9537037037037037,
+        "wer": 3.5789473684210527
+      },
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "2 IRS ERY) LAA RY NIV)",
+          "quantity": 4,
+          "unitPrice": null,
+          "lineTotal": 3,
+          "evidence": {
+            "page": 1,
+            "text": "4 2 IRS ERY) LAA RY NIV) 3",
+            "bbox": {
+              "x0": 245,
+              "y0": 1501,
+              "x1": 1323,
+              "y1": 1538
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "(| piled AVI (08",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 3,
+          "evidence": {
+            "page": 1,
+            "text": "/ 1 (| piled AVI (08 3",
+            "bbox": {
+              "x0": 245,
+              "y0": 1618,
+              "x1": 1317,
+              "y1": 1686
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "SERS 18 (30¢ ]",
+          "quantity": 4,
+          "unitPrice": null,
+          "lineTotal": 2,
+          "evidence": {
+            "page": 1,
+            "text": "4 SERS 18 (30¢ ] 2",
+            "bbox": {
+              "x0": 312,
+              "y0": 1624,
+              "x1": 1428,
+              "y1": 1657
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "warnings": [
+        "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+      ],
+      "rotationDegrees": -7,
+      "confidence": 35,
+      "error": null,
+      "latencyMs": 3288.7766249999986
+    },
+    {
+      "id": 67,
+      "variant": "original",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "af15d331f859d93d927deaf873b0039398fbc206ebee583f73b6dab45f9089a5",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 85,
+        "words": 14,
+        "charErrors": 85,
+        "wordErrors": 14,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 0,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 0
+      },
+      "latencyMs": 5671.6953329999815
+    },
+    {
+      "id": 67,
+      "variant": "noise",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "0f09240b0f60bc6209f605b2bdf029f6f2c58e7a606275673f13d4efa5365611",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 85,
+        "words": 14,
+        "charErrors": 85,
+        "wordErrors": 14,
+        "cer": 1,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 0,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 0
+      },
+      "latencyMs": 15409.42087500001
+    },
+    {
+      "id": 67,
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "d0c548b6a291caa15ed685b07268c691467d7bba4bef6b09be91efab8e1075b7",
+      "ocr": {
+        "characters": 85,
+        "words": 14,
+        "charErrors": 66,
+        "wordErrors": 12,
+        "cer": 0.7764705882352941,
+        "wer": 0.8571428571428571
+      },
+      "table": {
+        "expectedRows": 0,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 0,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "rotationDegrees": 270,
+      "confidence": 30,
+      "error": null,
+      "latencyMs": 3688.1285830000124
+    },
+    {
+      "id": 67,
+      "variant": "skew7",
+      "partition": "heldOut",
+      "mode": "improved",
+      "imageSha256": "47091eef8aafbdd6cde7a25b21d25fec217b051bc65012cc88585bf7eb68f1a0",
+      "ocr": {
+        "characters": 85,
+        "words": 14,
+        "charErrors": 63,
+        "wordErrors": 14,
+        "cer": 0.7411764705882353,
+        "wer": 1
+      },
+      "table": {
+        "expectedRows": 0,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 0,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "rotationDegrees": 0,
+      "confidence": 38,
+      "error": null,
+      "latencyMs": 2770.4439160000184
+    }
+  ]
+}

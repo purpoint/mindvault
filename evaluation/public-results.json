@@ -74,7 +74,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 1,
@@ -97,7 +99,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 2,
@@ -125,7 +129,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 3,
@@ -153,7 +159,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 4,
@@ -177,7 +185,8 @@
             }
           },
           "warnings": [
-            "Invalid total on page 1"
+            "Invalid total on page 1",
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
           ]
         },
         {
@@ -206,7 +215,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 6,
@@ -229,7 +240,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 7,
@@ -257,7 +270,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 8,
@@ -280,7 +295,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 9,
@@ -303,7 +320,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 10,
@@ -326,7 +345,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 11,
@@ -354,7 +375,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 12,
@@ -377,7 +400,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 13,
@@ -405,7 +430,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 14,
@@ -433,7 +460,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 15,
@@ -461,7 +490,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 16,
@@ -484,7 +515,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 17,
@@ -507,7 +540,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 18,
@@ -530,7 +565,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 19,
@@ -553,7 +590,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 20,
@@ -581,7 +620,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 21,
@@ -609,7 +650,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 22,
@@ -637,7 +680,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 23,
@@ -665,7 +710,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 24,
@@ -688,7 +735,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 25,
@@ -716,7 +765,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 26,
@@ -739,7 +790,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 27,
@@ -767,7 +820,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 28,
@@ -790,7 +845,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 29,
@@ -813,7 +870,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 30,
@@ -836,7 +895,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 31,
@@ -859,7 +920,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 32,
@@ -882,7 +945,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 33,
@@ -905,7 +970,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 34,
@@ -933,7 +1000,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 35,
@@ -961,7 +1030,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 36,
@@ -989,7 +1060,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 37,
@@ -1017,7 +1090,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 38,
@@ -1040,7 +1115,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 39,
@@ -1068,7 +1145,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 40,
@@ -1096,7 +1175,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 41,
@@ -1124,7 +1205,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 42,
@@ -1147,7 +1230,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 43,
@@ -1170,7 +1255,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 44,
@@ -1198,7 +1285,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 45,
@@ -1226,7 +1315,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 46,
@@ -1249,7 +1340,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 47,
@@ -1272,7 +1365,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 48,
@@ -1300,7 +1395,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 49,
@@ -1323,7 +1420,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         }
       ]
     },
@@ -1375,7 +1474,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 11,
@@ -1398,7 +1499,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 12,
@@ -1416,7 +1519,8 @@
           },
           "evidence": {},
           "warnings": [
-            "Conflicting total amounts; review required"
+            "Conflicting total amounts; review required",
+            "No supported receipt item rows detected; review source"
           ]
         },
         {
@@ -1446,7 +1550,8 @@
             }
           },
           "warnings": [
-            "Conflicting total amounts; review required"
+            "Conflicting total amounts; review required",
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
           ]
         },
         {
@@ -1475,7 +1580,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 15,
@@ -1498,7 +1605,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 16,
@@ -1526,7 +1635,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 17,
@@ -1549,7 +1660,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 18,
@@ -1566,7 +1679,9 @@
             "tax": null
           },
           "evidence": {},
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 19,
@@ -1594,7 +1709,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 20,
@@ -1617,7 +1734,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 21,
@@ -1634,7 +1753,9 @@
             "tax": null
           },
           "evidence": {},
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 22,
@@ -1657,7 +1778,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 23,
@@ -1680,7 +1803,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 24,
@@ -1703,7 +1828,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 25,
@@ -1726,7 +1853,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 26,
@@ -1749,7 +1878,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 27,
@@ -1777,7 +1908,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 28,
@@ -1805,7 +1938,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 29,
@@ -1833,7 +1968,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 30,
@@ -1861,7 +1998,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 31,
@@ -1889,7 +2028,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 32,
@@ -1912,7 +2053,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 33,
@@ -1940,7 +2083,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 34,
@@ -1968,7 +2113,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 35,
@@ -1991,7 +2138,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 36,
@@ -2014,7 +2163,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 37,
@@ -2037,7 +2188,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 38,
@@ -2065,7 +2218,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 39,
@@ -2082,7 +2237,9 @@
             "tax": null
           },
           "evidence": {},
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 40,
@@ -2105,7 +2262,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 41,
@@ -2122,7 +2281,9 @@
             "tax": null
           },
           "evidence": {},
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 42,
@@ -2150,7 +2311,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 43,
@@ -2168,7 +2331,8 @@
           },
           "evidence": {},
           "warnings": [
-            "Conflicting total amounts; review required"
+            "Conflicting total amounts; review required",
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
           ]
         },
         {
@@ -2192,7 +2356,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 45,
@@ -2215,7 +2381,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 46,
@@ -2238,7 +2406,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 47,
@@ -2261,7 +2431,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 48,
@@ -2289,7 +2461,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "No supported receipt item rows detected; review source"
+          ]
         },
         {
           "id": 49,
@@ -2306,7 +2480,9 @@
             "tax": null
           },
           "evidence": {},
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 50,
@@ -2334,7 +2510,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 51,
@@ -2362,7 +2540,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 52,
@@ -2385,7 +2565,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 53,
@@ -2413,7 +2595,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 54,
@@ -2436,7 +2620,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 55,
@@ -2459,7 +2645,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 56,
@@ -2482,7 +2670,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 57,
@@ -2499,7 +2689,9 @@
             "tax": null
           },
           "evidence": {},
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 58,
@@ -2527,7 +2719,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         },
         {
           "id": 59,
@@ -2555,7 +2749,9 @@
               "bbox": null
             }
           },
-          "warnings": []
+          "warnings": [
+            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+          ]
         }
       ]
     }

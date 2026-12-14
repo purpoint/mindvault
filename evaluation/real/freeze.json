@@ -1,0 +1,30 @@
+{
+  "frozenAt": "2026-12-14T14:49:43.900Z",
+  "development": "CORD validation 50–57, inspected for development",
+  "heldOut": "CORD test 60–67 acquired but not inspected or evaluated before final freeze",
+  "variants": [
+    "original",
+    "noise",
+    "rotated90",
+    "skew7"
+  ],
+  "inferenceHashes": {
+    "server/services/ocr.service.js": "e888e2c49679d7e9a762bf3034ea63bb366fbae1433f3960abb7434a0dcd707a",
+    "server/services/ocr-rows.service.js": "ded8eae025b65b809298a5f69843e7487beb8855e448b280e2daa8eff1082525",
+    "server/services/receipt-table.service.js": "f4ed4dd160a8ff3f3502ee84fd734c469cae719cdf81fa9b2e1594a90e506b4f",
+    "server/services/tables.service.js": "f3edeb6b96565f3970d57bf21fa4ae6c3841b152b6e9e5865bc50a13921b4510",
+    "server/services/layout.service.js": "2e64c64cb6b7e75e19ad01286c25a8830b0e0c328fdfa898c91dc90bb82c509d",
+    "server/services/money.service.js": "59974e2c62dac850bd6e5f1d4f14dbe8596e4ee4824f4fe864d93175d40ff21c",
+    "server/services/intelligence.service.js": "39b60ccaf7fd99512749134d1c6246e6bff5d104e2cb8bf2a7b06c15a8d020fe",
+    "evaluation/real/metrics.js": "78afe8b94f0cb23d63f395e29fc5968b1ebf24c07b6aeb4c3de206c84b7c666c",
+    "evaluation/real/variants.js": "c548f27170f775c73c716757c4e519c9d0d573d54bdf35f0d485c32c46b7e4c0"
+  },
+  "reason": "Development-only quality rejection for unreadable OCR; no held-out results were used",
+  "baselineCommit": "8d5902f",
+  "baselineHashes": {
+    "evaluation/baselines/image-v1/layout.service.js": "2e64c64cb6b7e75e19ad01286c25a8830b0e0c328fdfa898c91dc90bb82c509d",
+    "evaluation/baselines/image-v1/money.service.js": "59974e2c62dac850bd6e5f1d4f14dbe8596e4ee4824f4fe864d93175d40ff21c",
+    "evaluation/baselines/image-v1/ocr.js": "7147a49dd7c9caad96a961152d03dab476012bfa8dbdacc2f0a82b5ea838553f",
+    "evaluation/baselines/image-v1/tables.service.js": "4bc1fdab7bbd1c6542cb897eddc8eb96490e03afedb7b17b553fc15ed3a2f53b"
+  }
+}

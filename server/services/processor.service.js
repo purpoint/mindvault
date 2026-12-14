@@ -16,7 +16,7 @@ async function processDocument(documentId) {
     const classification = classify(result.pages)
     let extraction = extractFields(classification.type, result.pages)
     if(doc.extractionMode==='groq') extraction=await require('./structured.service').extractWithGroq(classification.type,result.pages,extraction)
-    const pageData = result.pages.map(page => ({ number:page.number, text:page.text, method:page.method, regions:page.regions }))
+    const pageData = result.pages.map(page => ({ number:page.number, text:page.text, method:page.method, regions:page.regions, coordinateSpace:page.coordinateSpace, rotationDegrees:page.rotationDegrees, normalizedDimensions:page.normalizedDimensions, preparedDimensions:page.preparedDimensions, crop:page.crop, originalDimensions:page.originalDimensions }))
     await Document.findByIdAndUpdate(documentId, {
       mimeType:result.mimeType, pageCount:result.pageCount, metadata:result.metadata,
       pages:pageData, classification, extraction, reviewStatus:'unreviewed'

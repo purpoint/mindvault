@@ -3,6 +3,12 @@ on:
   push:
     branches: [main, feature/document-intelligence-upgrade]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      real_images:
+        description: 'Redownload and rerun the bounded public receipt image experiment'
+        type: boolean
+        default: false
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -33,6 +39,17 @@ jobs:
           QUEUE_TEST_URI: mongodb://127.0.0.1:27017/mindvault_ci
           RUN_OCR_TESTS: '1'
           RUN_EMBEDDING_TESTS: '1'
+      - run: node evaluation/real/check.js
+      - if: github.event_name == 'workflow_dispatch' && inputs.real_images
+        run: |
+          node evaluation/real/acquire.js development
+          node evaluation/real/acquire.js heldOut
+          node evaluation/real/run.js development baseline
+          node evaluation/real/run.js development improved
+          node evaluation/real/run.js heldOut baseline
+          node evaluation/real/run.js heldOut improved
+          node evaluation/real/report.js
+          node evaluation/real/check.js
       - run: node evaluation/run-public.js
       - run: node evaluation/run.js
       - run: node evaluation/run-ocr.js

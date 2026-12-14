@@ -68,14 +68,8 @@ async function limited(promise, deadline) {
   finally { clearTimeout(timer) }
 }
 async function ocrImage(filePath, worker, deadline) {
-  const result = await limited(worker.recognize(filePath, {}, {blocks:true}),deadline)
-  const data = result.data
-  const words=data.words || (data.blocks || []).flatMap(b=>(b.paragraphs || []).flatMap(p=>(p.lines || []).flatMap(l=>l.words || [])))
-  const regions = words.filter(w => clean(w.text)).map(w => ({
-    text: clean(w.text), bbox: w.bbox ? { x0:w.bbox.x0, y0:w.bbox.y0, x1:w.bbox.x1, y1:w.bbox.y1 } : null
-  }))
-  const rows=require('./layout.service').groupWords(regions)
-  return { text: rows.length?rows.map(r=>r.text).join('\n'):clean(data.text), regions }
+  const {number,...result}=await require('./ocr.service').recognize(worker,await fs.readFile(filePath),deadline)
+  return result
 }
 
 async function extractDocument(filePath, options = {}) {
@@ -185,7 +179,7 @@ function normalize(key, raw) {
 }
 function extractFields(type, pages) {
   const schema = fields[type] || {}
-  const result = {}, evidence = {}, warnings = []
+  const result = {}, evidence = {}, warnings = pages.flatMap(p=>p.warnings||[])
   for (const [key, pattern] of Object.entries(schema)) {
     result[key] = null
     for (const page of pages) {
@@ -201,7 +195,7 @@ function extractFields(type, pages) {
   if(type==='receipt'){const amounts=require('./receipt.service').receiptAmounts(pages);Object.assign(result,amounts.values);Object.assign(evidence,amounts.evidence);warnings.push(...amounts.warnings)}
   if (type === 'invoice' && result.subtotal != null && result.tax != null && result.totalAmount != null && Math.abs(result.subtotal + result.tax - result.totalAmount) > 0.02) warnings.push('Subtotal plus tax does not match total amount')
   warnings.push(...validateFields(type,result))
-  const {lineItems,warnings:tableWarnings}=require('./tables.service').extractTables(pages)
+  const {lineItems,warnings:tableWarnings}=require('./tables.service').extractTables(pages,{receipt:type==='receipt'})
   warnings.push(...tableWarnings)
   return { fields:result, evidence, warnings, lineItems }
 }

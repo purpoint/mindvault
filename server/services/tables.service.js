@@ -1,11 +1,11 @@
 const {groupWords}=require('./layout.service')
 const {parseMoney}=require('./money.service')
-function extractTables(pages){
+function extractTables(pages,options={}){
   const lineItems=[],warnings=[]
   for(const page of pages){
     let active=false, columns=null
     const geometric=page.method==='ocr' && (page.regions || []).length>0
-    const rows=geometric?groupWords(page.regions):page.text.split('\n').map(text=>({text}))
+    const rows=geometric?require('./ocr-rows.service').ocrRows(page):page.text.split('\n').map(text=>({text}))
     for(const row of rows){
       let line=row.text
       if(geometric && /description|item/i.test(line) && /qty|quantity/i.test(line) && /price/i.test(line) && /amount|total/i.test(line)){
@@ -34,6 +34,7 @@ function extractTables(pages){
       lineItems.push({description,quantity,unitPrice,lineTotal,evidence:{page:page.number,text:line,bbox:row.bbox || null}})
     }
   }
+  if(options.receipt && !lineItems.length){const receipt=require('./receipt-table.service').receiptTable(pages);return {lineItems:receipt.lineItems,warnings:[...warnings,...receipt.warnings]}}
   return {lineItems,warnings}
 }
 module.exports={extractTables}
