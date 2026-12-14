@@ -1,0 +1,9 @@
+{
+  "status": "rejected",
+  "reason": "Overall gains do not satisfy the frozen per-case cell preservation requirement. Do not ship the low-confidence description filter.",
+  "failedCases": [
+    "heldOut:84:rotated90",
+    "heldOut:93:noise"
+  ],
+  "nextDevelopment": "Test 84\u201399 explicitly promoted to development; next fresh held-out validation 66\u201381."
+}

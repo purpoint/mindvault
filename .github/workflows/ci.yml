@@ -42,14 +42,16 @@ jobs:
       - run: node evaluation/real/check.js
       - run: node evaluation/real-v2/check.js
       - run: node evaluation/real-v3/check.js
+      - run: node evaluation/real-v4/check.js
+      - run: node evaluation/real-v5/check.js
       - if: github.event_name == 'workflow_dispatch' && inputs.real_images
         run: |
-          node evaluation/real-v3/acquire.js development
-          node evaluation/real-v3/acquire.js heldOut
-          node evaluation/real-v3/run.js development
-          node evaluation/real-v3/run.js heldOut
-          node evaluation/real-v3/report.js
-          node evaluation/real-v3/check.js
+          node evaluation/real-v5/acquire.js development
+          node evaluation/real-v5/acquire.js heldOut
+          node evaluation/real-v5/run.js development
+          node evaluation/real-v5/run.js heldOut
+          node evaluation/real-v5/report.js
+          node evaluation/real-v5/check.js
       - run: node evaluation/run-public.js
       - run: node evaluation/run.js
       - run: node evaluation/run-ocr.js

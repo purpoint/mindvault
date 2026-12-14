@@ -35,9 +35,11 @@ function extractTables(pages,options={}){
     }
   }
   if(options.receipt && !lineItems.length){
-    const receipt=require('./receipt-table.service').receiptTable(pages)
-    const filtered=require('./receipt-precision.service').filterReceiptRows(receipt.lineItems)
-    return {...filtered,warnings:[...warnings,...receipt.warnings,...filtered.excludedRows.map(r=>`Page ${r.evidence.page}: excluded financial row from items: ${r.description}; source evidence retained`)]}
+    const prepared=require('./receipt-evidence.service').prepareReceiptEvidence(pages)
+    const receipt=require('./receipt-table.service').receiptTable(prepared.pages)
+    const separated=require('./receipt-evidence.service').separateQuantitySuffix(receipt.lineItems)
+    const filtered=require('./receipt-precision.service').filterReceiptRows(separated.lineItems)
+    return {...filtered,warnings:[...warnings,...prepared.warnings,...separated.warnings,...receipt.warnings,...filtered.excludedRows.map(r=>`Page ${r.evidence.page}: excluded ${r.reason==='Financial summary or payment row'?'financial row':'unsupported receipt row'} from items: ${r.description}; ${r.reason}; source evidence retained`)]}
   }
   return {lineItems,warnings}
 }

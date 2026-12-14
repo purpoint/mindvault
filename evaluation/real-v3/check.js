@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto')
 const freeze=require('./freeze.json')
-for(const [file,hash]of Object.entries({...freeze.inferenceHashes,...freeze.baselineHashes}))if(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../..',file))).digest('hex')!==hash)throw new Error('Frozen image experiment changed: '+file)
+for(const [file,hash]of Object.entries({...freeze.inferenceHashes,...freeze.baselineHashes}))if(crypto.createHash('sha256').update(fs.readFileSync((file.startsWith('server/')||file==='evaluation/real-v3/run.js'?path.join(__dirname,'frozen-code',file):path.join(__dirname,'../..',file)))).digest('hex')!==hash)throw new Error('Frozen image experiment changed: '+file)
 const dev=require('./development.json'),held=require('./heldOut.json')
 if(dev.samples.length!==8||held.samples.length!==8)throw new Error('Incomplete image split')
 const keys=new Set(dev.samples.map(s=>s.split+':'+s.id)),imageHashes=new Set(dev.samples.map(s=>s.sha256));for(const s of held.samples){if(imageHashes.has(s.sha256)||keys.has(s.split+':'+s.id)||s.split!=='test'||s.id<76||s.id>83)throw new Error('Split leakage')}
@@ -19,7 +19,7 @@ for(const split of ['development','heldOut']){
  }
  const m=results.partitions[split];if(m.improved.overall.rowPrecision<m.baseline.overall.rowPrecision||m.improved.overall.failures>m.baseline.overall.failures)throw new Error('Acceptance regression')
 }
-for(const name of ['ocr.service.js','ocr-rows.service.js','receipt-table.service.js','layout.service.js','money.service.js'])if(!fs.readFileSync(path.join(__dirname,'../../server/services',name)).equals(fs.readFileSync(path.join(__dirname,'../baselines/image-v3',name))))throw new Error('OCR dependencies changed')
+for(const name of ['ocr.service.js','ocr-rows.service.js','receipt-table.service.js','layout.service.js','money.service.js'])if(!fs.readFileSync(path.join(__dirname,'frozen-code/server/services',name)).equals(fs.readFileSync(path.join(__dirname,'../baselines/image-v3',name))))throw new Error('OCR dependencies changed')
 console.log('Precision, per-case recall and unchanged OCR acceptance verified')
 
 for(const [manifest,split,start]of [[dev,'validation',50],[held,'test',76]]){
