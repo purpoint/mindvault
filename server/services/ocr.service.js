@@ -20,8 +20,11 @@ async function prepare(input){
 function quality(regions){
  const labels=regions.filter(w=>/^(?:total|subtotal|cash|change|tax|invoice|receipt|amount|paid|date|qty|quantity|price|payment|tunai|kembali|pajak|item|description)$/i.test(w.text.replace(/[:.,]/g,''))).length
  const useful=regions.filter(w=>(w.confidence||0)>=55&&/^[a-z0-9.,()-]{3,}$/i.test(w.text))
- const itemRows=require('./ocr-rows.service').ocrRows({regions}).filter(r=>/^\W*\d+\s+[a-z].*\d[\d,.]*$/i.test(r.text)&&!/[=:]/.test(r.text)).length
- return labels*1000+itemRows*500+useful.reduce((n,w)=>n+w.confidence*w.text.length,0)/Math.max(1,regions.length)
+ const itemRows=require('./ocr-rows.service').ocrRows({regions}).filter(r=>{
+  const words=r.words.filter(w=>w.confidence>=45&&/[a-z0-9]/i.test(w.text)),text=words.map(w=>w.text).join(' ').replace(/^[^a-z0-9]+/i,'')
+  return words.length>=3 && /^\d+\s+[a-z].*\d[.,]\d{2,3}\W*$/i.test(text)
+ }).length
+ return labels*300+itemRows*1000+useful.reduce((n,w)=>n+w.confidence*w.text.length,0)/Math.max(1,regions.length)
 }
 async function read(worker,bytes,deadline){
  const {data}=await bounded(worker.recognize(bytes,{}, {blocks:true}),deadline);let lineId=0
@@ -45,8 +48,22 @@ async function recognize(worker,input,deadline=Date.now()+120000){
   const candidate=await read(worker,bytes,deadline),score=quality(candidate.regions)
   if(score>selectedScore){selectedScore=score;result=candidate;meta=await sharp(bytes).metadata();selectedAngle=angle;preprocessing=method}
  }
+ const acceptable=r=>r.text && r.confidence>=30 && r.regions.filter(w=>(w.confidence||0)>=45&&/[a-z0-9]{2}/i.test(w.text)).length>=3
+ let segmentationMode=6,preparedDimensions=prepared.preparedDimensions
+ const hasReceiptLabel=result.regions.some(w=>/^(?:total|subtotal|cash|change|tunai|kembali)$/i.test(w.text.replace(/[:.,]/g,'')))
+ const lacksReceiptRows=hasReceiptLabel&&require('./receipt-table.service').receiptTable([{number:1,regions:result.regions,segmentationMode:6}]).lineItems.length===0
+ if(!acceptable(result)||(hasReceiptLabel&&(result.confidence<55||lacksReceiptRows))){
+  const denoised=await sharp(prepared.rawBytes).resize({width:1200,height:1600,fit:'inside'}).median(3).png().toBuffer()
+  for(const angle of [...new Set([selectedAngle,Math.round(selectedAngle/90)*90])])for(const mode of [11,3]){
+   await worker.setParameters({tessedit_pageseg_mode:String(mode),user_defined_dpi:'150'})
+   const bytes=angle?await sharp(denoised).rotate(angle,{background:'white'}).png().toBuffer():denoised
+   const candidate=await read(worker,bytes,deadline),score=quality(candidate.regions)
+   if(acceptable(candidate)&&(!acceptable(result)||score>selectedScore)){selectedScore=score;result=candidate;meta=await sharp(bytes).metadata();preprocessing='denoised';segmentationMode=mode;selectedAngle=angle;const d=await sharp(denoised).metadata();preparedDimensions={width:d.width,height:d.height}}
+  }
+  await worker.setParameters({tessedit_pageseg_mode:'6'})
+ }
  if(!result.text)throw new Error('OCR found no readable text')
  if(result.confidence<30 || result.regions.filter(w=>(w.confidence||0)>=45&&/[a-z0-9]{2}/i.test(w.text)).length<3)throw new Error('OCR quality below minimum; upload a clearer or better aligned scan')
- return {...result,number:1,method:'ocr',rotationDegrees:selectedAngle,preprocessing,normalizedDimensions:{width:meta.width,height:meta.height},originalDimensions:prepared.originalDimensions,preparedDimensions:prepared.preparedDimensions,crop:prepared.crop,coordinateSpace:'normalized-image',warnings:['OCR uses automatic crop/orientation; verify the original image and normalized-coordinate evidence']}
+ return {...result,number:1,method:'ocr',rotationDegrees:selectedAngle,preprocessing,segmentationMode,normalizedDimensions:{width:meta.width,height:meta.height},originalDimensions:prepared.originalDimensions,preparedDimensions,crop:prepared.crop,coordinateSpace:'normalized-image',warnings:['OCR uses automatic crop/orientation; verify the original image and normalized-coordinate evidence']}
 }
 module.exports={recognize,prepare,quality}

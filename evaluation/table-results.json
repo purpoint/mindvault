@@ -79,7 +79,7 @@
       "expectedRows": 2,
       "predictedRows": 2,
       "wordRegions": 15,
-      "latencyMs": 1145.142625,
+      "latencyMs": 1457.670375,
       "error": null
     },
     {
@@ -139,7 +139,7 @@
       "expectedRows": 2,
       "predictedRows": 2,
       "wordRegions": 15,
-      "latencyMs": 1030.06525,
+      "latencyMs": 1529.242959,
       "error": null
     },
     {
@@ -199,7 +199,7 @@
       "expectedRows": 2,
       "predictedRows": 2,
       "wordRegions": 15,
-      "latencyMs": 1063.80625,
+      "latencyMs": 12294.399458,
       "error": null
     },
     {
@@ -259,7 +259,7 @@
       "expectedRows": 2,
       "predictedRows": 2,
       "wordRegions": 15,
-      "latencyMs": 1159.9397080000003,
+      "latencyMs": 1569.4346249999999,
       "error": null
     },
     {
@@ -319,7 +319,7 @@
       "expectedRows": 2,
       "predictedRows": 2,
       "wordRegions": 15,
-      "latencyMs": 1077.5901670000003,
+      "latencyMs": 1424.0412499999984,
       "error": null
     },
     {
@@ -379,7 +379,7 @@
       "expectedRows": 2,
       "predictedRows": 2,
       "wordRegions": 15,
-      "latencyMs": 1043.248917,
+      "latencyMs": 1180.3022079999973,
       "error": null
     }
   ]

@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto')
 const freeze=require('./freeze.json')
-for(const [file,hash]of Object.entries({...freeze.inferenceHashes,...freeze.baselineHashes}))if(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../..',file))).digest('hex')!==hash)throw new Error('Frozen image experiment changed: '+file)
+for(const [file,hash]of Object.entries({...freeze.inferenceHashes,...freeze.baselineHashes}))if(crypto.createHash('sha256').update(fs.readFileSync((file.startsWith('evaluation/')?path.join(__dirname,'../..',file):path.join(__dirname,'frozen-code',file)))).digest('hex')!==hash)throw new Error('Frozen image experiment changed: '+file)
 const dev=require('./development.json'),held=require('./heldOut.json')
 if(dev.samples.length!==8||held.samples.length!==8)throw new Error('Incomplete image split')
 const keys=new Set(dev.samples.map(s=>s.split+':'+s.id)),imageHashes=new Set(dev.samples.map(s=>s.sha256));for(const s of held.samples){if(imageHashes.has(s.sha256)||keys.has(s.split+':'+s.id)||s.split!=='test'||s.id<60||s.id>67)throw new Error('Split leakage')}

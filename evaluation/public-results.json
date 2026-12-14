@@ -75,7 +75,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -100,7 +100,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -130,7 +130,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -186,7 +186,7 @@
           },
           "warnings": [
             "Invalid total on page 1",
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -216,7 +216,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -241,7 +241,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -271,7 +271,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -296,7 +296,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -321,7 +321,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -346,7 +346,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -376,7 +376,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -401,7 +401,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -431,7 +431,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -461,7 +461,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -491,7 +491,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -541,7 +541,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -566,7 +566,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -591,7 +591,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -621,7 +621,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -651,7 +651,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -681,7 +681,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -711,7 +711,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -736,7 +736,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -766,7 +766,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -791,7 +791,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -821,7 +821,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -846,7 +846,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -896,7 +896,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -921,7 +921,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -946,7 +946,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -971,7 +971,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1001,7 +1001,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1031,7 +1031,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1061,7 +1061,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1091,7 +1091,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1146,7 +1146,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1176,7 +1176,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1206,7 +1206,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1231,7 +1231,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1256,7 +1256,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "No supported receipt item rows detected; review source"
           ]
         },
         {
@@ -1286,7 +1286,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1316,7 +1316,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1341,7 +1341,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1366,7 +1366,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1396,7 +1396,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1421,7 +1421,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         }
       ]
@@ -1475,7 +1475,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1500,7 +1500,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1520,7 +1520,7 @@
           "evidence": {},
           "warnings": [
             "Conflicting total amounts; review required",
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1551,7 +1551,7 @@
           },
           "warnings": [
             "Conflicting total amounts; review required",
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1581,7 +1581,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1606,7 +1606,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1636,7 +1636,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1661,7 +1661,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1680,7 +1680,7 @@
           },
           "evidence": {},
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1710,7 +1710,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1735,7 +1735,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1754,7 +1754,7 @@
           },
           "evidence": {},
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1779,7 +1779,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1804,7 +1804,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1829,7 +1829,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1854,7 +1854,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1879,7 +1879,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1909,7 +1909,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1939,7 +1939,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1969,7 +1969,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -1999,7 +1999,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2029,7 +2029,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2054,7 +2054,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2084,7 +2084,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2114,7 +2114,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2139,7 +2139,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2164,7 +2164,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2189,7 +2189,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2219,7 +2219,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2238,7 +2238,7 @@
           },
           "evidence": {},
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2263,7 +2263,7 @@
             }
           },
           "warnings": [
-            "No supported receipt item rows detected; review source"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2282,7 +2282,7 @@
           },
           "evidence": {},
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2312,7 +2312,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2332,7 +2332,7 @@
           "evidence": {},
           "warnings": [
             "Conflicting total amounts; review required",
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2357,7 +2357,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2382,7 +2382,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2432,7 +2432,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2481,7 +2481,7 @@
           },
           "evidence": {},
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2511,7 +2511,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2541,7 +2541,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2566,7 +2566,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2596,7 +2596,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2621,7 +2621,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2646,7 +2646,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2671,7 +2671,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2690,7 +2690,7 @@
           },
           "evidence": {},
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2720,7 +2720,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },
         {
@@ -2750,7 +2750,7 @@
             }
           },
           "warnings": [
-            "Receipt items inferred from row geometry; verify descriptions and missing quantities/prices"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         }
       ]

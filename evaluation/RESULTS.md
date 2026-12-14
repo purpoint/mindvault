@@ -1,6 +1,6 @@
 # Synthetic text evaluation
 
-Generated 2026-12-14T14:58:48.645Z. Node v25.2.1, darwin/arm64, 10 logical CPUs.
+Generated 2026-12-14T15:45:38.664Z. Node v25.2.1, darwin/arm64, 10 logical CPUs.
 
 This measures deterministic classification and extraction on generated text. It does **not** measure OCR or production document accuracy. Public dataset results are reported separately in PUBLIC_RESULTS.md.
 
@@ -13,7 +13,7 @@ This measures deterministic classification and extraction on generated text. It 
 | extractionRecall | 0.911 | 0.929 |
 | evidenceAccuracy | 1.000 | 1.000 |
 | lineItemCountAccuracy | 1.000 | 1.000 |
-| meanLatencyMs | 0.035 | 0.009 |
+| meanLatencyMs | 0.056 | 0.016 |
 | failures | 0.000 | 0.000 |
 
 Field, evidence and line item denominators and confusion matrices are in [results.json](results.json). Synthetic patterns resemble the extractor's supported labels, so this is a regression benchmark rather than external validity evidence.

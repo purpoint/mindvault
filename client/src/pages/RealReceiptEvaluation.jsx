@@ -1,15 +1,15 @@
 import { useState } from 'react'
-import report from '../data/real-results.json'
+import historicalReport from '../data/real-results.json'
 const fixed=value=>value.toFixed(3)
-export default function RealReceiptEvaluation(){
+export default function RealReceiptEvaluation({report=historicalReport,title='Real public receipt images'}){
  const [split,setSplit]=useState('heldOut'),methods=report.partitions[split]
  const before=methods.baseline.overall,after=methods.improved.overall
  return <section className="glass-card p-5 space-y-3">
-  <div className="flex flex-wrap gap-3 justify-between items-center"><h2 className="font-semibold">Real public receipt images</h2><label className="text-sm">Partition <select value={split} onChange={e=>setSplit(e.target.value)} className="bg-zinc-900 border border-zinc-700 rounded p-1"><option value="heldOut">Held out</option><option value="development">Development</option></select></label></div>
+  <div className="flex flex-wrap gap-3 justify-between items-center"><h2 className="font-semibold">{title}</h2><label className="text-sm">Partition <select value={split} onChange={e=>setSplit(e.target.value)} className="bg-zinc-900 border border-zinc-700 rounded p-1"><option value="heldOut">Held out</option><option value="development">Development</option></select></label></div>
   <p className="text-sm text-zinc-400">Eight independent CORD receipts per partition, each tested in four correlated versions. OCR is scored in annotated regions; receipt type is supplied to table extraction. Tables compare exact descriptions and line totals.</p>
   <div className="overflow-x-auto"><table className="text-sm w-full"><thead><tr>{['Input','CER: baseline → improved','WER: baseline → improved','Exact rows: baseline → improved','Rejected/failed: baseline → improved'].map(h=><th className="text-left p-2" key={h}>{h}</th>)}</tr></thead><tbody>{Object.entries(methods.improved.variants).map(([name,v])=>{const b=methods.baseline.variants[name];return <tr key={name} className="border-t border-zinc-800"><td className="p-2">{name}</td><td className="p-2">{fixed(b.cer)} → {fixed(v.cer)}</td><td className="p-2">{fixed(b.wer)} → {fixed(v.wer)}</td><td className="p-2">{b.exactRows}/{b.expectedRows} → {v.exactRows}/{v.expectedRows}</td><td className="p-2">{b.failures}/{b.cases} → {v.failures}/{v.cases}</td></tr>})}</tbody></table></div>
-  <p className="text-sm text-zinc-300">All variants: CER {fixed(before.cer)} → {fixed(after.cer)}; WER {fixed(before.wer)} → {fixed(after.wer)}. Improved exact row precision {(after.rowPrecision*100).toFixed(1)}%, recall {(after.rowRecall*100).toFixed(1)}%, cell accuracy {(after.cellAccuracy*100).toFixed(1)}%.</p>
-  <p className="text-sm text-amber-200">Strict table recall remains low. Heavy noise often fails the quality gate; all failed cases remain in metric denominators. Skewed text and wrapped items still need source review. These small, perturbed photo subsets do not establish production scan accuracy.</p>
+  <p className="text-sm text-zinc-300">All variants: CER {fixed(before.cer)} → {fixed(after.cer)}; WER {fixed(before.wer)} → {fixed(after.wer)}. Exact row precision {(before.rowPrecision*100).toFixed(1)}% → {(after.rowPrecision*100).toFixed(1)}%, recall {(before.rowRecall*100).toFixed(1)}% → {(after.rowRecall*100).toFixed(1)}%, cell accuracy {(before.cellAccuracy*100).toFixed(1)}% → {(after.cellAccuracy*100).toFixed(1)}%. Top-level predictions {before.predictedRows} → {after.predictedRows}.</p>
+  <p className="text-sm text-amber-200">Missing and extra rows still need source review. All failed cases remain in metric denominators; inspect per-variant regressions and rejected cases. These small, perturbed photo subsets do not establish production scan accuracy.</p>
   <p className="text-xs text-zinc-400">Recorded benchmark, CC BY 4.0, NAVER Clova. CER/WER can exceed 1 because insertions count. Every source image and its variants remain in one partition.</p>
  </section>
 }
