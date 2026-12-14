@@ -23,8 +23,6 @@ jobs:
       - run: npm test
         working-directory: server
       - run: node evaluation/run.js
-      - run: npm audit --audit-level=high
-        working-directory: server
       - run: npm ci
         working-directory: client
       - run: npm run lint
@@ -33,3 +31,5 @@ jobs:
         working-directory: client
       - run: npm audit --audit-level=high
         working-directory: client
+      - run: npm audit --audit-level=high
+        working-directory: server

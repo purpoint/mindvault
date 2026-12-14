@@ -70,3 +70,4 @@ Run `cd server && npm test`, `cd client && npm run lint && npm run build`, and `
 - Structured extraction has no Groq mode or bounded model-output retries yet. Chat uses Groq when configured, but generated answers and citations remain advisory.
 - CSV includes scalar fields and a separate line-item section. Review edits have original-versus-current values but no per-edit audit history.
 - The public guest demo remains a prepared PDF search sample, distinct from the live signed-in pipeline. This branch has not been deployed.
+- The latest backend dependency audit still reports 5 high advisories through the legacy `@xenova/transformers` runtime and 2 moderate advisories including `nodemon`; the frontend audit reports 0. CI intentionally fails on the backend high findings until they are resolved.
