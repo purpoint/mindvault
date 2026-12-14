@@ -5,3 +5,4 @@ server/uploads/
 *.log
 .DS_Store
 UPGRADE_REPORT.md
+*.traineddata

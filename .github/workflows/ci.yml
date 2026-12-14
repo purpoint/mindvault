@@ -22,7 +22,14 @@ jobs:
         working-directory: server
       - run: npm test
         working-directory: server
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm test
+        working-directory: server
+        env:
+          RUN_OCR_TESTS: '1'
       - run: node evaluation/run.js
+      - run: node evaluation/run-ocr.js
+      - run: node -e "const t=require('./evaluation/results.json'),o=require('./evaluation/ocr-results.json'); if(t.development.documents+t.heldOut.documents!==120 || o.results.length!==3 || o.results.some(r=>r.error)) process.exit(1)"
       - run: npm ci
         working-directory: client
       - run: npm run lint

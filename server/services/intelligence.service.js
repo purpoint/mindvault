@@ -10,6 +10,7 @@ const run = promisify(execFile)
 const MAX_PAGES = Number(process.env.MAX_DOCUMENT_PAGES || 20)
 const OCR_DPI = Math.min(Number(process.env.OCR_DPI || 150), 200)
 const MIN_TEXT = 24
+const createOcrWorker = () => createWorker('eng', 1, { cachePath:os.tmpdir() })
 
 function detectType(buffer) {
   if (buffer.subarray(0, 5).toString() === '%PDF-') return 'application/pdf'
@@ -83,7 +84,7 @@ async function extractDocument(filePath, options = {}) {
   if (mimeType !== 'application/pdf') {
     let worker
     try {
-      worker = await createWorker('eng')
+      worker = await createOcrWorker()
       assertTime()
       const ocr = await ocrImage(filePath, worker, deadline)
       if (!ocr.text) throw new Error('OCR found no readable text in image')
@@ -98,12 +99,12 @@ async function extractDocument(filePath, options = {}) {
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mindvault-ocr-'))
     let worker
     try {
-      worker = await createWorker('eng')
+      worker = await createOcrWorker()
       for (const page of scanned) {
         assertTime()
         const prefix = path.join(dir, `page-${page.number}`)
         try {
-          await run('pdftoppm', ['-f', String(page.number), '-l', String(page.number), '-singlefile', '-scale-to', String(Math.floor(OCR_DPI * 11)), '-png', filePath, prefix], { timeout: Math.max(1000, deadline-Date.now()), maxBuffer: 1024*1024 })
+          await run('pdftoppm', ['-f', String(page.number), '-l', String(page.number), '-singlefile', '-scale-to', String(Math.floor(OCR_DPI * 11)), '-png', filePath, prefix], { timeout: Math.max(1000, deadline-Date.now()), maxBuffer: 1024*1024, env:{ ...process.env, XDG_CACHE_HOME:process.env.XDG_CACHE_HOME || os.tmpdir() } })
         } catch (error) {
           throw new Error(`Page ${page.number} needs OCR, but PDF rendering failed. Install Poppler for local OCR.`)
         }
