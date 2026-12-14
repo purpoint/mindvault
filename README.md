@@ -25,7 +25,7 @@ RAG chunks now retain page numbers and user/document metadata. A document can fi
 
 ## Run locally
 
-Node.js 22 or later, npm, and MongoDB are required for the signed-in workspace. For scanned PDFs install Poppler (`pdftoppm`) on the backend host. Tesseract.js downloads its English language assets on first OCR use, so allow that download or pre-cache them locally. Pinecone and Groq are optional for extraction and required for document chat.
+Node.js 22 or later, npm, and MongoDB are required for the signed-in workspace. For scanned PDFs install Poppler (`pdftoppm`) on the backend host. Tesseract.js downloads its English language assets on first OCR use and caches them in the system temporary directory. Pinecone and Groq are optional for extraction and required for document chat.
 
 ```sh
 cd server && npm ci && npm run dev
@@ -50,7 +50,9 @@ PROCESS_TIMEOUT_MS=120000
 OCR_DPI=150
 ```
 
-Set `VITE_API_URL=http://localhost:5000` in `client/.env`. The Pinecone index must use cosine distance and 384 dimensions for `Xenova/all-MiniLM-L6-v2`. Hosted lightweight mode can process native PDFs and images if Tesseract assets are available; scanned PDFs need Poppler. The current in-process job queue is bounded but not durable across server restarts. Files are stored on local disk and require persistent storage on the backend host.
+Set `VITE_API_URL=http://localhost:5000` in `client/.env`. The Pinecone index must use cosine distance and 384 dimensions for `Xenova/all-MiniLM-L6-v2` via `@huggingface/transformers` 4.x. Hosted lightweight mode can process native PDFs and images if Tesseract assets are available; scanned PDFs need Poppler.
+
+For extraction-only lightweight mode, install the server with `npm ci --omit=optional` and leave Pinecone/Groq variables unset. This omits the local embedding runtime: the observed `node_modules` size on this Mac fell from about 706 MB to 128 MB. Full `npm ci` retains chat support. The current in-process job queue is bounded but not durable across server restarts. Files are stored on local disk and require persistent storage on the backend host.
 
 ## API
 
@@ -58,7 +60,7 @@ All document endpoints require `Authorization: Bearer <token>` and use the exist
 
 ## Evaluation and tests
 
-Run `cd server && npm test`, `cd client && npm run lint && npm run build`, and `node evaluation/run.js` from the root. With Poppler and Tesseract English assets, run `cd server && RUN_OCR_TESTS=1 npm test` and `node evaluation/run-ocr.js` from the root. [Synthetic text results](evaluation/RESULTS.md) cover 120 generated documents, split into 92 development and 28 held-out examples. The held-out split is reserved by document index; it is not tuned on. The test patterns resemble the supported extraction grammar, so the results are a regression signal, not a production accuracy estimate. [Synthetic OCR results](evaluation/OCR_RESULTS.md) use one generated invoice image via PNG, scanned PDF, and a mixed PDF page. Real receipt OCR accuracy, end-to-end latency, and multi-page table accuracy are unmeasured. The evaluation page in the UI displays recorded synthetic results only.
+Run `cd server && npm test`, `cd client && npm run lint && npm run build`, and `node evaluation/run.js` from the root. With Poppler, Tesseract English assets, and the MiniLM model available, run `cd server && RUN_OCR_TESTS=1 RUN_EMBEDDING_TESTS=1 npm test` and `node evaluation/run-ocr.js` from the root. [Synthetic text results](evaluation/RESULTS.md) cover 120 generated documents, split into 92 development and 28 held-out examples. The held-out split is reserved by document index; it is not tuned on. The test patterns resemble the supported extraction grammar, so the results are a regression signal, not a production accuracy estimate. [Synthetic OCR results](evaluation/OCR_RESULTS.md) use one generated invoice image via PNG, scanned PDF, and a mixed PDF page. Real receipt OCR accuracy, end-to-end latency, and multi-page table accuracy are unmeasured. The evaluation page in the UI displays recorded synthetic results only.
 
 [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) was assessed as a potential receipt benchmark. Its official dataset is CC BY 4.0, has 1,000 rows and 2.31 GB of files; it was not downloaded or evaluated within this run's resource and network budget. No public benchmark score is claimed. SROIE license and annotation compatibility require further verification before use.
 
@@ -70,4 +72,4 @@ Run `cd server && npm test`, `cd client && npm run lint && npm run build`, and `
 - Structured extraction has no Groq mode or bounded model-output retries yet. Chat uses Groq when configured, but generated answers and citations remain advisory.
 - CSV includes scalar fields and a separate line-item section. Review edits have original-versus-current values but no per-edit audit history.
 - The public guest demo remains a prepared PDF search sample, distinct from the live signed-in pipeline. This branch has not been deployed.
-- The latest backend dependency audit still reports 5 high advisories through the legacy `@xenova/transformers` runtime and 2 moderate advisories including `nodemon`; the frontend audit reports 0. CI intentionally fails on the backend high findings until they are resolved.
+- The backend now uses the maintained Transformers.js package. The latest npm audits reported zero known advisories in both dependency trees. This is a snapshot of the registry advisories, not a security guarantee.

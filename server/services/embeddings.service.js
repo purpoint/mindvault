@@ -10,7 +10,7 @@ let extractorPromise = null
 async function getExtractor() {
   if (!extractorPromise) {
     extractorPromise = (async () => {
-      const { pipeline, env } = await import('@xenova/transformers')
+      const { pipeline, env } = await import('@huggingface/transformers')
       // Only fetch from the hub; don't look for local model folders.
       env.allowLocalModels = false
       console.log('🧠 Loading local embedding model (first run downloads ~25MB)...')
