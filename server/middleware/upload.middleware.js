@@ -1,26 +1,12 @@
 const multer = require('multer')
 const path = require('path')
-
+const crypto = require('crypto')
+const { detectType } = require('../services/intelligence.service')
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, 'uploads/')
-  },
-  filename: (req, file, cb) => {
-    const unique = Date.now() + '-' + Math.round(Math.random() * 1e9)
-    cb(null, unique + path.extname(file.originalname))
-  }
+  destination: path.join(__dirname, '../uploads'),
+  filename: (req, file, cb) => cb(null, crypto.randomUUID() + path.extname(file.originalname).toLowerCase())
 })
-
-const fileFilter = (req, file, cb) => {
-  if (file.mimetype === 'application/pdf') {
-    cb(null, true)
-  } else {
-    cb(new Error('Only PDF files are allowed'), false)
-  }
-}
-
-module.exports = multer({
-  storage,
-  fileFilter,
-  limits: { fileSize: 10 * 1024 * 1024 } // 10MB max
-})
+const allowed = new Set(['application/pdf','image/png','image/jpeg'])
+const upload = multer({ storage, limits:{ fileSize:Number(process.env.MAX_UPLOAD_MB || 10)*1024*1024 },
+  fileFilter:(req,file,cb) => cb(null, allowed.has(file.mimetype)) })
+module.exports = { upload, detectType }

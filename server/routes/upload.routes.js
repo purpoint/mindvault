@@ -1,14 +1,12 @@
 const router = require('express').Router()
-const authMiddleware = require('../middleware/auth.middleware')
-const uploadMiddleware = require('../middleware/upload.middleware')
-const {
-  uploadDocument,
-  getDocuments,
-  deleteDocument
-} = require('../controllers/upload.controller')
-
-router.post('/', authMiddleware, uploadMiddleware.single('pdf'), uploadDocument)
-router.get('/', authMiddleware, getDocuments)
-router.delete('/:id', authMiddleware, deleteDocument)
-
+const auth = require('../middleware/auth.middleware')
+const { upload } = require('../middleware/upload.middleware')
+const controller = require('../controllers/upload.controller')
+router.post('/', auth, upload.single('pdf'), controller.uploadDocument)
+router.get('/', auth, controller.getDocuments)
+router.get('/:id', auth, controller.getDocument)
+router.get('/:id/file', auth, controller.getFile)
+router.patch('/:id/review', auth, controller.reviewDocument)
+router.get('/:id/export/:format', auth, controller.exportDocument)
+router.delete('/:id', auth, controller.deleteDocument)
 module.exports = router

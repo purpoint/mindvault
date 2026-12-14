@@ -1,5 +1,6 @@
 const { runRAG } = require('../ai/ragPipeline')
 const Chat = require('../models/Chat.model')
+const Document = require('../models/Document.model')
 
 // Ask a question
 exports.queryKnowledge = async (req, res) => {
@@ -10,7 +11,11 @@ exports.queryKnowledge = async (req, res) => {
       return res.status(400).json({ message: 'Question is required' })
     }
 
-    console.log(`\n💬 Query from user ${req.user.id}: "${question}"`)
+    if (documentId) {
+      if (typeof documentId !== 'string' || !/^[0-9a-f]{24}$/i.test(documentId)) return res.status(400).json({ message:'Invalid document ID' })
+      const owned = await Document.findOne({ _id:documentId, userId:req.user.id, status:'completed' })
+      if (!owned) return res.status(404).json({ message:'Document not found' })
+    }
 
     let chat
     if (chatId !== undefined && chatId !== null) {
@@ -38,7 +43,7 @@ exports.queryKnowledge = async (req, res) => {
 
   } catch (error) {
     console.error('Query error:', error.message)
-    res.status(500).json({ message: 'Failed to process query', error: error.message })
+    res.status(500).json({ message: 'Failed to process query' })
   }
 }
 

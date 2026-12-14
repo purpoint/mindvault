@@ -1,6 +1,7 @@
 const express = require('express')
 const cors = require('cors')
 const dotenv = require('dotenv')
+const mongoose = require('mongoose')
 const connectDB = require('./config/db')
 
 dotenv.config()
@@ -9,9 +10,8 @@ const app = express()
 app.set('trust proxy', 1)
 
 const fs = require('fs')
-if (!fs.existsSync('uploads')) {
-  fs.mkdirSync('uploads')
-}
+const path = require('path')
+fs.mkdirSync(path.join(__dirname, 'uploads'), { recursive:true })
 
 const rateLimit = require('express-rate-limit')
 
@@ -50,6 +50,14 @@ app.use(express.json())
 app.use('/api/auth', apiLimiter, require('./routes/auth.routes'))
 app.use('/api/upload', apiLimiter, require('./routes/upload.routes'))
 app.use('/api/query', queryLimiter, require('./routes/query.routes'))
+app.get('/health', (req,res) => res.json({ status:'ok' }))
+app.get('/ready', (req,res) => res.status(mongoose.connection.readyState === 1 ? 200 : 503).json({ database:mongoose.connection.readyState === 1 ? 'connected' : 'unavailable' }))
+app.use((error,req,res,next) => {
+  if (error.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ code:'FILE_TOO_LARGE', message:'File exceeds upload limit' })
+  if (error.name === 'MulterError') return res.status(400).json({ code:'UPLOAD_ERROR', message:'Invalid upload' })
+  console.error('Request failed:', error.message)
+  res.status(500).json({ code:'SERVER_ERROR', message:'Request failed' })
+})
 
 // Health check route
 app.get('/', (req, res) => {

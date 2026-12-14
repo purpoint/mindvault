@@ -1,82 +1,110 @@
-const { deleteVectorsByDocument } = require('../services/pinecone.service')
-
 const Document = require('../models/Document.model')
 const { processDocument } = require('../services/processor.service')
-const fs = require('fs')
+const { deleteVectorsByDocument } = require('../services/pinecone.service')
+const { detectType } = require('../services/intelligence.service')
+const fs = require('fs/promises')
+const path = require('path')
+let active = 0
+const maxJobs = Number(process.env.MAX_CONCURRENT_JOBS || 2)
+const fileOf = doc => path.join(__dirname, '../uploads', doc.filename)
+const findOwned = (id,userId) => Document.findOne({ _id:id, userId })
+const publicFields = '-filename -pages -metadata -extraction -corrections'
 
-// Upload a PDF
-exports.uploadDocument = async (req, res) => {
+exports.uploadDocument = async (req,res) => {
+  if (!req.file) return res.status(400).json({ code:'INVALID_FILE', message:'Upload a PDF, PNG, or JPEG.' })
   try {
-    if (!req.file) {
-      return res.status(400).json({ message: 'No file uploaded' })
-    }
-
-    // Save document metadata to MongoDB
-    const document = await Document.create({
-      userId: req.user.id,
-      filename: req.file.filename,
-      originalName: req.file.originalname,
-      fileSize: req.file.size,
-      status: 'uploaded',
-    })
-
-    res.status(201).json({
-      message: 'File uploaded successfully',
-      document,
-    })
-
-    // Process document in background (after response sent)
-    processDocument(document._id)
-      .then(result => {
-        console.log(`✅ Processing complete: ${result.totalChunks} chunks created`)
-      })
-      .catch(err => {
-        console.error(`❌ Processing failed: ${err.message}`)
-      })
-
+    const buffer = await fs.readFile(req.file.path)
+    const mimeType = detectType(buffer)
+    if (mimeType !== req.file.mimetype) throw new Error('File content does not match declared MIME type')
+    if (active >= maxJobs) return res.status(429).json({ code:'BUSY', message:'Processing capacity is full. Try again shortly.' })
+    const document = await Document.create({ userId:req.user.id, filename:req.file.filename,
+      originalName:path.basename(req.file.originalname).slice(0,200), fileSize:req.file.size, mimeType })
+    active++
+    processDocument(document._id).catch(error => console.error('Document processing failed:', error.message))
+      .finally(() => { active-- })
+    return res.status(201).json({ message:'Document uploaded and processing', document })
   } catch (error) {
-    res.status(500).json({ message: 'Upload failed', error: error.message })
+    return res.status(400).json({ code:'INVALID_FILE', message:error.message })
+  } finally {
+    if (!res.statusCode || res.statusCode !== 201) await fs.rm(req.file.path, { force:true })
   }
 }
-
-// Get all documents for logged in user
-exports.getDocuments = async (req, res) => {
-  try {
-    const documents = await Document.find({ userId: req.user.id })
-      .sort({ createdAt: -1 })
-    res.json({ documents })
-  } catch (error) {
-    res.status(500).json({ message: 'Failed to fetch documents' })
-  }
+exports.getDocuments = async (req,res) => {
+  try { res.json({ documents:await Document.find({ userId:req.user.id }).select(publicFields).sort({ createdAt:-1 }) }) }
+  catch { res.status(500).json({ message:'Failed to fetch documents' }) }
 }
-
-// Delete a document
-exports.deleteDocument = async (req, res) => {
+exports.getDocument = async (req,res) => {
   try {
-    const document = await Document.findOne({
-      _id: req.params.id,
-      userId: req.user.id
-    })
-
-    if (!document) {
-      return res.status(404).json({ message: 'Document not found' })
+    const document = await findOwned(req.params.id, req.user.id)
+    if (!document) return res.status(404).json({ message:'Document not found' })
+    res.json({ document })
+  } catch { res.status(400).json({ message:'Invalid document ID' }) }
+}
+exports.getFile = async (req,res) => {
+  try {
+    const document = await findOwned(req.params.id, req.user.id)
+    if (!document) return res.status(404).json({ message:'Document not found' })
+    res.type(document.mimeType || 'application/pdf')
+    res.set('Content-Disposition', 'inline')
+    res.sendFile(fileOf(document))
+  } catch { res.status(400).json({ message:'Invalid document ID' }) }
+}
+exports.reviewDocument = async (req,res) => {
+  try {
+    const doc = await findOwned(req.params.id, req.user.id)
+    if (!doc) return res.status(404).json({ message:'Document not found' })
+    if (doc.status !== 'completed') return res.status(409).json({ message:'Document is not ready' })
+    const fields = doc.extraction?.fields || {}
+    const { key, value, reviewStatus, itemIndex, itemField } = req.body
+    if (reviewStatus && !['unreviewed','in_review','reviewed'].includes(reviewStatus)) return res.status(400).json({ message:'Invalid review status' })
+    if (key !== undefined) {
+      if (!Object.hasOwn(fields,key) || (value !== null && !['string','number'].includes(typeof value))) return res.status(400).json({ message:'Invalid field correction' })
+      const corrections = { ...(doc.corrections || {}), [key]:value }
+      doc.corrections = corrections
+      doc.markModified('corrections')
+      doc.reviewStatus = 'in_review'
     }
-
-    // Remove vectors from Pinecone first
-    try {
-      await deleteVectorsByDocument(document._id.toString(), document.chunkCount)
-    } catch (err) {
-      // Don't block the delete if Pinecone is unreachable — log and continue
-      console.error(`⚠️  Pinecone cleanup failed: ${err.message}`)
+    if (itemIndex !== undefined) {
+      if (!Number.isInteger(itemIndex) || itemIndex<0 || itemIndex>=(doc.extraction?.lineItems?.length || 0) || !['description','quantity','unitPrice','lineTotal'].includes(itemField) || (value!==null && !['string','number'].includes(typeof value))) return res.status(400).json({ message:'Invalid line item correction' })
+      const corrections={ ...(doc.corrections || {}) }
+      const lineItems=[...(corrections.lineItems || [])]
+      lineItems[itemIndex]={ ...(lineItems[itemIndex] || {}), [itemField]:value }
+      corrections.lineItems=lineItems
+      doc.corrections=corrections
+      doc.markModified('corrections')
+      doc.reviewStatus='in_review'
     }
-
-    // Delete file from disk
-    const filePath = `uploads/${document.filename}`
-    if (fs.existsSync(filePath)) fs.unlinkSync(filePath)
-
-    await document.deleteOne()
-    res.json({ message: 'Document deleted successfully' })
-  } catch (error) {
-    res.status(500).json({ message: 'Delete failed', error: error.message })
-  }
+    if (reviewStatus) doc.reviewStatus = reviewStatus
+    await doc.save()
+    res.json({ document:doc })
+  } catch { res.status(400).json({ message:'Invalid review request' }) }
+}
+exports.exportDocument = async (req,res) => {
+  try {
+    const doc = await findOwned(req.params.id,req.user.id)
+    if (!doc) return res.status(404).json({ message:'Document not found' })
+    const fields = Object.fromEntries(Object.entries(doc.extraction?.fields || {}).map(([key,value]) => [key, Object.hasOwn(doc.corrections || {},key) ? doc.corrections[key] : value]))
+    const lineItems=(doc.extraction?.lineItems || []).map((item,index) => ({ ...item, ...(doc.corrections?.lineItems?.[index] || {}) }))
+    const data = { documentId:String(doc._id), documentType:doc.classification?.type || 'unknown', reviewStatus:doc.reviewStatus, fields, lineItems }
+    if (req.params.format === 'json') return res.json(data)
+    if (req.params.format !== 'csv') return res.status(400).json({ message:'Unsupported export format' })
+    const rows = [['field','value'], ...Object.entries(fields), [], ['description','quantity','unitPrice','lineTotal','page'], ...data.lineItems.map(item => [item.description,item.quantity,item.unitPrice,item.lineTotal,item.evidence?.page])]
+    const csv = rows.map(row => row.map(cell => {
+      const value=String(cell ?? '')
+      const safe=/^[\s]*[=+\-@]/.test(value) ? "'"+value : value
+      return '"'+safe.replaceAll('"','""')+'"'
+    }).join(',')).join('\r\n')
+    res.type('text/csv').set('Content-Disposition','attachment; filename="mindvault-export.csv"').send(csv)
+  } catch { res.status(400).json({ message:'Invalid export request' }) }
+}
+exports.deleteDocument = async (req,res) => {
+  try {
+    const doc = await findOwned(req.params.id,req.user.id)
+    if (!doc) return res.status(404).json({ message:'Document not found' })
+    if (doc.status === 'processing' || doc.status === 'uploaded') return res.status(409).json({ message:'Wait for processing to finish before deleting' })
+    if (doc.chunkCount) await deleteVectorsByDocument(String(doc._id),doc.chunkCount)
+    await fs.rm(fileOf(doc), { force:true })
+    await doc.deleteOne()
+    res.json({ message:'Document deleted' })
+  } catch (error) { res.status(503).json({ message:'Delete failed; document was retained for retry' }) }
 }

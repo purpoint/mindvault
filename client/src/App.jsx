@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 import Upload from './pages/Upload'
 import Chat from './pages/Chat'
 import Library from './pages/Library'
+import Evaluation from './pages/Evaluation'
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
       <Route path="/upload" element={<Upload />} />
       <Route path="/chat" element={<Chat />} />
       <Route path="/library" element={<Library />} />
+      <Route path="/evaluation" element={<Evaluation />} />
     </Routes>
   )
 }

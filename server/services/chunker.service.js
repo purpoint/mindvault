@@ -1,5 +1,5 @@
 function chunkText(text, chunkSize = 500, overlap = 50) {
-  const words = text.split(' ').filter(w => w.length > 0)
+  const words = text.split(/\s+/).filter(w => w.length > 0)
   const chunks = []
 
   let i = 0

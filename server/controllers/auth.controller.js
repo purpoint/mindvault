@@ -25,7 +25,7 @@ exports.register = async (req, res) => {
       user: { id: user._id, name: user.name, email: user.email }
     })
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message })
+    res.status(500).json({ message: 'Server error' })
   }
 }
 
@@ -52,7 +52,7 @@ exports.login = async (req, res) => {
       user: { id: user._id, name: user.name, email: user.email }
     })
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message })
+    res.status(500).json({ message: 'Server error' })
   }
 }
 

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import { useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import api from '../services/api'
@@ -162,21 +162,6 @@ export default function Chat() {
   const [docsLoading, setDocsLoading] = useState(true)
   const [pendingCount, setPendingCount] = useState(0)
 
-  useEffect(() => {
-    if (!loading && !user) navigate('/login')
-    if (user) fetchDocuments()
-  }, [user, loading])
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, thinking])
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
-    } catch {}
-  }, [messages])
-
   const fetchDocuments = async () => {
     try {
       const res = await api.get('/api/upload')
@@ -185,9 +170,26 @@ export default function Chat() {
       setPendingCount(
         all.filter(d => d.status === 'processing' || d.status === 'uploaded').length
       )
-    } catch {}
+    } catch { /* local storage or refresh may be unavailable */ }
     finally { setDocsLoading(false) }
   }
+
+
+  useEffect(() => {
+    if (!loading && !user) navigate('/login')
+    if (user) queueMicrotask(fetchDocuments)
+  }, [user, loading, navigate])
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, thinking])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
+    } catch { /* local storage or refresh may be unavailable */ }
+  }, [messages])
+
 
   // Keep the sidebar in sync while documents are still being processed
   useEffect(() => {

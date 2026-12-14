@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-14T13:33:00.614Z",
+  "source": "Deterministic synthetic text generator; no OCR, PDFs, or real receipts",
+  "runtime": {
+    "node": "v25.2.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 10
+  },
+  "development": {
+    "documents": 92,
+    "classificationAccuracy": 0.9456521739130435,
+    "classificationMacroF1": 0.9450023912003825,
+    "fieldExactMatch": 0.9151138716356108,
+    "fieldDenominator": 483,
+    "extractionPrecision": 1,
+    "extractionRecall": 0.9108695652173913,
+    "evidenceAccuracy": 1,
+    "evidenceDenominator": 419,
+    "lineItemCountAccuracy": 1,
+    "lineItemDenominator": 46,
+    "meanLatencyMs": 0.021807565217391137,
+    "failures": 0,
+    "confusion": {
+      "invoice": {
+        "invoice": 23
+      },
+      "receipt": {
+        "receipt": 23
+      },
+      "purchase_order": {
+        "general": 5,
+        "purchase_order": 18
+      },
+      "general": {
+        "general": 23
+      }
+    }
+  },
+  "heldOut": {
+    "documents": 28,
+    "classificationAccuracy": 0.9642857142857143,
+    "classificationMacroF1": 0.9641025641025642,
+    "fieldExactMatch": 0.9319727891156463,
+    "fieldDenominator": 147,
+    "extractionPrecision": 1,
+    "extractionRecall": 0.9285714285714286,
+    "evidenceAccuracy": 1,
+    "evidenceDenominator": 130,
+    "lineItemCountAccuracy": 1,
+    "lineItemDenominator": 14,
+    "meanLatencyMs": 0.0042217500000000085,
+    "failures": 0,
+    "confusion": {
+      "invoice": {
+        "invoice": 7
+      },
+      "receipt": {
+        "receipt": 7
+      },
+      "purchase_order": {
+        "purchase_order": 6,
+        "general": 1
+      },
+      "general": {
+        "general": 7
+      }
+    }
+  }
+}
