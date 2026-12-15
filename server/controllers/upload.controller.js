@@ -14,12 +14,12 @@ exports.uploadDocument = async (req,res) => {
     const mimeType = detectType(buffer)
     if (mimeType !== req.file.mimetype) throw new Error('File content does not match declared MIME type')
     const extractionMode=req.body.extractionMode || 'offline'
-    if (!['offline','groq'].includes(extractionMode) || (extractionMode==='groq' && process.env.ENABLE_GROQ_EXTRACTION!=='true')) throw new Error('Requested extraction mode is unavailable')
+    if (!['offline','groq'].includes(extractionMode) || (extractionMode==='groq' && (process.env.ENABLE_GROQ_EXTRACTION!=='true' || !process.env.GROQ_API_KEY))) throw Object.assign(new Error('Requested extraction mode is unavailable'),{code:'UNAVAILABLE_MODE'})
     const document = await Document.create({ userId:req.user.id, filename:req.file.filename,
       originalName:path.basename(req.file.originalname).slice(0,200), fileSize:req.file.size, mimeType, extractionMode })
     return res.status(201).json({ message:'Document uploaded and processing', document })
   } catch (error) {
-    return res.status(400).json({ code:'INVALID_FILE', message:error.message })
+    return res.status(400).json({ code:error.code==='UNAVAILABLE_MODE'?'UNAVAILABLE_MODE':'INVALID_FILE', message:error.message })
   } finally {
     if (!res.statusCode || res.statusCode !== 201) await fs.rm(req.file.path, { force:true })
   }

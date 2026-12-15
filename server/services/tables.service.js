@@ -35,11 +35,24 @@ function extractTables(pages,options={}){
     }
   }
   if(options.receipt && !lineItems.length){
-    const prepared=require('./receipt-evidence.service').prepareReceiptEvidence(pages)
+    const columns=require('./receipt-columns.service').trimReceiptPrefixes(pages)
+    const prepared=require('./receipt-evidence.service').prepareReceiptEvidence(columns.pages)
     const receipt=require('./receipt-table.service').receiptTable(prepared.pages)
     const separated=require('./receipt-evidence.service').separateQuantitySuffix(receipt.lineItems)
-    const filtered=require('./receipt-precision.service').filterReceiptRows(separated.lineItems)
-    return {...filtered,warnings:[...warnings,...prepared.warnings,...separated.warnings,...receipt.warnings,...filtered.excludedRows.map(r=>`Page ${r.evidence.page}: excluded ${r.reason==='Financial summary or payment row'?'financial row':'unsupported receipt row'} from items: ${r.description}; ${r.reason}; source evidence retained`)]}
+    const quantityColumns=require('./receipt-columns.service').separateQuantityColumns(separated.lineItems,prepared.pages)
+    const continuation=require('./receipt-continuation.service').continueReceiptNames(quantityColumns.lineItems,prepared.pages)
+    const punctuation=require('./receipt-punctuation.service').restoreReceiptPunctuation(continuation.lineItems,prepared.pages)
+    const financial=require('./receipt-columns.service').filterFinancialDuplicates(punctuation.lineItems,pages)
+    const filtered=require('./receipt-precision.service').filterReceiptRows(financial.lineItems)
+    filtered.excludedRows.push(...financial.excludedRows)
+    const joined=pages.reduce((current,page)=>{
+      const result=require('./receipt-wordjoin.service').joinSplitWords(current,page)
+      warnings.push(...result.warnings)
+      return result.lineItems
+    },filtered.lineItems)
+    const final=require('./receipt-final-filter.service').filterFinancial(joined)
+    const excludedRows=[...filtered.excludedRows,...final.excludedRows]
+    return {lineItems:final.lineItems,excludedRows,warnings:[...warnings,...columns.warnings,...prepared.warnings,...separated.warnings,...quantityColumns.warnings,...continuation.warnings,...punctuation.warnings,...receipt.warnings,...excludedRows.map(r=>`Page ${r.evidence.page}: excluded ${/Financial|item-count/i.test(r.reason)?'financial':'unsupported'} row from items: ${r.description}; ${r.corroboration||r.reason}; source evidence retained`)]}
   }
   return {lineItems,warnings}
 }

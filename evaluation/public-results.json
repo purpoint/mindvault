@@ -296,7 +296,9 @@
             }
           },
           "warnings": [
-            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+            "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text",
+            "Page 1: excluded financial row from items: DISC ITEM; Financial or item-count summary; source evidence retained",
+            "Page 1: excluded financial row from items: AMOUNT; Financial or item-count summary; source evidence retained"
           ]
         },
         {
@@ -1879,6 +1881,8 @@
             }
           },
           "warnings": [
+            "Page 1: aligned description continuation attached using repeated row layout; verify wrapping/modifiers",
+            "Page 1: aligned description continuation attached using repeated row layout; verify wrapping/modifiers",
             "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
           ]
         },

@@ -57,16 +57,16 @@ async function completeWithFallback(prompt) {
   throw lastError
 }
 
-async function runRAG(userQuestion, userId, documentId = null) {
+async function runRAG(userQuestion, userId, documentId = null, adapters = {}) {
   try {
     if (!process.env.PINECONE_API_KEY || !process.env.PINECONE_INDEX || !process.env.GROQ_API_KEY) return {answer:'Document chat is unavailable because search and generation are not configured. You can still inspect and review extracted text.',sources:[],availability:'unavailable'}
     // Step 1: Convert question to embedding
-    const queryEmbedding = await generateEmbedding(userQuestion)
+    const queryEmbedding = await (adapters.generateEmbedding || generateEmbedding)(userQuestion)
 
     // Step 2: Search Pinecone for similar chunks
     console.log('🔎 Searching Pinecone for relevant chunks...')
     const filter = documentId ? { userId, documentId } : { userId }
-    const matches = (await querySimilar(queryEmbedding, 5, filter)).filter(m =>
+    const matches = ((await (adapters.querySimilar || querySimilar)(queryEmbedding, 5, filter)) || []).filter(m =>
       m.metadata?.userId === userId && (!documentId || m.metadata?.documentId === documentId))
     
     if (!matches || matches.length === 0) {
@@ -115,7 +115,7 @@ async function runRAG(userQuestion, userId, documentId = null) {
 
     // Step 5: Call Groq LLM
     console.log('🤖 Generating answer with Groq...')
-    const answer = await completeWithFallback(prompt)
+    const answer = await (adapters.complete || completeWithFallback)(prompt)
 
     console.log('✅ Answer generated successfully')
 

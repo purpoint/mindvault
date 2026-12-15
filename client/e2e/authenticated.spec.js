@@ -188,3 +188,11 @@ test('missing, expired and tampered sessions fail before protected actions',asyn
     ]) expect((await request[method](origin+route,{headers,...(data?{data}:{})})).status()).toBe(401)
   }
 })
+
+test('evaluation page shows accepted fresh precision and labels historical rejections',async({page})=>{
+  await page.goto('/evaluation')
+  await expect(page.getByRole('heading',{name:'Accepted real-receipt table evaluation'})).toBeVisible()
+  await expect(page.getByText('8/34 → 8/33')).toBeVisible()
+  await expect(page.getByText('Rejected word-join candidate — neutral noisy held-out result')).toBeVisible()
+  await expect(page.getByText('Production extraction remains unchanged.')).toHaveCount(0)
+})

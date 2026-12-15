@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "reason": "The dataset viewer returned HTTP 422 because the third Parquet shard exceeds its 300 MB scan cap. Acquisition switched to the official public Parquet shard and a hash-checked decoder.",
+  "unchanged": "Candidate word-join rule, archived v8 table/OCR inference, baseline, scorer, variants, selected train400–431 rows, and acceptance criteria were unchanged before row decoding.",
+  "priorStatus": "No train400–431 image or annotation decoded or inspected. The shard was only listed by name and size before this amendment."
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/main/data/train-00003-of-00004-2d0cd200555ed7fd.parquet",
+  "size": 455555434,
+  "sha256": "1ffd9de8d6fbcee7630fd4cdfedff05b9b7fabc0fae4fc17557c5fe7cf178748",
+  "globalOffset": 600,
+  "selectedRows": "train600\u2013631",
+  "inspection": "Only path and size listed before inference freeze; no image or annotation decoded."
+}
