@@ -1,0 +1,22 @@
+{
+  "phase": "development only; no fresh held-out data used",
+  "modelUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/eng.traineddata",
+  "modelSha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+  "modelBytes": 15400601,
+  "tesseract": "7.0.0",
+  "node": "v25.2.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "attempts": [
+    {
+      "config": "default",
+      "outcome": "First recognized word crop aborted worker"
+    },
+    {
+      "config": "dotproduct=generic",
+      "outcome": "First recognized word crop aborted worker"
+    }
+  ],
+  "error": "Aborted(missing function: _ZN9tesseract13DotProductSSEEPKfS1_i)",
+  "decision": "Not usable in this pinned local runtime; not included in frozen candidate or production; no accuracy claim"
+}

@@ -51,6 +51,7 @@ jobs:
       - run: node evaluation/real-v10/check.js
       - run: node evaluation/real-v11/check.js
       - run: node evaluation/real-v12/check.js
+      - run: node evaluation/real-v13/check.js
       - run: node --test evaluation/tests/*.test.js
       - if: github.event_name == 'workflow_dispatch' && inputs.real_images
         run: |
