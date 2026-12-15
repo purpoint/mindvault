@@ -59,6 +59,7 @@ async function completeWithFallback(prompt) {
 
 async function runRAG(userQuestion, userId, documentId = null) {
   try {
+    if (!process.env.PINECONE_API_KEY || !process.env.PINECONE_INDEX || !process.env.GROQ_API_KEY) return {answer:'Document chat is unavailable because search and generation are not configured. You can still inspect and review extracted text.',sources:[],availability:'unavailable'}
     // Step 1: Convert question to embedding
     const queryEmbedding = await generateEmbedding(userQuestion)
 

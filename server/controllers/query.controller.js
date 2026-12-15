@@ -26,7 +26,7 @@ exports.queryKnowledge = async (req, res) => {
       if (!chat) return res.status(404).json({ message: 'Chat not found' })
     }
 
-    const { answer, sources } = await runRAG(question, req.user.id, documentId || null)
+    const { answer, sources, availability } = await runRAG(question, req.user.id, documentId || null)
     if (!chat) {
       chat = await Chat.create({
         userId: req.user.id,
@@ -39,7 +39,7 @@ exports.queryKnowledge = async (req, res) => {
     chat.messages.push({ role: 'assistant', content: answer, sources })
     await chat.save()
 
-    res.json({ answer, sources, question, chatId: chat._id })
+    res.json({ answer, sources, question, chatId: chat._id, availability:availability||'available' })
 
   } catch (error) {
     console.error('Query error:', error.message)
@@ -74,7 +74,8 @@ exports.getChatById = async (req, res) => {
 // Delete chat
 exports.deleteChat = async (req, res) => {
   try {
-    await Chat.findOneAndDelete({ _id: req.params.id, userId: req.user.id })
+    const removed=await Chat.findOneAndDelete({ _id: req.params.id, userId: req.user.id })
+    if(!removed)return res.status(404).json({message:'Chat not found'})
     res.json({ message: 'Chat deleted' })
   } catch (error) {
     res.status(500).json({ message: 'Failed to delete chat' })

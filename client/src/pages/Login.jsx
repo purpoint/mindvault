@@ -131,15 +131,15 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs text-zinc-400 mb-1.5 block font-medium">Email address</label>
-              <input type="email" value={email} onChange={e => setEmail(e.target.value)}
+              <label htmlFor="auth-email" className="text-xs text-zinc-400 mb-1.5 block font-medium">Email address</label>
+              <input id="auth-email" type="email" value={email} onChange={e => setEmail(e.target.value)}
                 placeholder="you@example.com" required
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-violet-500/70 focus:bg-white/7 transition-all" />
             </div>
 
             <div>
-              <label className="text-xs text-zinc-400 mb-1.5 block font-medium">Password</label>
-              <input type="password" value={password} onChange={e => setPassword(e.target.value)}
+              <label htmlFor="auth-password" className="text-xs text-zinc-400 mb-1.5 block font-medium">Password</label>
+              <input id="auth-password" type="password" value={password} onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••" required
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-violet-500/70 focus:bg-white/7 transition-all" />
             </div>

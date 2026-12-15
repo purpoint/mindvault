@@ -1,4 +1,4 @@
-require('dotenv').config({path:require('path').join(__dirname,'../.env')})
+if(process.env.NODE_ENV!=='test') require('dotenv').config({path:require('path').join(__dirname,'../.env')})
 const mongoose=require('mongoose')
 setTimeout(()=>process.exit(1),Number(process.env.JOB_TIMEOUT_MS||300000)).unref()
 async function main(){

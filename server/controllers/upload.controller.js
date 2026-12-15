@@ -3,7 +3,7 @@ const { deleteVectorsByDocument } = require('../services/pinecone.service')
 const { detectType } = require('../services/intelligence.service')
 const fs = require('fs/promises')
 const path = require('path')
-const fileOf = doc => path.join(__dirname, '../uploads', doc.filename)
+const fileOf = doc => path.join(require('../config/storage').uploadDir,doc.filename)
 const findOwned = (id,userId) => Document.findOne({ _id:id, userId })
 const publicFields = '-filename -pages -metadata -extraction -corrections'
 
@@ -102,4 +102,18 @@ exports.deleteDocument = async (req,res) => {
     await doc.deleteOne()
     res.json({ message:'Document deleted' })
   } catch (error) { res.status(503).json({ message:'Delete failed; document was retained for retry' }) }
+}
+
+exports.getPagePreview = async (req,res) => {
+  if (!/^[1-9]\d*$/.test(req.params.page)) return res.status(400).json({message:'Invalid page number'})
+  let document
+  try { document=await findOwned(req.params.id,req.user.id) }
+  catch { return res.status(400).json({message:'Invalid document ID'}) }
+  if (!document) return res.status(404).json({message:'Document not found'})
+  const page=document.pages?.find(p=>p.number===Number(req.params.page))
+  if (!page) return res.status(404).json({message:'Page not found'})
+  try {
+    const image=await require('../services/preview.service').renderPreview(fileOf(document),document.mimeType,page)
+    res.set({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}).type('png').send(image)
+  } catch { res.status(409).json({code:'EVIDENCE_ALIGNMENT_UNAVAILABLE',message:'Aligned preview unavailable. Use the original source and page text.'}) }
 }

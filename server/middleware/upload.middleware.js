@@ -3,7 +3,7 @@ const path = require('path')
 const crypto = require('crypto')
 const { detectType } = require('../services/intelligence.service')
 const storage = multer.diskStorage({
-  destination: path.join(__dirname, '../uploads'),
+  destination: require('../config/storage').uploadDir,
   filename: (req, file, cb) => cb(null, crypto.randomUUID() + path.extname(file.originalname).toLowerCase())
 })
 const allowed = new Set(['application/pdf','image/png','image/jpeg'])

@@ -7,3 +7,5 @@ server/uploads/
 UPGRADE_REPORT.md
 *.traineddata
 evaluation/.cache/
+client/test-results/
+client/playwright-report/

@@ -162,7 +162,7 @@ export default function Upload() {
           onDrop={handleDrop}
           onClick={() => !uploading && fileInputRef.current?.click()}
         >
-          <input ref={fileInputRef} type="file" accept=".pdf,.png,.jpg,.jpeg" className="hidden"
+          <input aria-label="Upload document" ref={fileInputRef} type="file" accept=".pdf,.png,.jpg,.jpeg" className="hidden"
             onChange={e => handleFile(e.target.files[0])} />
 
           {/* Background glow when dragging */}

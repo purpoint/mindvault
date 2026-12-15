@@ -138,7 +138,7 @@ function Sidebar({ user, logout, navigate, docs }) {
                   <p className="text-white text-xs font-medium truncate">{user?.name}</p>
                   <p className="text-zinc-600 text-xs truncate">{user?.email}</p>
                 </div>
-                <button onClick={() => { logout(); navigate('/login') }}
+                <button aria-label="Sign out" onClick={() => { logout(); navigate('/login') }}
                   className="text-zinc-600 hover:text-red-400 transition-colors text-xs px-2 py-1 rounded hover:bg-red-500/10">
                   Out
                 </button>

@@ -1,3 +1,4 @@
+import { useAuth } from './context/auth-context'
 import { Routes, Route } from 'react-router-dom'
 import GuestDemo from './pages/GuestDemo'
 import Landing from './pages/Landing'
@@ -10,6 +11,8 @@ import Library from './pages/Library'
 import Evaluation from './pages/Evaluation'
 
 function App() {
+  const {user}=useAuth()
+  const identity=user?._id || user?.id || 'guest'
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
@@ -18,8 +21,8 @@ function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/upload" element={<Upload />} />
-      <Route path="/chat" element={<Chat />} />
-      <Route path="/library" element={<Library />} />
+      <Route path="/chat" element={<Chat key={identity} />} />
+      <Route path="/library" element={<Library key={identity} />} />
       <Route path="/evaluation" element={<Evaluation />} />
     </Routes>
   )

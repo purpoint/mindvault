@@ -11,8 +11,11 @@ async function processDocument(documentId) {
   if (doc.status === 'completed') return { documentId, totalChunks:doc.chunkCount, pages:doc.pageCount }
   await Document.findByIdAndUpdate(documentId, { status:'processing', failureReason:'' })
   try {
-    const filePath = path.join(__dirname, '../uploads', doc.filename)
+    const filePath = path.join(require('../config/storage').uploadDir,doc.filename)
     const result = await extractDocument(filePath)
+    // OCR recognizes individual page images as page 1. Restore the source order
+    // before citations, table extraction, persistence and search indexing.
+    result.pages.forEach((page,index)=>{ page.number=index+1 })
     const classification = classify(result.pages)
     let extraction = extractFields(classification.type, result.pages)
     if(doc.extractionMode==='groq') extraction=await require('./structured.service').extractWithGroq(classification.type,result.pages,extraction)

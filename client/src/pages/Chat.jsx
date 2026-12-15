@@ -5,8 +5,6 @@ import { useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import api from '../services/api'
 
-const STORAGE_KEY = 'mindvault_chat_history'
-
 const suggestedQuestions = [
   { icon: '📋', text: 'Summarize this document' },
   { icon: '🔍', text: 'What are the main topics?' },
@@ -144,6 +142,7 @@ function ChatMessage({ message, onCopy }) {
 
 export default function Chat() {
   const { user, loading } = useAuth()
+  const STORAGE_KEY = `mindvault_chat_history:${user?._id || user?.id || 'guest'}`
   const navigate = useNavigate()
   const bottomRef = useRef(null)
   const inputRef = useRef(null)
@@ -188,7 +187,7 @@ export default function Chat() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
     } catch { /* local storage or refresh may be unavailable */ }
-  }, [messages])
+  }, [messages, STORAGE_KEY])
 
 
   // Keep the sidebar in sync while documents are still being processed
@@ -481,6 +480,7 @@ export default function Chat() {
                 style={{ minHeight: '24px' }}
               />
               <button
+                aria-label="Send question"
                 onClick={() => sendMessage()}
                 disabled={!input.trim() || thinking}
                 className="bg-violet-600 hover:bg-violet-500 disabled:opacity-30 disabled:cursor-not-allowed text-white p-2 rounded-xl transition-all flex-shrink-0"
