@@ -177,3 +177,5 @@ The offline chat path explicitly reports unavailability with no source claims. T
 ## Recall follow-up: fresh gain not demonstrated
 
 The [v11 recall experiment](evaluation/real-v11/README.md) recovered one development exact row (149/728 → 150/728), but fresh train700–707 recall stayed 24/116. Precision24/57, cells65/232 and OCR rejection4/32 were unchanged. The frozen candidate was rejected and production remains at the accepted v10 method. Separate development and fresh data, full predictions and no per-case/variant regression checks are preserved.
+
+The [v12 prefix-repair follow-up](evaluation/real-v12/README.md) recovered two development rows (149/728→151/728), but fresh train708–723 exact-row recall stayed22/184, precision22/152, cells96/368 and OCR rejection12/64 unchanged. It was also rejected; no production recall gain is claimed.
