@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{verify}=require('./run')
+function report(){verify();const partitions={},regressions=[]
+for(const split of ['development','heldOut']){const rows=require('./'+split+'-results.json').results;assert.equal(rows.length,split==='development'?296:32);const methods={}
+for(const mode of ['baseline','candidate']){const sum=k=>rows.reduce((n,r)=>n+r[mode].table[k],0);methods[mode]={exactRows:sum('exactRows'),predictedRows:sum('predictedRows'),expectedRows:sum('expectedRows'),exactCells:sum('exactCells'),expectedCells:sum('expectedCells'),rejections:rows.filter(r=>r.error).length};const m=methods[mode];m.precision=m.exactRows/(m.predictedRows||1);m.recall=m.exactRows/(m.expectedRows||1);m.cells=m.exactCells/(m.expectedCells||1)}
+for(const r of rows)if(r.candidate.table.exactRows<r.baseline.table.exactRows||r.candidate.table.exactCells<r.baseline.table.exactCells)regressions.push(`${split}:${r.id}:${r.variant}`)
+for(const key of ['precision','recall','cells'])if(methods.candidate[key]<methods.baseline[key])regressions.push(split+':'+key)
+for(const variant of ['original','noise','rotated90','skew7']){const subset=rows.filter(r=>r.variant===variant);for(const metric of ['rowPrecision','rowRecall','cellAccuracy']){const value=mode=>{const sum=k=>subset.reduce((n,r)=>n+r[mode].table[k],0);return metric==='rowPrecision'?sum('exactRows')/(sum('predictedRows')||1):metric==='rowRecall'?sum('exactRows')/(sum('expectedRows')||1):sum('exactCells')/(sum('expectedCells')||1)};if(value('candidate')<value('baseline'))regressions.push(split+':'+variant+':'+metric)}}
+partitions[split]=methods}
+const accepted=Object.values(partitions).every(p=>p.candidate.recall>p.baseline.recall)&&!regressions.length,result={accepted,regressions,partitions};fs.writeFileSync(path.join(__dirname,'results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));return result}
+if(require.main===module)report();module.exports={report}

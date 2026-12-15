@@ -1,0 +1,3065 @@
+{
+  "partition": "heldOut",
+  "results": [
+    {
+      "id": 700,
+      "split": "train",
+      "variant": "original",
+      "error": null,
+      "imageSha256": "98ba91c2b7d22eea766e157383e383102d250a8a314d46877bcba53178229c68",
+      "ocrSha256": "a5e42db72fafe6bf63cc616c26272875440157ad0f877585299e18fd4ab4ea7e",
+      "baseline": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 3,
+          "exactRows": 1,
+          "exactCells": 3,
+          "expectedCells": 6,
+          "rowPrecision": 0.3333333333333333,
+          "rowRecall": 0.3333333333333333,
+          "cellAccuracy": 0.5
+        },
+        "predicted": [
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 30060,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 30.060",
+              "bbox": {
+                "x0": 338,
+                "y0": 715,
+                "x1": 744,
+                "y1": 750
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13500,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 13.500",
+              "bbox": {
+                "x0": 335,
+                "y0": 804,
+                "x1": 745,
+                "y1": 838
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ROT 1] J",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 0,
+            "evidence": {
+              "page": 1,
+              "text": "ROT 1] J 000",
+              "bbox": {
+                "x0": 331,
+                "y0": 892,
+                "x1": 746,
+                "y1": 928
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 3,
+          "exactRows": 1,
+          "exactCells": 3,
+          "expectedCells": 6,
+          "rowPrecision": 0.3333333333333333,
+          "rowRecall": 0.3333333333333333,
+          "cellAccuracy": 0.5
+        },
+        "predicted": [
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 30060,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 30.060",
+              "bbox": {
+                "x0": 338,
+                "y0": 715,
+                "x1": 744,
+                "y1": 750
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13500,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 13.500",
+              "bbox": {
+                "x0": 335,
+                "y0": 804,
+                "x1": 745,
+                "y1": 838
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ROT 1] J",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 0,
+            "evidence": {
+              "page": 1,
+              "text": "ROT 1] J 000",
+              "bbox": {
+                "x0": 331,
+                "y0": 892,
+                "x1": 746,
+                "y1": 928
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 700,
+      "split": "train",
+      "variant": "noise",
+      "error": null,
+      "imageSha256": "8c074f63c655c84b84096b55c3ce8ae2ca5fb367389f0c7861513dff96178f39",
+      "ocrSha256": "514b66b8b9590b0aa92087d096887deb6ff583d912a4c72b095c9271f42ee7e0",
+      "baseline": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 3,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 6,
+          "rowPrecision": 0.3333333333333333,
+          "rowRecall": 0.3333333333333333,
+          "cellAccuracy": 0.3333333333333333
+        },
+        "predicted": [
+          {
+            "description": "an, ROT 30-060",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 4500,
+            "evidence": {
+              "page": 1,
+              "text": "an, ROT 30-060\n3 4.500",
+              "bbox": {
+                "x0": 66,
+                "y0": 715,
+                "x1": 744,
+                "y1": 793
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13500,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 13.500",
+              "bbox": {
+                "x0": 334,
+                "y0": 803,
+                "x1": 745,
+                "y1": 838
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "i ROTE",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 2000,
+            "evidence": {
+              "page": 1,
+              "text": "i ROTE 2.000",
+              "bbox": {
+                "x0": 0,
+                "y0": 892,
+                "x1": 746,
+                "y1": 928
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 3,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 6,
+          "rowPrecision": 0.3333333333333333,
+          "rowRecall": 0.3333333333333333,
+          "cellAccuracy": 0.3333333333333333
+        },
+        "predicted": [
+          {
+            "description": "an, ROT 30-060",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 4500,
+            "evidence": {
+              "page": 1,
+              "text": "an, ROT 30-060\n3 4.500",
+              "bbox": {
+                "x0": 66,
+                "y0": 715,
+                "x1": 744,
+                "y1": 793
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13500,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 13.500",
+              "bbox": {
+                "x0": 334,
+                "y0": 803,
+                "x1": 745,
+                "y1": 838
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "i ROTE",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 2000,
+            "evidence": {
+              "page": 1,
+              "text": "i ROTE 2.000",
+              "bbox": {
+                "x0": 0,
+                "y0": 892,
+                "x1": 746,
+                "y1": 928
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 700,
+      "split": "train",
+      "variant": "rotated90",
+      "error": null,
+      "imageSha256": "22d1832aa5010310b4ef82f27753a6a2d2e1e2dd075ad9d1c2daa3e33342fc0d",
+      "ocrSha256": "0cee21f202c9dad980551ff8357c18a9d150c9c3724c8deae3e84df7350c7ccf",
+      "baseline": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 2,
+          "exactRows": 2,
+          "exactCells": 4,
+          "expectedCells": 6,
+          "rowPrecision": 1,
+          "rowRecall": 0.6666666666666666,
+          "cellAccuracy": 0.6666666666666666
+        },
+        "predicted": [
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 30000,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 30.000",
+              "bbox": {
+                "x0": 253,
+                "y0": 536,
+                "x1": 558,
+                "y1": 562
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13500,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 13.500",
+              "bbox": {
+                "x0": 251,
+                "y0": 602,
+                "x1": 559,
+                "y1": 628
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 2,
+          "exactRows": 2,
+          "exactCells": 4,
+          "expectedCells": 6,
+          "rowPrecision": 1,
+          "rowRecall": 0.6666666666666666,
+          "cellAccuracy": 0.6666666666666666
+        },
+        "predicted": [
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 30000,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 30.000",
+              "bbox": {
+                "x0": 253,
+                "y0": 536,
+                "x1": 558,
+                "y1": 562
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13500,
+            "evidence": {
+              "page": 1,
+              "text": "ROTI 13.500",
+              "bbox": {
+                "x0": 251,
+                "y0": 602,
+                "x1": 559,
+                "y1": 628
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 700,
+      "split": "train",
+      "variant": "skew7",
+      "error": null,
+      "imageSha256": "4dbe7467adac24d703e8d5d7e475402ec170ab3f6893b81aeef845bcc7a0fa13",
+      "ocrSha256": "77ffd5df1fc319c776686dc7807e106f516867b607412ef0dc76a6fe5a4aec08",
+      "baseline": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 3,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 6,
+          "rowPrecision": 0.3333333333333333,
+          "rowRecall": 0.3333333333333333,
+          "cellAccuracy": 0.3333333333333333
+        },
+        "predicted": [
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 30000,
+            "evidence": {
+              "page": 1,
+              "text": "= ; | ROTI 30.000",
+              "bbox": {
+                "x0": 240,
+                "y0": 561,
+                "x1": 1082,
+                "y1": 1084
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "oe “3 3",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 4500,
+            "evidence": {
+              "page": 1,
+              "text": "oe “3 3 4.500 |",
+              "bbox": {
+                "x0": 243,
+                "y0": 1044,
+                "x1": 1170,
+                "y1": 1096
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Co Rom",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13500,
+            "evidence": {
+              "page": 1,
+              "text": "Co Rom 13.500 |",
+              "bbox": {
+                "x0": 393,
+                "y0": 1094,
+                "x1": 1177,
+                "y1": 1145
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 3,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 6,
+          "rowPrecision": 0.3333333333333333,
+          "rowRecall": 0.3333333333333333,
+          "cellAccuracy": 0.3333333333333333
+        },
+        "predicted": [
+          {
+            "description": "ROTI",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 30000,
+            "evidence": {
+              "page": 1,
+              "text": "= ; | ROTI 30.000",
+              "bbox": {
+                "x0": 240,
+                "y0": 561,
+                "x1": 1082,
+                "y1": 1084
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "oe “3 3",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 4500,
+            "evidence": {
+              "page": 1,
+              "text": "oe “3 3 4.500 |",
+              "bbox": {
+                "x0": 243,
+                "y0": 1044,
+                "x1": 1170,
+                "y1": 1096
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Co Rom",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13500,
+            "evidence": {
+              "page": 1,
+              "text": "Co Rom 13.500 |",
+              "bbox": {
+                "x0": 393,
+                "y0": 1094,
+                "x1": 1177,
+                "y1": 1145
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 701,
+      "split": "train",
+      "variant": "original",
+      "error": null,
+      "imageSha256": "9c9094bb74812dca792266402981cb7b080b32a3a3ad1d24b6349964c98968fa",
+      "ocrSha256": "d14727cd3de93a3501081de243757919d4adf80e205526ff1209ac29914fd1df",
+      "baseline": {
+        "table": {
+          "expectedRows": 11,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 22,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 11,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 22,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 701,
+      "split": "train",
+      "variant": "noise",
+      "error": null,
+      "imageSha256": "8502cc79cbdca733d64c04587e3c4f1daadf084ce3e6669b1809a26d8f4fa87b",
+      "ocrSha256": "c8b14b3534a6e57c3de94b44a4c616d281bab6ac59d69d32827c92b54ef27b82",
+      "baseline": {
+        "table": {
+          "expectedRows": 11,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 22,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 11,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 22,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 701,
+      "split": "train",
+      "variant": "rotated90",
+      "error": null,
+      "imageSha256": "8af757c65b90dedabd57e9aa666a5b0ba0b266280b06bdcf10ce2362024d7b89",
+      "ocrSha256": "42f76c35b91cc50f42dc33be66ba1c72b98754123df0e994655c5d1a4ca00f6c",
+      "baseline": {
+        "table": {
+          "expectedRows": 11,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 22,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 11,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 22,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 701,
+      "split": "train",
+      "variant": "skew7",
+      "error": null,
+      "imageSha256": "94e0ea1cf7d57e1e66e05616c85cffae9ee59e7c7ca029eeffb2564592419505",
+      "ocrSha256": "21ab9d87c7b26757910577452808d943ab005a108f4542bd92ddbe551fe71604",
+      "baseline": {
+        "table": {
+          "expectedRows": 11,
+          "predictedRows": 4,
+          "exactRows": 0,
+          "exactCells": 4,
+          "expectedCells": 22,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0.18181818181818182
+        },
+        "predicted": [
+          {
+            "description": "CHULPAN CHEESE NM",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 250000,
+            "evidence": {
+              "page": 1,
+              "text": "CHULPAN CHEESE NM ~~250,000 f \"",
+              "bbox": {
+                "x0": 486,
+                "y0": 721,
+                "x1": 1283,
+                "y1": 838
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "DAK Gag,",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13000,
+            "evidence": {
+              "page": 1,
+              "text": "DAK Gag, & \\\n\"MINER i WATER 1 13,000 a",
+              "bbox": {
+                "x0": 478,
+                "y0": 757,
+                "x1": 1179,
+                "y1": 907
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "CREAM [reoK po KI 1",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 110000,
+            "evidence": {
+              "page": 1,
+              "text": "CREAM [reoK po KI 1 110.000",
+              "bbox": {
+                "x0": 469,
+                "y0": 829,
+                "x1": 1029,
+                "y1": 903
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "PREM Sean Soo J",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 250000,
+            "evidence": {
+              "page": 1,
+              "text": "PREM Sean Soo J -~ 250.000",
+              "bbox": {
+                "x0": 448,
+                "y0": 936,
+                "x1": 1016,
+                "y1": 1036
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 11,
+          "predictedRows": 4,
+          "exactRows": 0,
+          "exactCells": 4,
+          "expectedCells": 22,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0.18181818181818182
+        },
+        "predicted": [
+          {
+            "description": "CHULPAN CHEESE NM",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 250000,
+            "evidence": {
+              "page": 1,
+              "text": "CHULPAN CHEESE NM ~~250,000 f \"",
+              "bbox": {
+                "x0": 486,
+                "y0": 721,
+                "x1": 1283,
+                "y1": 838
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "DAK Gag,",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 13000,
+            "evidence": {
+              "page": 1,
+              "text": "DAK Gag, & \\\n\"MINER i WATER 1 13,000 a",
+              "bbox": {
+                "x0": 478,
+                "y0": 757,
+                "x1": 1179,
+                "y1": 907
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "CREAM [reoK po KI 1",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 110000,
+            "evidence": {
+              "page": 1,
+              "text": "CREAM [reoK po KI 1 110.000",
+              "bbox": {
+                "x0": 469,
+                "y0": 829,
+                "x1": 1029,
+                "y1": 903
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "PREM Sean Soo J",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 250000,
+            "evidence": {
+              "page": 1,
+              "text": "PREM Sean Soo J -~ 250.000",
+              "bbox": {
+                "x0": 448,
+                "y0": 936,
+                "x1": 1016,
+                "y1": 1036
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 702,
+      "split": "train",
+      "variant": "original",
+      "error": null,
+      "imageSha256": "1b44dfa659a4056c8d1bfa622d44f90d565b119347c67cade8b9624372464d6e",
+      "ocrSha256": "52f27e4fe177d56a44acd44c32660e60dae866025d4d191570116485835082dc",
+      "baseline": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 6,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 6,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 702,
+      "split": "train",
+      "variant": "noise",
+      "error": null,
+      "imageSha256": "283bd5bea656d88cf73cc1a14dd0551e854c3bee103c327b3699fb405c936fb8",
+      "ocrSha256": "de22c69b3aefe5fe835ee45bf926f573443d96f4c48610593aaaef663a6d0254",
+      "baseline": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 6,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 6,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 702,
+      "split": "train",
+      "variant": "rotated90",
+      "error": null,
+      "imageSha256": "bd2f75c3a88d72ed4f9084d6d526065e65f806bcca16351094d4e87ca8dc8982",
+      "ocrSha256": "7a47ef9556f168e9011a490cc11a8a8cd4eaaba56e25ac233625ad93f82135d8",
+      "baseline": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 6,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 6,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 702,
+      "split": "train",
+      "variant": "skew7",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrSha256": null,
+      "baseline": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 6,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 3,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 6,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 703,
+      "split": "train",
+      "variant": "original",
+      "error": null,
+      "imageSha256": "7c65303fa1779cc5a10d2428f1ac9ffc23512d07d9e7308bef7441c5de36e869",
+      "ocrSha256": "801208fa3d16d0367c2f0e2065de207e656222254ad76a81cd304f924fe0c450",
+      "baseline": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 2,
+          "exactRows": 0,
+          "exactCells": 1,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0.5
+        },
+        "predicted": [
+          {
+            "description": "Cowol",
+            "quantity": 2,
+            "unitPrice": null,
+            "lineTotal": 60000,
+            "evidence": {
+              "page": 1,
+              "text": "2 Cowol 60.000 |",
+              "bbox": {
+                "x0": 208,
+                "y0": 1228,
+                "x1": 1241,
+                "y1": 1370
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ow B00",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 4,
+            "evidence": {
+              "page": 1,
+              "text": "/ ow B00 | 4",
+              "bbox": {
+                "x0": 2,
+                "y0": 1382,
+                "x1": 1320,
+                "y1": 1514
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 2,
+          "exactRows": 0,
+          "exactCells": 1,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0.5
+        },
+        "predicted": [
+          {
+            "description": "Cowol",
+            "quantity": 2,
+            "unitPrice": null,
+            "lineTotal": 60000,
+            "evidence": {
+              "page": 1,
+              "text": "2 Cowol 60.000 |",
+              "bbox": {
+                "x0": 208,
+                "y0": 1228,
+                "x1": 1241,
+                "y1": 1370
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "ow B00",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 4,
+            "evidence": {
+              "page": 1,
+              "text": "/ ow B00 | 4",
+              "bbox": {
+                "x0": 2,
+                "y0": 1382,
+                "x1": 1320,
+                "y1": 1514
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 703,
+      "split": "train",
+      "variant": "noise",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrSha256": null,
+      "baseline": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 703,
+      "split": "train",
+      "variant": "rotated90",
+      "error": null,
+      "imageSha256": "149abb7143d01dfd362989580b85dd9ff26183a7facd1d0a49df252275e98e83",
+      "ocrSha256": "0c98d4c86edba9be3e0f060243700b8f6f7ba4e0524212e649ffffeca91f9fd7",
+      "baseline": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 703,
+      "split": "train",
+      "variant": "skew7",
+      "error": null,
+      "imageSha256": "c35fe820fbbac0cc9dc5e25519466b48b82ff223326be4ad953dc201358221e2",
+      "ocrSha256": "c772846f0d158ef28692e2c2532025b128cdc2eff5094bc5be54d053ef88945f",
+      "baseline": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 704,
+      "split": "train",
+      "variant": "original",
+      "error": null,
+      "imageSha256": "451d86a00299b3c47b95eec1539fe44dabb08232bfc1b41364675190ceca0921",
+      "ocrSha256": "d07499d6d5d12595879c86484f5796459125301bde5e11d73f1bb6bb3355454f",
+      "baseline": {
+        "table": {
+          "expectedRows": 6,
+          "predictedRows": 6,
+          "exactRows": 4,
+          "exactCells": 10,
+          "expectedCells": 12,
+          "rowPrecision": 0.6666666666666666,
+          "rowRecall": 0.6666666666666666,
+          "cellAccuracy": 0.8333333333333334
+        },
+        "predicted": [
+          {
+            "description": "H N Cheesy Chic",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18636,
+            "evidence": {
+              "page": 1,
+              "text": "1 H N Cheesy Chic 18,636",
+              "bbox": {
+                "x0": 154,
+                "y0": 1067,
+                "x1": 1024,
+                "y1": 1105
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Rice Orsanik",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 6818,
+            "evidence": {
+              "page": 1,
+              "text": "1 Rice Orsanik 6,818",
+              "bbox": {
+                "x0": 153,
+                "y0": 1126,
+                "x1": 1024,
+                "y1": 1163
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "K Chees Chic RC",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 30455,
+            "evidence": {
+              "page": 1,
+              "text": "1 K Chees Chic RC 30,455",
+              "bbox": {
+                "x0": 151,
+                "y0": 1180,
+                "x1": 1024,
+                "y1": 1222
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "MOCA FLT OVLTIN",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8636,
+            "evidence": {
+              "page": 1,
+              "text": "1 MOCA FLT OVLTIN 8.636 i",
+              "bbox": {
+                "x0": 148,
+                "y0": 1239,
+                "x1": 1209,
+                "y1": 1280
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Perkedel",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 5909,
+            "evidence": {
+              "page": 1,
+              "text": "1 Perkedel 5,909",
+              "bbox": {
+                "x0": 148,
+                "y0": 1300,
+                "x1": 1023,
+                "y1": 1337
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "FFries Large",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18182,
+            "evidence": {
+              "page": 1,
+              "text": "1 FFries Large 18,182",
+              "bbox": {
+                "x0": 146,
+                "y0": 1358,
+                "x1": 1022,
+                "y1": 1396
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 6,
+          "predictedRows": 6,
+          "exactRows": 4,
+          "exactCells": 10,
+          "expectedCells": 12,
+          "rowPrecision": 0.6666666666666666,
+          "rowRecall": 0.6666666666666666,
+          "cellAccuracy": 0.8333333333333334
+        },
+        "predicted": [
+          {
+            "description": "H N Cheesy Chic",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18636,
+            "evidence": {
+              "page": 1,
+              "text": "1 H N Cheesy Chic 18,636",
+              "bbox": {
+                "x0": 154,
+                "y0": 1067,
+                "x1": 1024,
+                "y1": 1105
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Rice Orsanik",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 6818,
+            "evidence": {
+              "page": 1,
+              "text": "1 Rice Orsanik 6,818",
+              "bbox": {
+                "x0": 153,
+                "y0": 1126,
+                "x1": 1024,
+                "y1": 1163
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "K Chees Chic RC",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 30455,
+            "evidence": {
+              "page": 1,
+              "text": "1 K Chees Chic RC 30,455",
+              "bbox": {
+                "x0": 151,
+                "y0": 1180,
+                "x1": 1024,
+                "y1": 1222
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "MOCA FLT OVLTIN",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8636,
+            "evidence": {
+              "page": 1,
+              "text": "1 MOCA FLT OVLTIN 8.636 i",
+              "bbox": {
+                "x0": 148,
+                "y0": 1239,
+                "x1": 1209,
+                "y1": 1280
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Perkedel",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 5909,
+            "evidence": {
+              "page": 1,
+              "text": "1 Perkedel 5,909",
+              "bbox": {
+                "x0": 148,
+                "y0": 1300,
+                "x1": 1023,
+                "y1": 1337
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "FFries Large",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18182,
+            "evidence": {
+              "page": 1,
+              "text": "1 FFries Large 18,182",
+              "bbox": {
+                "x0": 146,
+                "y0": 1358,
+                "x1": 1022,
+                "y1": 1396
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 704,
+      "split": "train",
+      "variant": "noise",
+      "error": null,
+      "imageSha256": "62779dd3e2200e59a0da1a6db0c53535a1a8f5f70eecf653454dee5a8b96b5bd",
+      "ocrSha256": "bafc048c171b1e3ebea9fc94df7a2f3bf741e24b0cda08c50a477bef8f468318",
+      "baseline": {
+        "table": {
+          "expectedRows": 6,
+          "predictedRows": 9,
+          "exactRows": 0,
+          "exactCells": 2,
+          "expectedCells": 12,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0.16666666666666666
+        },
+        "predicted": [
+          {
+            "description": "HN. Cheesy Ohi (934 C",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8836,
+            "evidence": {
+              "page": 1,
+              "text": "1 HN. Cheesy - Ohi (934 C 8 836\"",
+              "bbox": {
+                "x0": 120,
+                "y0": 839,
+                "x1": 836,
+                "y1": 889
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "K Crees Chic ‘RC",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 30455,
+            "evidence": {
+              "page": 1,
+              "text": "K Crees Chic ‘RC 30,455",
+              "bbox": {
+                "x0": 208,
+                "y0": 936,
+                "x1": 837,
+                "y1": 984
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "MOCA FLT DVLTIN",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8536,
+            "evidence": {
+              "page": 1,
+              "text": "1 MOCA FLT DVLTIN 8,536",
+              "bbox": {
+                "x0": 119,
+                "y0": 981,
+                "x1": 830,
+                "y1": 1034
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "1. Perkedel",
+            "quantity": null,
+            "unitPrice": 5908,
+            "lineTotal": 3,
+            "evidence": {
+              "page": 1,
+              "text": "1. Perkedel 5,908 3",
+              "bbox": {
+                "x0": 117,
+                "y0": 1028,
+                "x1": 873,
+                "y1": 1082
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Fries Large",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 18182,
+            "evidence": {
+              "page": 1,
+              "text": "Fries Large 18.182",
+              "bbox": {
+                "x0": 205,
+                "y0": 1075,
+                "x1": 844,
+                "y1": 1148
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Sub Tota",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 88636,
+            "evidence": {
+              "page": 1,
+              "text": "Sub Tota 88,636",
+              "bbox": {
+                "x0": 407,
+                "y0": 1172,
+                "x1": 819,
+                "y1": 1214
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "bulat",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 5,
+            "evidence": {
+              "page": 1,
+              "text": "bulat 5 Ri",
+              "bbox": {
+                "x0": 439,
+                "y0": 1309,
+                "x1": 905,
+                "y1": 1356
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "poh X§",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 57,
+            "evidence": {
+              "page": 1,
+              "text": "poh X§ 57 an a",
+              "bbox": {
+                "x0": 312,
+                "y0": 1355,
+                "x1": 912,
+                "y1": 1401
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "oo ee 25 Lo",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 24,
+            "evidence": {
+              "page": 1,
+              "text": "oo ee 25 Lo 24",
+              "bbox": {
+                "x0": 414,
+                "y0": 1493,
+                "x1": 840,
+                "y1": 1555
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 6,
+          "predictedRows": 9,
+          "exactRows": 0,
+          "exactCells": 2,
+          "expectedCells": 12,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0.16666666666666666
+        },
+        "predicted": [
+          {
+            "description": "HN. Cheesy Ohi (934 C",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8836,
+            "evidence": {
+              "page": 1,
+              "text": "1 HN. Cheesy - Ohi (934 C 8 836\"",
+              "bbox": {
+                "x0": 120,
+                "y0": 839,
+                "x1": 836,
+                "y1": 889
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "K Crees Chic ‘RC",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 30455,
+            "evidence": {
+              "page": 1,
+              "text": "K Crees Chic ‘RC 30,455",
+              "bbox": {
+                "x0": 208,
+                "y0": 936,
+                "x1": 837,
+                "y1": 984
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "MOCA FLT DVLTIN",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8536,
+            "evidence": {
+              "page": 1,
+              "text": "1 MOCA FLT DVLTIN 8,536",
+              "bbox": {
+                "x0": 119,
+                "y0": 981,
+                "x1": 830,
+                "y1": 1034
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "1. Perkedel",
+            "quantity": null,
+            "unitPrice": 5908,
+            "lineTotal": 3,
+            "evidence": {
+              "page": 1,
+              "text": "1. Perkedel 5,908 3",
+              "bbox": {
+                "x0": 117,
+                "y0": 1028,
+                "x1": 873,
+                "y1": 1082
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Fries Large",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 18182,
+            "evidence": {
+              "page": 1,
+              "text": "Fries Large 18.182",
+              "bbox": {
+                "x0": 205,
+                "y0": 1075,
+                "x1": 844,
+                "y1": 1148
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Sub Tota",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 88636,
+            "evidence": {
+              "page": 1,
+              "text": "Sub Tota 88,636",
+              "bbox": {
+                "x0": 407,
+                "y0": 1172,
+                "x1": 819,
+                "y1": 1214
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "bulat",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 5,
+            "evidence": {
+              "page": 1,
+              "text": "bulat 5 Ri",
+              "bbox": {
+                "x0": 439,
+                "y0": 1309,
+                "x1": 905,
+                "y1": 1356
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "poh X§",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 57,
+            "evidence": {
+              "page": 1,
+              "text": "poh X§ 57 an a",
+              "bbox": {
+                "x0": 312,
+                "y0": 1355,
+                "x1": 912,
+                "y1": 1401
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "oo ee 25 Lo",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 24,
+            "evidence": {
+              "page": 1,
+              "text": "oo ee 25 Lo 24",
+              "bbox": {
+                "x0": 414,
+                "y0": 1493,
+                "x1": 840,
+                "y1": 1555
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 704,
+      "split": "train",
+      "variant": "rotated90",
+      "error": null,
+      "imageSha256": "8eb126d698b2a2f7f1a506c4c2c803fb1f57b298693b043306f775c8f6e2343a",
+      "ocrSha256": "99ca6abfe1aca87458961ec0a6c1c40b1c70c57883786cc0eb9fe9f11acd1c16",
+      "baseline": {
+        "table": {
+          "expectedRows": 6,
+          "predictedRows": 6,
+          "exactRows": 4,
+          "exactCells": 10,
+          "expectedCells": 12,
+          "rowPrecision": 0.6666666666666666,
+          "rowRecall": 0.6666666666666666,
+          "cellAccuracy": 0.8333333333333334
+        },
+        "predicted": [
+          {
+            "description": "HN Cheesy Chic",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18636,
+            "evidence": {
+              "page": 1,
+              "text": "1 HN Cheesy Chic 18,636",
+              "bbox": {
+                "x0": 123,
+                "y0": 853,
+                "x1": 819,
+                "y1": 883
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Rice Organik",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 6818,
+            "evidence": {
+              "page": 1,
+              "text": "1 Rice Organik 6,818",
+              "bbox": {
+                "x0": 122,
+                "y0": 900,
+                "x1": 819,
+                "y1": 929
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "K Chees Chic RC",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 30455,
+            "evidence": {
+              "page": 1,
+              "text": "1 K Chees Chic RC 30,455",
+              "bbox": {
+                "x0": 121,
+                "y0": 943,
+                "x1": 819,
+                "y1": 977
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "MOCA FLT OVLTIN",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8636,
+            "evidence": {
+              "page": 1,
+              "text": "1 MOCA FLT OVLTIN 8,636 d",
+              "bbox": {
+                "x0": 119,
+                "y0": 990,
+                "x1": 975,
+                "y1": 1029
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Perkedel",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 5909,
+            "evidence": {
+              "page": 1,
+              "text": "1 Perkedel 5,909",
+              "bbox": {
+                "x0": 118,
+                "y0": 1039,
+                "x1": 818,
+                "y1": 1068
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "FFries Large",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18182,
+            "evidence": {
+              "page": 1,
+              "text": "1 FFries Large 18,182",
+              "bbox": {
+                "x0": 117,
+                "y0": 1086,
+                "x1": 818,
+                "y1": 1116
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 6,
+          "predictedRows": 6,
+          "exactRows": 4,
+          "exactCells": 10,
+          "expectedCells": 12,
+          "rowPrecision": 0.6666666666666666,
+          "rowRecall": 0.6666666666666666,
+          "cellAccuracy": 0.8333333333333334
+        },
+        "predicted": [
+          {
+            "description": "HN Cheesy Chic",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18636,
+            "evidence": {
+              "page": 1,
+              "text": "1 HN Cheesy Chic 18,636",
+              "bbox": {
+                "x0": 123,
+                "y0": 853,
+                "x1": 819,
+                "y1": 883
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Rice Organik",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 6818,
+            "evidence": {
+              "page": 1,
+              "text": "1 Rice Organik 6,818",
+              "bbox": {
+                "x0": 122,
+                "y0": 900,
+                "x1": 819,
+                "y1": 929
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "K Chees Chic RC",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 30455,
+            "evidence": {
+              "page": 1,
+              "text": "1 K Chees Chic RC 30,455",
+              "bbox": {
+                "x0": 121,
+                "y0": 943,
+                "x1": 819,
+                "y1": 977
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "MOCA FLT OVLTIN",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8636,
+            "evidence": {
+              "page": 1,
+              "text": "1 MOCA FLT OVLTIN 8,636 d",
+              "bbox": {
+                "x0": 119,
+                "y0": 990,
+                "x1": 975,
+                "y1": 1029
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Perkedel",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 5909,
+            "evidence": {
+              "page": 1,
+              "text": "1 Perkedel 5,909",
+              "bbox": {
+                "x0": 118,
+                "y0": 1039,
+                "x1": 818,
+                "y1": 1068
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "FFries Large",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18182,
+            "evidence": {
+              "page": 1,
+              "text": "1 FFries Large 18,182",
+              "bbox": {
+                "x0": 117,
+                "y0": 1086,
+                "x1": 818,
+                "y1": 1116
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 704,
+      "split": "train",
+      "variant": "skew7",
+      "error": null,
+      "imageSha256": "364ee8effacce5e3c0b259cdb56bc8d60022bab69f0932e3fec364c5816be6c6",
+      "ocrSha256": "32eb1ff73217ed421d99c2f65d0ed46f2fe59a89d35cb96197f74eee63293bf4",
+      "baseline": {
+        "table": {
+          "expectedRows": 6,
+          "predictedRows": 5,
+          "exactRows": 2,
+          "exactCells": 7,
+          "expectedCells": 12,
+          "rowPrecision": 0.4,
+          "rowRecall": 0.3333333333333333,
+          "cellAccuracy": 0.5833333333333334
+        },
+        "predicted": [
+          {
+            "description": "Rice Orsanik",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 6818,
+            "evidence": {
+              "page": 1,
+              "text": "| Rice Orsanik 6,818",
+              "bbox": {
+                "x0": 367,
+                "y0": 1199,
+                "x1": 1179,
+                "y1": 1233
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "K Chees Chic RC",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 30455,
+            "evidence": {
+              "page": 1,
+              "text": "1 K Chees Chic RC 30,455",
+              "bbox": {
+                "x0": 365,
+                "y0": 1249,
+                "x1": 1178,
+                "y1": 1288
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "MOCA FLT COVLTIN",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8636,
+            "evidence": {
+              "page": 1,
+              "text": "1 MOCA FLT COVLTIN 8.636",
+              "bbox": {
+                "x0": 363,
+                "y0": 1304,
+                "x1": 1177,
+                "y1": 1342
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Perkedel",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 5909,
+            "evidence": {
+              "page": 1,
+              "text": "1 Perkedel 5,909",
+              "bbox": {
+                "x0": 362,
+                "y0": 1360,
+                "x1": 1177,
+                "y1": 1395
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "FFries Large",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18182,
+            "evidence": {
+              "page": 1,
+              "text": "1 FFries Large 18,182",
+              "bbox": {
+                "x0": 361,
+                "y0": 1416,
+                "x1": 1177,
+                "y1": 1450
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 6,
+          "predictedRows": 5,
+          "exactRows": 2,
+          "exactCells": 7,
+          "expectedCells": 12,
+          "rowPrecision": 0.4,
+          "rowRecall": 0.3333333333333333,
+          "cellAccuracy": 0.5833333333333334
+        },
+        "predicted": [
+          {
+            "description": "Rice Orsanik",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 6818,
+            "evidence": {
+              "page": 1,
+              "text": "| Rice Orsanik 6,818",
+              "bbox": {
+                "x0": 367,
+                "y0": 1199,
+                "x1": 1179,
+                "y1": 1233
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "K Chees Chic RC",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 30455,
+            "evidence": {
+              "page": 1,
+              "text": "1 K Chees Chic RC 30,455",
+              "bbox": {
+                "x0": 365,
+                "y0": 1249,
+                "x1": 1178,
+                "y1": 1288
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "MOCA FLT COVLTIN",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 8636,
+            "evidence": {
+              "page": 1,
+              "text": "1 MOCA FLT COVLTIN 8.636",
+              "bbox": {
+                "x0": 363,
+                "y0": 1304,
+                "x1": 1177,
+                "y1": 1342
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "Perkedel",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 5909,
+            "evidence": {
+              "page": 1,
+              "text": "1 Perkedel 5,909",
+              "bbox": {
+                "x0": 362,
+                "y0": 1360,
+                "x1": 1177,
+                "y1": 1395
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "FFries Large",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 18182,
+            "evidence": {
+              "page": 1,
+              "text": "1 FFries Large 18,182",
+              "bbox": {
+                "x0": 361,
+                "y0": 1416,
+                "x1": 1177,
+                "y1": 1450
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 705,
+      "split": "train",
+      "variant": "original",
+      "error": null,
+      "imageSha256": "e4b519d25cfe67917e35cfe803fce05081e544e5275e960ecf7a6ff06fcc28b0",
+      "ocrSha256": "f5083a6ddf62904b4c3a5afa344dc5112b0316d80d788d033e0453e3cfcadfd7",
+      "baseline": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 1,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 2,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "ORIGINAL SALT",
+            "quantity": null,
+            "unitPrice": 12000,
+            "lineTotal": 12000,
+            "evidence": {
+              "page": 1,
+              "text": "ORIGINAL SALT\n1 12.000 12,000",
+              "bbox": {
+                "x0": 155,
+                "y0": 886,
+                "x1": 1149,
+                "y1": 1003
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 1,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 2,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "ORIGINAL SALT",
+            "quantity": null,
+            "unitPrice": 12000,
+            "lineTotal": 12000,
+            "evidence": {
+              "page": 1,
+              "text": "ORIGINAL SALT\n1 12.000 12,000",
+              "bbox": {
+                "x0": 155,
+                "y0": 886,
+                "x1": 1149,
+                "y1": 1003
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 705,
+      "split": "train",
+      "variant": "noise",
+      "error": null,
+      "imageSha256": "09437eaa8813b1690dc4784c90abdcb5671e651f576c930bb9e581eeed70d21c",
+      "ocrSha256": "12231d5a32db2533884745ac8a26ad1049f7c11b4379b2929cab4244005013d7",
+      "baseline": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 1,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": [
+          {
+            "description": "GRA D TOTAL",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 12600,
+            "evidence": {
+              "page": 1,
+              "text": "“GRA D TOTAL 12.600",
+              "bbox": {
+                "x0": 56,
+                "y0": 936,
+                "x1": 917,
+                "y1": 1016
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 1,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 2,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": [
+          {
+            "description": "GRA D TOTAL",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 12600,
+            "evidence": {
+              "page": 1,
+              "text": "“GRA D TOTAL 12.600",
+              "bbox": {
+                "x0": 56,
+                "y0": 936,
+                "x1": 917,
+                "y1": 1016
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 705,
+      "split": "train",
+      "variant": "rotated90",
+      "error": null,
+      "imageSha256": "f1f5d7422dcd609ea4d62c4c306592d2ab516f75504fc031da1b7d86f405d0b0",
+      "ocrSha256": "c4f59462b67a0c341cd3b8a25e661ea29751fd06325e8b8968771d1f33983dc4",
+      "baseline": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 1,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 2,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "ORIGINAL SALT",
+            "quantity": null,
+            "unitPrice": 12000,
+            "lineTotal": 12000,
+            "evidence": {
+              "page": 1,
+              "text": "ORIGINAL SALT |\n1 12.000 12.000",
+              "bbox": {
+                "x0": 124,
+                "y0": 466,
+                "x1": 1057,
+                "y1": 800
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 1,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 2,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "ORIGINAL SALT",
+            "quantity": null,
+            "unitPrice": 12000,
+            "lineTotal": 12000,
+            "evidence": {
+              "page": 1,
+              "text": "ORIGINAL SALT |\n1 12.000 12.000",
+              "bbox": {
+                "x0": 124,
+                "y0": 466,
+                "x1": 1057,
+                "y1": 800
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 705,
+      "split": "train",
+      "variant": "skew7",
+      "error": null,
+      "imageSha256": "4bad3bc8f06df55d7256429f7ab39f3ed428f8bed939aeae89a4d3e8838beb79",
+      "ocrSha256": "495b324b5a563016efdd45c76c1c841c912a67e0c0559f725a470d100016938e",
+      "baseline": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 1,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 2,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "ORIGINAL SALT",
+            "quantity": null,
+            "unitPrice": 12000,
+            "lineTotal": 12000,
+            "evidence": {
+              "page": 1,
+              "text": "ORIGINAL SALT\n1 12,000 12,000",
+              "bbox": {
+                "x0": 369,
+                "y0": 976,
+                "x1": 1295,
+                "y1": 1085
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 1,
+          "predictedRows": 1,
+          "exactRows": 1,
+          "exactCells": 2,
+          "expectedCells": 2,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "ORIGINAL SALT",
+            "quantity": null,
+            "unitPrice": 12000,
+            "lineTotal": 12000,
+            "evidence": {
+              "page": 1,
+              "text": "ORIGINAL SALT\n1 12,000 12,000",
+              "bbox": {
+                "x0": 369,
+                "y0": 976,
+                "x1": 1295,
+                "y1": 1085
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 706,
+      "split": "train",
+      "variant": "original",
+      "error": null,
+      "imageSha256": "efb14f268b3fb8ecd51fe4bd8d9ee45b2f746a382da8dca282905cd56f342001",
+      "ocrSha256": "3fcd426018a36fc2f945386728acdfcc89dac0cc0418523d4d2452fd667609ec",
+      "baseline": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 2,
+          "exactCells": 4,
+          "expectedCells": 4,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "SIRSAK",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SIRSAK 10,000",
+              "bbox": {
+                "x0": 170,
+                "y0": 276,
+                "x1": 1456,
+                "y1": 344
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "SUNKIST",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SUNKIST 10,000",
+              "bbox": {
+                "x0": 169,
+                "y0": 375,
+                "x1": 1453,
+                "y1": 449
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 2,
+          "exactCells": 4,
+          "expectedCells": 4,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "SIRSAK",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SIRSAK 10,000",
+              "bbox": {
+                "x0": 170,
+                "y0": 276,
+                "x1": 1456,
+                "y1": 344
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "SUNKIST",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SUNKIST 10,000",
+              "bbox": {
+                "x0": 169,
+                "y0": 375,
+                "x1": 1453,
+                "y1": 449
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 706,
+      "split": "train",
+      "variant": "noise",
+      "error": null,
+      "imageSha256": "59a9bc823a571b323ff9c23b4f0919559215520cc932f325ac741b3d5738b03f",
+      "ocrSha256": "c5bbcf190397324f2dbddca9bd9790d479e05b1158bd80a51e8af2db7a1c2918",
+      "baseline": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 1,
+          "exactCells": 3,
+          "expectedCells": 4,
+          "rowPrecision": 0.5,
+          "rowRecall": 0.5,
+          "cellAccuracy": 0.75
+        },
+        "predicted": [
+          {
+            "description": "SIRSAK",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SIRSAK 10,000",
+              "bbox": {
+                "x0": 126,
+                "y0": 202,
+                "x1": 1093,
+                "y1": 259
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "SUNKIST",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 10,
+            "evidence": {
+              "page": 1,
+              "text": "SUNKIST 10, G00",
+              "bbox": {
+                "x0": 202,
+                "y0": 273,
+                "x1": 1093,
+                "y1": 380
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 1,
+          "exactCells": 3,
+          "expectedCells": 4,
+          "rowPrecision": 0.5,
+          "rowRecall": 0.5,
+          "cellAccuracy": 0.75
+        },
+        "predicted": [
+          {
+            "description": "SIRSAK",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SIRSAK 10,000",
+              "bbox": {
+                "x0": 126,
+                "y0": 202,
+                "x1": 1093,
+                "y1": 259
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "SUNKIST",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 10,
+            "evidence": {
+              "page": 1,
+              "text": "SUNKIST 10, G00",
+              "bbox": {
+                "x0": 202,
+                "y0": 273,
+                "x1": 1093,
+                "y1": 380
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 706,
+      "split": "train",
+      "variant": "rotated90",
+      "error": null,
+      "imageSha256": "8f9e259689969a1e846fe18b0cbf8e20d180676ba4d1a0aaf78d1b76f65caa0c",
+      "ocrSha256": "689fe5f9e889a88d6e10a07979e2086914c29bc3a4578836b45437d3d067c334",
+      "baseline": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 1,
+          "exactCells": 3,
+          "expectedCells": 4,
+          "rowPrecision": 0.5,
+          "rowRecall": 0.5,
+          "cellAccuracy": 0.75
+        },
+        "predicted": [
+          {
+            "description": "SIRSAK",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SIRSAK 10,000",
+              "bbox": {
+                "x0": 212,
+                "y0": 339,
+                "x1": 1819,
+                "y1": 424
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "T SUNKIST",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "T SUNKIST 10,000",
+              "bbox": {
+                "x0": 211,
+                "y0": 462,
+                "x1": 1818,
+                "y1": 554
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 1,
+          "exactCells": 3,
+          "expectedCells": 4,
+          "rowPrecision": 0.5,
+          "rowRecall": 0.5,
+          "cellAccuracy": 0.75
+        },
+        "predicted": [
+          {
+            "description": "SIRSAK",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SIRSAK 10,000",
+              "bbox": {
+                "x0": 212,
+                "y0": 339,
+                "x1": 1819,
+                "y1": 424
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "T SUNKIST",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "T SUNKIST 10,000",
+              "bbox": {
+                "x0": 211,
+                "y0": 462,
+                "x1": 1818,
+                "y1": 554
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 706,
+      "split": "train",
+      "variant": "skew7",
+      "error": null,
+      "imageSha256": "cd73c0ba86dc3b0a05ebad710e3a8b5cbc0081cab2d2a82bdbd684b92a3d7810",
+      "ocrSha256": "13a1fc227827cbaf8b01b0aa5d40f2fbcd859c41f4429d01c0e185934c8afd42",
+      "baseline": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 2,
+          "exactCells": 4,
+          "expectedCells": 4,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "SIRSAK",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SIRSAK 10,000",
+              "bbox": {
+                "x0": 357,
+                "y0": 1154,
+                "x1": 1484,
+                "y1": 1215
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "SUNKIST",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SUNKIST 10,000",
+              "bbox": {
+                "x0": 357,
+                "y0": 1241,
+                "x1": 1483,
+                "y1": 1306
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 2,
+          "exactCells": 4,
+          "expectedCells": 4,
+          "rowPrecision": 1,
+          "rowRecall": 1,
+          "cellAccuracy": 1
+        },
+        "predicted": [
+          {
+            "description": "SIRSAK",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SIRSAK 10,000",
+              "bbox": {
+                "x0": 357,
+                "y0": 1154,
+                "x1": 1484,
+                "y1": 1215
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "SUNKIST",
+            "quantity": 1,
+            "unitPrice": null,
+            "lineTotal": 10000,
+            "evidence": {
+              "page": 1,
+              "text": "1 SUNKIST 10,000",
+              "bbox": {
+                "x0": 357,
+                "y0": 1241,
+                "x1": 1483,
+                "y1": 1306
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 707,
+      "split": "train",
+      "variant": "original",
+      "error": null,
+      "imageSha256": "be4cba1e78d702dee2522cb470a0dc90624f983f64d124bb5d699b454b178622",
+      "ocrSha256": "acb6d6572871bd35cbc0f85d2f36ced40959da46826a7b5f81b3dd9613a96da3",
+      "baseline": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 4,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": [
+          {
+            "description": "SUETOTAL",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 108548,
+            "evidence": {
+              "page": 1,
+              "text": "SUETOTAL 108,548",
+              "bbox": {
+                "x0": 508,
+                "y0": 1429,
+                "x1": 1158,
+                "y1": 1537
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "TAY",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 19455,
+            "evidence": {
+              "page": 1,
+              "text": "TAY 19,455",
+              "bbox": {
+                "x0": 660,
+                "y0": 1538,
+                "x1": 1156,
+                "y1": 1604
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 2,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 4,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": [
+          {
+            "description": "SUETOTAL",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 108548,
+            "evidence": {
+              "page": 1,
+              "text": "SUETOTAL 108,548",
+              "bbox": {
+                "x0": 508,
+                "y0": 1429,
+                "x1": 1158,
+                "y1": 1537
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          },
+          {
+            "description": "TAY",
+            "quantity": null,
+            "unitPrice": null,
+            "lineTotal": 19455,
+            "evidence": {
+              "page": 1,
+              "text": "TAY 19,455",
+              "bbox": {
+                "x0": 660,
+                "y0": 1538,
+                "x1": 1156,
+                "y1": 1604
+              },
+              "coordinateSpace": "normalized-image"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 707,
+      "split": "train",
+      "variant": "noise",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrSha256": null,
+      "baseline": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 4,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 4,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 707,
+      "split": "train",
+      "variant": "rotated90",
+      "error": null,
+      "imageSha256": "2ed43482632171683185d52685efdc6f54f0152f85301487eb6ad1d56b4a306d",
+      "ocrSha256": "d6accda532cbb7de276667a18e1b54bb6f76708a17f32badfb2f2dc1439d07d4",
+      "baseline": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 4,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 4,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    },
+    {
+      "id": 707,
+      "split": "train",
+      "variant": "skew7",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrSha256": null,
+      "baseline": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 4,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      },
+      "candidate": {
+        "table": {
+          "expectedRows": 2,
+          "predictedRows": 0,
+          "exactRows": 0,
+          "exactCells": 0,
+          "expectedCells": 4,
+          "rowPrecision": 0,
+          "rowRecall": 0,
+          "cellAccuracy": 0
+        },
+        "predicted": []
+      }
+    }
+  ]
+}

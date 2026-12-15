@@ -1,0 +1,54 @@
+{
+  "accepted": false,
+  "regressions": [],
+  "partitions": {
+    "development": {
+      "baseline": {
+        "exactRows": 149,
+        "predictedRows": 533,
+        "expectedRows": 728,
+        "exactCells": 447,
+        "expectedCells": 1456,
+        "rejections": 42,
+        "precision": 0.2795497185741088,
+        "recall": 0.20467032967032966,
+        "cells": 0.3070054945054945
+      },
+      "candidate": {
+        "exactRows": 150,
+        "predictedRows": 533,
+        "expectedRows": 728,
+        "exactCells": 448,
+        "expectedCells": 1456,
+        "rejections": 42,
+        "precision": 0.28142589118198874,
+        "recall": 0.20604395604395603,
+        "cells": 0.3076923076923077
+      }
+    },
+    "heldOut": {
+      "baseline": {
+        "exactRows": 24,
+        "predictedRows": 57,
+        "expectedRows": 116,
+        "exactCells": 65,
+        "expectedCells": 232,
+        "rejections": 4,
+        "precision": 0.42105263157894735,
+        "recall": 0.20689655172413793,
+        "cells": 0.2801724137931034
+      },
+      "candidate": {
+        "exactRows": 24,
+        "predictedRows": 57,
+        "expectedRows": 116,
+        "exactCells": 65,
+        "expectedCells": 232,
+        "rejections": 4,
+        "precision": 0.42105263157894735,
+        "recall": 0.20689655172413793,
+        "cells": 0.2801724137931034
+      }
+    }
+  }
+}
