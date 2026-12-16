@@ -1,0 +1,229 @@
+{
+  "phase": "development only; eight source-only confidence configurations on unchanged recorded recognition",
+  "results": [
+    {
+      "minimum": 60,
+      "strong": 85,
+      "weak": 45,
+      "variants": {
+        "original": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "noise": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        },
+        "rotated90": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        },
+        "skew7": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        }
+      },
+      "losses": []
+    },
+    {
+      "minimum": 60,
+      "strong": 85,
+      "weak": 70,
+      "variants": {
+        "original": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "noise": {
+          "rows": 2,
+          "cells": 3,
+          "added": 1
+        },
+        "rotated90": {
+          "rows": 2,
+          "cells": 3,
+          "added": 1
+        },
+        "skew7": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        }
+      },
+      "losses": []
+    },
+    {
+      "minimum": 60,
+      "strong": 90,
+      "weak": 45,
+      "variants": {
+        "original": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "noise": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "rotated90": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        },
+        "skew7": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        }
+      },
+      "losses": []
+    },
+    {
+      "minimum": 60,
+      "strong": 90,
+      "weak": 70,
+      "variants": {
+        "original": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "noise": {
+          "rows": 1,
+          "cells": 1,
+          "added": 0
+        },
+        "rotated90": {
+          "rows": 2,
+          "cells": 3,
+          "added": 1
+        },
+        "skew7": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        }
+      },
+      "losses": []
+    },
+    {
+      "minimum": 70,
+      "strong": 85,
+      "weak": 45,
+      "variants": {
+        "original": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "noise": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        },
+        "rotated90": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        },
+        "skew7": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        }
+      },
+      "losses": []
+    },
+    {
+      "minimum": 70,
+      "strong": 85,
+      "weak": 70,
+      "variants": {
+        "original": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "noise": {
+          "rows": 2,
+          "cells": 3,
+          "added": 1
+        },
+        "rotated90": {
+          "rows": 2,
+          "cells": 3,
+          "added": 1
+        },
+        "skew7": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        }
+      },
+      "losses": []
+    },
+    {
+      "minimum": 70,
+      "strong": 90,
+      "weak": 45,
+      "variants": {
+        "original": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "noise": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "rotated90": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        },
+        "skew7": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        }
+      },
+      "losses": []
+    },
+    {
+      "minimum": 70,
+      "strong": 90,
+      "weak": 70,
+      "variants": {
+        "original": {
+          "rows": 0,
+          "cells": 0,
+          "added": 0
+        },
+        "noise": {
+          "rows": 1,
+          "cells": 1,
+          "added": 0
+        },
+        "rotated90": {
+          "rows": 2,
+          "cells": 3,
+          "added": 1
+        },
+        "skew7": {
+          "rows": 1,
+          "cells": 2,
+          "added": 1
+        }
+      },
+      "losses": []
+    }
+  ]
+}

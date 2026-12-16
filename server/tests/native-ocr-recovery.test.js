@@ -34,3 +34,7 @@ live('same-size modified model fails its pinned SHA256 without running recogniti
  const fs=require('fs/promises'),os=require('os'),path=require('path'),directory=await fs.mkdtemp(path.join(os.tmpdir(),'mindvault-invalid-model-')),previous=process.env.NATIVE_TESSDATA_DIR,source=previous||path.join(__dirname,'../ocr-models')
  try{const bytes=await fs.readFile(path.join(source,'eng.traineddata'));bytes[0]^=1;await fs.writeFile(path.join(directory,'eng.traineddata'),bytes);process.env.NATIVE_TESSDATA_DIR=directory;await assert.rejects(check(),/model mismatch/)}finally{if(previous===undefined)delete process.env.NATIVE_TESSDATA_DIR;else process.env.NATIVE_TESSDATA_DIR=previous;await fs.rm(directory,{recursive:true,force:true})}
 })
+test('explicit neural mode enables its native comparator before neural enrichment',async()=>{
+ const a=process.env.ENABLE_NATIVE_RECEIPT_OCR,b=process.env.ENABLE_NEURAL_RECEIPT_OCR;process.env.ENABLE_NATIVE_RECEIPT_OCR='';process.env.ENABLE_NEURAL_RECEIPT_OCR='true'
+ try{const result=await recoverReceiptTables(input,{engine:{recognize:async()=>({}),merge:items=>items}});assert.equal(result.nativeOcr.pagesAttempted,1)}finally{if(a===undefined)delete process.env.ENABLE_NATIVE_RECEIPT_OCR;else process.env.ENABLE_NATIVE_RECEIPT_OCR=a;if(b===undefined)delete process.env.ENABLE_NEURAL_RECEIPT_OCR;else process.env.ENABLE_NEURAL_RECEIPT_OCR=b}
+})

@@ -6,6 +6,7 @@ const { generateEmbedding } = require('./embeddings.service')
 const { upsertVectors, deleteVectorsByDocument } = require('./pinecone.service')
 
 async function processDocument(documentId) {
+  const startedAt=Date.now()
   const doc = await Document.findById(documentId)
   if (!doc) throw new Error('Document not found')
   if (doc.status === 'completed') return { documentId, totalChunks:doc.chunkCount, pages:doc.pageCount }
@@ -48,6 +49,13 @@ async function processDocument(documentId) {
       }
     }
     await Document.findByIdAndUpdate(documentId, { ragStatus, ragFailureReason, chunkCount })
+    // Optional neural work runs after native extraction and RAG, preserving their
+    // processing opportunities and retaining the saved baseline on any failure.
+    try {
+      const neural=require('./neural-ocr-recovery.service')
+      const recovered=await neural.recoverNeuralReceiptTables({type:classification.type,extraction,pages:result.pages,file:filePath,mimeType:result.mimeType},{budgetMs:neural.remainingBudget(startedAt)})
+      if(recovered!==extraction) await Document.findByIdAndUpdate(documentId,{extraction:recovered})
+    } catch { console.error('Optional neural recovery failed; baseline extraction retained') }
     return { documentId, totalChunks:chunkCount, pages:result.pageCount }
   } catch (error) {
     await Document.findByIdAndUpdate(documentId, { failureReason:error.message })

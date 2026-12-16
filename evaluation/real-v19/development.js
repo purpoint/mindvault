@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),{variants}=require('../real-v8/variants'),{referenceItems,tableScore}=require('../real-v8/metrics'),{merge,createReader}=require('./candidate')
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex'),sources=['development','heldOut'].flatMap(s=>require('../real-v18/'+s+'-results.json').results),samples=[...require('../real-v8/development.json').samples,...require('../real-v14/heldOut.json').samples,...require('../real-v15/heldOut.json').samples,...require('../real-v17/heldOut.json').samples,...require('../real-v18/heldOut.json').samples]
+async function run(shard){if(require('../real-v18/results.json').accepted)throw Error('v18 must be closed before promotion');const reader=createReader(),results=[]
+ try{for(const [index,s]of samples.entries()){if(index%2!==shard)continue;const bytes=fs.readFileSync(path.join(__dirname,'../.cache/receipts',s.file));if(hash(bytes)!==s.sha256)throw Error('Source changed')
+ for(const variant of await variants(bytes)){const prior=sources.find(r=>r.id===s.id&&r.split===s.split&&r.variant===variant.name);if(prior.imageSha256!==hash(variant.bytes))throw Error('Image changed');const traceBytes=fs.readFileSync(path.join(__dirname,'../.cache/receipts',prior.traceFile));if(hash(traceBytes)!==prior.traceSha256)throw Error('Source trace changed');const t=JSON.parse(traceBytes),r={...prior,index,recoveryError:null};let neural
+ if(t.primary){try{neural=await reader.recognize(variant.bytes,t.primary)}catch(e){r.recoveryError=e.message}}
+ const after=neural?merge(r.baseline.predicted,neural,t.primary,t.native):r.baseline.predicted;r.candidate={ocr:r.baseline.ocr,predicted:after,table:tableScore(referenceItems(s.annotation),after)}
+ const data=JSON.stringify({primary:t.primary||null,native:t.native||null,neural:neural||null}),file=`v19-development-${s.split}-${s.id}-${variant.name}-trace.json`;fs.writeFileSync(path.join(__dirname,'../.cache/receipts',file),data);r.traceFile=file;r.traceSha256=hash(data);results.push(r);console.log(shard,s.id,variant.name,'rows',r.candidate.table.exactRows-r.baseline.table.exactRows,'cells',r.candidate.table.exactCells-r.baseline.table.exactCells,r.recoveryError||'')
+ }}}finally{reader.close()}
+ fs.writeFileSync(path.join(__dirname,`../.cache/receipts/v19-development-shard${shard}.json`),JSON.stringify(results,null,2)+'\n')
+}
+run(Number(process.argv[2]||0)).catch(e=>{console.error(e);process.exitCode=1})

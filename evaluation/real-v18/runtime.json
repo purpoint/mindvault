@@ -1,0 +1,17 @@
+{
+  "node": "v25.2.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "os": "27.0.0",
+  "tesseract": "tesseract 5.5.5\n leptonica-1.87.0\n  libgif 6.1.3 : libjpeg 8d (libjpeg-turbo 3.2.0) : libpng 1.6.59 : libtiff 4.7.2 : zlib 1.2.12 : libwebp 1.6.0 : libopenjp2 2.5.4\n Found NEON\n Found libarchive 3.8.11 zlib/1.2.12 liblzma/5.8.5 bz2lib/1.0.8 liblz4/1.11.1 libzstd/1.6.0 expat/expat_2.7.4 CommonCrypto/system libb2/system\n Found libcurl/8.7.1 SecureTransport (LibreSSL/3.3.6) zlib/1.2.12 nghttp2/1.69.0",
+  "sharp": "0.35.6",
+  "baselineTesseractJs": "7.0.0",
+  "shards": 3,
+  "threadsPerNativeHelper": 1,
+  "timeoutMs": 20000,
+  "timing": "Three fresh paired shards; single thread per native helper;20-second shared native page budget. Throughput not measured.",
+  "modelManifest": "../real-v17/models.json",
+  "binarySha256": "5fff15b21b9d120d00b5a5b1c04335046cae9339d0707ffa279ee61ae5cb6738",
+  "stripChildTimeoutMs": 10000,
+  "baselineOcrBudgetMs": 120000
+}

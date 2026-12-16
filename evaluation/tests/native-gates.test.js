@@ -8,3 +8,9 @@ test('accepted native v17 passes its frozen strict command and public data match
  assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/"accepted": true/)
  const frozen=require('../real-v17/results.json');assert.deepEqual(require('../../client/src/data/real-v17-results.json'),{accepted:frozen.accepted,regressions:frozen.regressions,partitions:frozen.partitions})
 })
+
+test('crop-only v18 stays rejected while neural v19 passes and public numbers match',()=>{
+ const rejected=spawnSync(process.execPath,[path.join(__dirname,'../real-v18/acceptance.js')],{encoding:'utf8'});assert.equal(rejected.status,1);assert.match(rejected.stderr,/did not improve/)
+ const accepted=spawnSync(process.execPath,[path.join(__dirname,'../real-v19/acceptance.js')],{encoding:'utf8'});assert.equal(accepted.status,0,accepted.stderr)
+ const frozen=require('../real-v19/results.json');assert.deepEqual(require('../../client/src/data/real-v19-results.json'),{accepted:frozen.accepted,regressions:frozen.regressions,partitions:frozen.partitions})
+})

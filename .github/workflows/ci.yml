@@ -32,10 +32,25 @@ jobs:
         working-directory: server
       - run: npm test
         working-directory: server
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr libleptonica-dev cmake pkg-config
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: evaluation/real-v19/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/mindvault-tesseract-5.5.5
+          key: tesseract-5.5.5-b02cf6f37c-${{ runner.os }}-${{ runner.arch }}-v1
+      - run: bash evaluation/build-native-ci.sh
+      - run: python -m pip install --only-binary=:all: -r evaluation/real-v19/requirements.txt
+      - run: node evaluation/real-v17/acquire-models.js
+      - run: node evaluation/real-v19/acquire-models.js
       - run: npm test
         working-directory: server
         env:
+          RUN_NATIVE_OCR_TESTS: '1'
+          RUN_NEURAL_OCR_TESTS: '1'
           QUEUE_TEST_URI: mongodb://127.0.0.1:27017/mindvault_ci
           RUN_OCR_TESTS: '1'
           RUN_EMBEDDING_TESTS: '1'
@@ -55,11 +70,12 @@ jobs:
       - run: node evaluation/real-v14/check.js
       - run: node evaluation/real-v15/check.js
       - run: node evaluation/real-v17/check.js
-      - run: node evaluation/real-v17/acquire-models.js
+      - run: node evaluation/real-v18/check.js
+      - run: node evaluation/real-v19/check.js
       - run: node --test evaluation/tests/*.test.js
         env:
           RUN_NATIVE_OCR_TESTS: '1'
-          NATIVE_TESSERACT_PATH: /usr/bin/tesseract
+          RUN_NEURAL_OCR_TESTS: '1'
       - if: github.event_name == 'workflow_dispatch' && inputs.real_images
         run: |
           python3 -m pip install -r evaluation/real-v8/requirements.txt
@@ -87,6 +103,7 @@ jobs:
         working-directory: client
         env:
           E2E_MONGO_URI: mongodb://127.0.0.1:27017/mindvault_e2e_ci
+          E2E_NEURAL_OCR: '1'
       - run: npm run build
         working-directory: client
       - run: npm audit --audit-level=high

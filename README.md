@@ -191,3 +191,24 @@ The [frozen native-engine experiment](evaluation/real-v17/RESULTS.md) uses full-
 Recovery is **off by default**. Install native Tesseract5.5.5, then run `node server/scripts/acquire-native-ocr.cjs` to fetch and verify the pinned Apache2.0 models. Configure `ENABLE_NATIVE_RECEIPT_OCR=true`, optionally `NATIVE_TESSERACT_PATH` (default `tesseract`) and `NATIVE_TESSDATA_DIR` (default `server/ocr-models`). The service refuses different model hashes or an unsupported CLI version and retains baseline output with a warning. It runs only for classified receipts and accepted OCR pages; the benchmark supplies receipt type, so end-to-end classification recall is unmeasured. No API credits are used.
 
 Recovered rows keep aligned source boxes and engine provenance; word repairs retain previous descriptions/quotes. Helpers have20-second timeouts with a30-second document recovery budget for starting additional pages. Remaining pages retain baseline tables. Multi-page recovery and throughput are unmeasured; the queue's overall execution limit still applies. Test the local native path with `NATIVE_TESSDATA_DIR=<absolute-model-directory> RUN_NATIVE_OCR_TESTS=1 node --test server/tests/native-ocr-recovery.test.js` and `RUN_NATIVE_OCR_TESTS=1 node --test evaluation/tests/native-ocr.test.js` (the latter defaults to the evaluation model cache). Runtime/model metadata and exact reproduction commands are in the [experiment protocol](evaluation/real-v17/README.md).
+
+## Optional neural receipt recovery
+
+The [neural experiment](evaluation/real-v19/RESULTS.md) improves the accepted native hybrid on64 fresh receipts, held apart from190 development receipts. Fresh noisy exact-row recall rises10/139→13/139, precision10/77→13/80 and description/total cells46/278→51/278. On90° scans, recall rises44/139→58/139, precision44/101→58/108 and cells119/278→139/278. Skewed recall also improves38/139→55/139. No case or variant loses measured table precision/recall/cells; primary rejection remains44/256. The preceding [crop-only experiment](evaluation/real-v18/RESULTS.md) was rejected because noisy and90° recall stayed unchanged.
+
+This mode is **off by default**. It uses local PP-OCRv6 and PP-OCRv5 Latin recognizers with pinned assets and ONNX Runtime, and requires the native Tesseract5.5.5 baseline setup above. It leaves primary page text/regions, fields, classification and RAG indexing unchanged. Receipt type is supplied in the benchmark; classification, quantities, unit prices and modifiers are unscored. The recognizers share a detector; upstream pretraining overlap and performance across other receipts are unmeasured. Noisy recall remains limited.
+
+Provision the optional environment from the repository root:
+
+```sh
+python3.14 -m venv server/.neural-ocr-env
+server/.neural-ocr-env/bin/python -m pip install --only-binary=:all: -r server/native/requirements.txt
+NEURAL_OCR_PYTHON=server/.neural-ocr-env/bin/python node server/scripts/acquire-neural-ocr.cjs
+server/.neural-ocr-env/bin/python server/native/neural-ocr.py --check
+```
+
+Set `ENABLE_NEURAL_RECEIPT_OCR=true` and an **absolute** `NEURAL_OCR_PYTHON` path in the server runtime configuration. This also enables the native baseline. Optional `NEURAL_OCR_MODEL_DIR` chooses an absolute asset directory; the default is `server/ocr-models/neural`. Every model and the validated runtime are checked before use; inference receives explicit local model paths and needs no model downloads or paid provider. The helper receives a limited environment and is closed after processing.
+
+Neural enrichment runs after native extraction and RAG, preserving their processing opportunities. It has an additional20-second document budget, with30 seconds reserved from the queue's overall timeout. Unavailable assets/runtime, helper errors, exhausted budget and optional persistence failure retain baseline extraction. Recovered evidence keeps source-frame rectangles, previous values and both model citations. Multi-page recall, memory requirements and throughput are unmeasured. See the [frozen protocol](evaluation/real-v19/README.md) for exact sources, models, data isolation and reproduction. Confidence thresholds are heuristics, not calibrated probabilities.
+
+To exercise the configured browser path, use the documented disposable local MongoDB and set `E2E_NEURAL_OCR=1`, `NATIVE_TESSDATA_DIR`, `NEURAL_OCR_PYTHON` and `NEURAL_OCR_MODEL_DIR` when running `cd client && npm run test:e2e`. This includes an authenticated neural receipt queue job and owner-only evidence access. CI installs the pinned optional runtime/assets and builds native Tesseract5.5.5 from verified source before running this path. No merge or deployment is performed by these instructions.

@@ -7,7 +7,7 @@ async function check(){
   if(bytes.length!==model.bytes||crypto.createHash('sha256').update(bytes).digest('hex')!==model.sha256)throw Error('Pinned native OCR model mismatch')
  }
 }
-async function recoverReceiptTables({type,extraction,pages,file,mimeType},{enabled=process.env.ENABLE_NATIVE_RECEIPT_OCR==='true',engine,clock=Date.now,budgetMs=30000}={}){
+async function recoverReceiptTables({type,extraction,pages,file,mimeType},{enabled=process.env.ENABLE_NATIVE_RECEIPT_OCR==='true'||process.env.ENABLE_NEURAL_RECEIPT_OCR==='true',engine,clock=Date.now,budgetMs=30000}={}){
  if(!enabled||type!=='receipt')return extraction
  engine=engine||{...require('./native-ocr-engine.service'),check}
  const deadline=clock()+Math.min(30000,Math.max(0,budgetMs)),stats={engine:'Native Tesseract best eng+ind',status:'completed',pagesAttempted:0,rowsAdded:0,rowsRefined:0,failures:0,skipped:0}
