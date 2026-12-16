@@ -2,6 +2,12 @@
 
 MindVault is a document intelligence workspace for PDF, PNG, and JPEG uploads. It extracts page text, classifies invoices, receipts, and purchase orders, records structured fields with page evidence, lets a user review corrections, and retains the existing document chat.
 
+## Receipt OCR demo
+
+Upload a sample receipt, review its extracted line items, and select a row’s page link to highlight the matching text on the receipt.
+
+![MindVault receipt OCR demo showing the upload, the extracted Paper and Folders rows, and the Folders row highlighted on the source receipt](docs/media/receipt-ocr-demo.gif)
+
 [Public guest PDF demo](https://mindvault-pink.vercel.app/demo) · The guest demo is a prepared, browser-only sample; it is not live extraction. The signed-in processing service needs a separately deployed Express backend.
 
 ## Architecture
