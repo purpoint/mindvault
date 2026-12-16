@@ -1,14 +1,18 @@
 # MindVault
 
-MindVault is a document intelligence workspace for PDF, PNG, and JPEG uploads. It extracts page text, classifies invoices, receipts, and purchase orders, records structured fields with page evidence, lets a user review corrections, and retains the existing document chat.
+MindVault extracts text and structured fields from PDFs and images, highlights OCR evidence, and answers questions with cited passages.
+
+**[Try the guest demo](https://mindvault-pink.vercel.app/demo)** · [Open your own vault](https://mindvault-pink.vercel.app/)
 
 ## Receipt OCR demo
 
-Upload a sample receipt, review its extracted line items, and select a row’s page link to highlight the matching text on the receipt.
+This 14-second recording from the document intelligence feature branch shows a receipt upload, the extracted line items, and the matching row highlighted on the source receipt.
 
-![MindVault receipt OCR demo showing the upload, the extracted Paper and Folders rows, and the Folders row highlighted on the source receipt](docs/media/receipt-ocr-demo.gif)
+![MindVault demo showing a receipt upload, the extracted Paper and Folders line items, and the Folders row highlighted on the source receipt](docs/media/receipt-ocr-demo.gif)
 
-[Public guest PDF demo](https://mindvault-pink.vercel.app/demo) · The guest demo is a prepared, browser-only sample; it is not live extraction. The signed-in processing service needs a separately deployed Express backend.
+## Try the workshop guide
+
+Open the guest demo and ask **What should I bring?** The answer quotes the equipment list and links to page 1 of the [sample PDF](client/public/samples/atlas-workshop.pdf). You can also ask about the schedule, lunch, or guest Wi-Fi. The demo searches a small set of prepared passages in your browser and needs no account or API key.
 
 ## Architecture
 
