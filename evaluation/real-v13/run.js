@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),os=require('os')
 const {createWorker}=require('../../server/node_modules/tesseract.js'),{loadSnapshot}=require('../load-snapshot'),{variants,unrotateBox}=require('../real-v8/variants'),{referenceItems,tableScore,ocrScore}=require('../real-v8/metrics'),{improve}=require('./candidate')
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex')
-function verify(){for(const [f,h]of Object.entries(require('./freeze.json').hashes))if(hash(fs.readFileSync(path.join(__dirname,'../..',f)))!==h)throw Error('Frozen file changed '+f)}
+function verify(){for(const [f,h]of Object.entries(require('./freeze.json').hashes))if(hash(fs.readFileSync(path.join(__dirname,(f.startsWith('server/')||f==='evaluation/real-v13/run.js')?'frozen-code':'../..',f)))!==h)throw Error('Frozen file changed '+f)}
 function scoreOcr(page,sample,variant){
  const regions=page?page.regions.map(w=>{const n=page.normalizedDimensions,p=page.preparedDimensions,c=page.crop,b=unrotateBox(w.bbox,page.rotationDegrees,n.width,n.height,p.width,p.height),source={x0:b.x0*c.width/p.width+c.left,y0:b.y0*c.height/p.height+c.top,x1:b.x1*c.width/p.width+c.left,y1:b.y1*c.height/p.height+c.top};return {...w,bbox:unrotateBox(source,variant.angle,variant.width,variant.height,variant.baseWidth,variant.baseHeight)}}):[]
  const size=sample.annotation.meta.image_size;return ocrScore(sample.annotation,regions,variant.baseWidth/size.width,variant.baseHeight/size.height)

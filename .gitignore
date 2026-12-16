@@ -9,3 +9,4 @@ UPGRADE_REPORT.md
 evaluation/.cache/
 client/test-results/
 client/playwright-report/
+evaluation/real-v17/heldOut-shard*.json

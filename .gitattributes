@@ -1,0 +1,2 @@
+# Historical snapshots must retain their original bytes for frozen SHA256 verification.
+evaluation/real-v13/frozen-code/** -whitespace

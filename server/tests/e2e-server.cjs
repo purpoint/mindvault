@@ -1,7 +1,7 @@
 // Deliberately never loads .env or production credentials. Worker inherits this environment.
 process.env.NODE_ENV='test'
 process.env.JWT_SECRET='mindvault-disposable-e2e-secret-never-use-in-production'
-for(const key of ['PINECONE_API_KEY','PINECONE_INDEX','PINECONE_INDEX_NAME','GROQ_API_KEY','OPENAI_API_KEY','ENABLE_GROQ_EXTRACTION']) process.env[key]=''
+for(const key of ['PINECONE_API_KEY','PINECONE_INDEX','PINECONE_INDEX_NAME','GROQ_API_KEY','OPENAI_API_KEY','ENABLE_GROQ_EXTRACTION','ENABLE_NATIVE_RECEIPT_OCR']) process.env[key]=''
 process.env.API_WRITE_LIMIT='500';process.env.API_READ_LIMIT='1000';process.env.QUERY_LIMIT='500'
 process.env.CLIENT_ORIGIN='http://127.0.0.1:5188'
 const fs=require('fs/promises'),os=require('os'),path=require('path'),mongoose=require('mongoose')

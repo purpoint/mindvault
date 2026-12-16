@@ -32,7 +32,7 @@ jobs:
         working-directory: server
       - run: npm test
         working-directory: server
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
       - run: npm test
         working-directory: server
         env:
@@ -52,7 +52,14 @@ jobs:
       - run: node evaluation/real-v11/check.js
       - run: node evaluation/real-v12/check.js
       - run: node evaluation/real-v13/check.js
+      - run: node evaluation/real-v14/check.js
+      - run: node evaluation/real-v15/check.js
+      - run: node evaluation/real-v17/check.js
+      - run: node evaluation/real-v17/acquire-models.js
       - run: node --test evaluation/tests/*.test.js
+        env:
+          RUN_NATIVE_OCR_TESTS: '1'
+          NATIVE_TESSERACT_PATH: /usr/bin/tesseract
       - if: github.event_name == 'workflow_dispatch' && inputs.real_images
         run: |
           python3 -m pip install -r evaluation/real-v8/requirements.txt

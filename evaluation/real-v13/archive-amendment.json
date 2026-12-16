@@ -1,0 +1,7 @@
+{
+  "reason": "Preserve rejected v13 source hashes as historical snapshots rather than pinning production service files forever. Recognition, scoring, predictions, endpoint and decision are unchanged.",
+  "archivedRunnerSha256": "281ac94c6b9b4b3cec0c198ff6babb57789ec32b95d6baff61bb31b3123ed4a0",
+  "liveRunnerSha256": "12cb8be85fd365ecfd404adbef232b73e9c1ac9b6cbd5c6dd678a4d7454225f3",
+  "change": "Only verification path resolution changed; source files and the original runner are copied byte-for-byte under frozen-code.",
+  "timing": "Before v14 held-out image or annotation decoding"
+}

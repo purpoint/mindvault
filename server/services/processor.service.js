@@ -18,6 +18,7 @@ async function processDocument(documentId) {
     result.pages.forEach((page,index)=>{ page.number=index+1 })
     const classification = classify(result.pages)
     let extraction = extractFields(classification.type, result.pages)
+    extraction=await require('./native-ocr-recovery.service').recoverReceiptTables({type:classification.type,extraction,pages:result.pages,file:filePath,mimeType:result.mimeType})
     if(doc.extractionMode==='groq') extraction=await require('./structured.service').extractWithGroq(classification.type,result.pages,extraction)
     const pageData = result.pages.map(page => ({ number:page.number, text:page.text, method:page.method, regions:page.regions, coordinateSpace:page.coordinateSpace, segmentationMode:page.segmentationMode, preprocessing:page.preprocessing, rotationDegrees:page.rotationDegrees, normalizedDimensions:page.normalizedDimensions, preparedDimensions:page.preparedDimensions, crop:page.crop, originalDimensions:page.originalDimensions }))
     await Document.findByIdAndUpdate(documentId, {
