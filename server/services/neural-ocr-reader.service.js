@@ -7,7 +7,7 @@ function createReader(){
  async function recognize(input,primary,mimeType='image/png',deadline=Date.now()+20000){
   if(!primary)throw Error('Baseline OCR rejection preserved');if(dead)throw Error('Neural OCR helper unavailable')
   const image=await renderPreview(input,mimeType,primary),directory=await fs.mkdtemp(path.join(os.tmpdir(),'mindvault-neural-'))
-  try{const file=path.join(directory,'page.png');await fs.writeFile(file,image);const id=++serial;let timer
+  try{const file=path.join(directory,'page.png');await fs.writeFile(file,image);if(dead)throw Error('Neural OCR helper unavailable');const id=++serial;let timer
    const data=await new Promise((resolve,reject)=>{pending.set(id,{resolve:v=>{clearTimeout(timer);resolve(v)},reject:e=>{clearTimeout(timer);reject(e)}});timer=setTimeout(()=>{pending.delete(id);dead=true;child.kill();reject(Error('Neural OCR helper time limit exceeded'))},Math.max(1,deadline-Date.now()));child.stdin.write(JSON.stringify({id,file})+'\n')})
    if(!Array.isArray(data.reads)||data.reads.length!==2)throw Error('Invalid neural OCR response')
    const {width,height}=primary.normalizedDimensions

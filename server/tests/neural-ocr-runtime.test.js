@@ -1,8 +1,9 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs/promises'),path=require('path'),os=require('os'),{promisify}=require('util'),execFile=promisify(require('child_process').execFile),{createReader}=require('../services/neural-ocr-reader.service')
-test('an invalid interpreter rejects cleanly instead of hanging a document worker',async()=>{
- const previous=process.env.NEURAL_OCR_PYTHON;process.env.NEURAL_OCR_PYTHON=process.execPath
+test('a missing interpreter exits during preview preparation and fails immediately',async()=>{
+ const file=path.join(__dirname,'fixtures/invoice-scan.png'),m=await require('sharp')(file).metadata(),d={width:m.width,height:m.height},p={number:1,method:'ocr',coordinateSpace:'normalized-image',rotationDegrees:0,originalDimensions:d,preparedDimensions:d,normalizedDimensions:d,crop:{left:0,top:0,...d}},previous=process.env.NEURAL_OCR_PYTHON
+ process.env.NEURAL_OCR_PYTHON=path.join(os.tmpdir(),'mindvault-missing-python-'+require('crypto').randomUUID())
  const reader=createReader()
- try{const file=path.join(__dirname,'fixtures/invoice-scan.png'),m=await require('sharp')(file).metadata(),d={width:m.width,height:m.height},p={number:1,method:'ocr',coordinateSpace:'normalized-image',rotationDegrees:0,originalDimensions:d,preparedDimensions:d,normalizedDimensions:d,crop:{left:0,top:0,...d}};await assert.rejects(reader.recognize(file,p),/helper (?:unavailable|exited)/)}finally{reader.close();if(previous===undefined)delete process.env.NEURAL_OCR_PYTHON;else process.env.NEURAL_OCR_PYTHON=previous}
+ try{await assert.rejects(reader.recognize(file,p,'image/png',Date.now()+1000),/helper (?:unavailable|exited)/)}finally{reader.close();if(previous===undefined)delete process.env.NEURAL_OCR_PYTHON;else process.env.NEURAL_OCR_PYTHON=previous}
 })
 const live=process.env.RUN_NEURAL_OCR_TESTS==='1'?test:test.skip
 live('production preflight validates exact neural runtime and model bytes',async()=>{

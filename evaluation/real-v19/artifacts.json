@@ -6,5 +6,6 @@
   "development-results.json": "9d6b72f8a1e4c4a29122383b1f0e74dfa9b65b8a0587e6cc1a8f9aa6b53b01ce",
   "results.json": "c40fbef62b73c10ff82ad356571d3c99ce96e5b7c918a386fa9b4df03049bffd",
   "check.js": "80075b7d0d08040197ec20dbd73c12a1f97d18059bf090eb1f9ff6fc84585471",
-  "acceptance.js": "d3b5cef14e16db7c00c8ba8e4ef96d15214d909979796440f79609b43e29dceb"
+  "acceptance.js": "d3b5cef14e16db7c00c8ba8e4ef96d15214d909979796440f79609b43e29dceb",
+  "runtime-amendment.json": "7b2d0deae5e9c75d16485dfb339a5804aebf6b75ed03486d9ea959be0b1107ef"
 }
