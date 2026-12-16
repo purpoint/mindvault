@@ -1,0 +1,25 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const path=require('path')
+const { extractDocument }=require('../services/intelligence.service')
+const fixture=name=>path.join(__dirname,'fixtures',name)
+const ocrTest=process.env.RUN_OCR_TESTS==='1'?test:test.skip
+ocrTest('PNG OCR extracts invoice fields',async()=>{
+  const result=await extractDocument(fixture('invoice-scan.png'))
+  assert.equal(result.pages[0].method,'ocr')
+  assert.match(result.pages[0].text,/Invoice number: INV-123/)
+})
+ocrTest('scanned PDF OCR extracts page text',async()=>{
+  const result=await extractDocument(fixture('invoice-scan.pdf'))
+  assert.equal(result.pageCount,1)
+  assert.equal(result.pages[0].method,'ocr')
+  assert.match(result.pages[0].text,/Total amount: 42.00/)
+})
+ocrTest('mixed PDF retains native and OCR pages separately',async()=>{
+  const result=await extractDocument(fixture('mixed.pdf'))
+  assert.equal(result.pageCount,2)
+  assert.equal(result.pages[0].method,'native')
+  assert.equal(result.pages[1].method,'ocr')
+  assert.match(result.pages[0].text,/PO-9/)
+  assert.match(result.pages[1].text,/INV-123/)
+})

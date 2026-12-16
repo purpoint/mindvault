@@ -1,0 +1,63 @@
+{
+  "dataset": "CORD v2",
+  "license": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
+  "method": "Annotated words/quadrilaterals; oracle receipt type; total/tax only; OCR recognition unmeasured",
+  "partitions": {
+    "development": {
+      "baseline": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.61,
+        "precision": 0.7,
+        "recall": 0.4794520547945205,
+        "f1": 0.5691056910569106,
+        "missingComparisons": 27,
+        "missingCorrect": 26,
+        "evidencePresent": 0,
+        "evidenceDenominator": 0
+      },
+      "improved": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.99,
+        "precision": 1,
+        "recall": 0.9863013698630136,
+        "f1": 0.993103448275862,
+        "missingComparisons": 27,
+        "missingCorrect": 27,
+        "evidencePresent": 72,
+        "evidenceDenominator": 72
+      }
+    },
+    "heldOut": {
+      "baseline": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.58,
+        "precision": 0.6222222222222222,
+        "recall": 0.4057971014492754,
+        "f1": 0.49122807017543857,
+        "missingComparisons": 31,
+        "missingCorrect": 30,
+        "evidencePresent": 0,
+        "evidenceDenominator": 0
+      },
+      "improved": {
+        "documents": 50,
+        "comparisons": 100,
+        "accuracy": 0.85,
+        "precision": 0.9649122807017544,
+        "recall": 0.7971014492753623,
+        "f1": 0.873015873015873,
+        "missingComparisons": 31,
+        "missingCorrect": 30,
+        "evidencePresent": 57,
+        "evidenceDenominator": 57
+      }
+    }
+  },
+  "documents": 100,
+  "fieldComparisons": 200,
+  "fieldAccuracy": 0.85
+}

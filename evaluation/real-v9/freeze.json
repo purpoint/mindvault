@@ -1,0 +1,22 @@
+{
+  "frozenAt": "2026-12-16",
+  "development": "90 previously inspected receipts: v8 development and prior held-out promoted",
+  "heldOut": "train400-431, unseen before this freeze",
+  "primary": "strict noisy exact-row precision increase in both partitions",
+  "safeguards": "No per-case exact-row or cell loss, no extra OCR rejection, no aggregate precision/recall/cell regression",
+  "hashes": {
+    "evaluation/real-v9/wordjoin.js": "78b7a2649808227ba530727a94925aa7e24cc4f3420611d207e4a2e869a258a5",
+    "evaluation/real-v9/development.js": "4c4f926fb3c117995662661f3b94472478e20f8bbae652e5aed461590ddbf392",
+    "evaluation/real-v9/acquire.js": "6a32eee52a6deec8a35ef3ac9f75968ac6e914ca6b33a6c62d9aea093c3445c9",
+    "evaluation/real-v9/runner.js": "1e7b1ece7640550522b1e77f19a25156810b87cccaa5e1b5b7d153f009a7357b",
+    "evaluation/real-v8/metrics.js": "78afe8b94f0cb23d63f395e29fc5968b1ebf24c07b6aeb4c3de206c84b7c666c",
+    "evaluation/real-v8/variants.js": "c548f27170f775c73c716757c4e519c9d0d573d54bdf35f0d485c32c46b7e4c0",
+    "evaluation/real-v8/frozen-code/server/services/ocr.service.js": "b1c87777a35ec4a73de0c7d909f1bdf5193d572c7df285862523127931a72317",
+    "evaluation/real-v8/frozen-code/server/services/tables.service.js": "bed79ab75549f0773528a2e960f8bcd5fc71eb459ee26ab32db5452d01ebc560",
+    "evaluation/baselines/image-v8/tables.service.js": "6dfb12cc4cc23a65b85b9851ffb0f8e95ff0c794904ffd2bce07b1f43ab47fbc",
+    "evaluation/real-v9/acquire-parquet.py": "99b673d8349339c2b971114d81d1bb3320c48ceb8faa75549361c0f199a18c5d",
+    "evaluation/real-v9/parquet-source.json": "a912bee5237601c5942445187ba2ad2bd0ecf08385c520f269e82ad6c7af8730",
+    "evaluation/real-v9/protocol-amendment.json": "fc9dcecd47767a257f03d3e602728b1cd2ffaffc18462c59a1e55b678080b553"
+  },
+  "amendment": "Dataset viewer HTTP 422; source acquisition switched to hash-checked official Parquet shard before held-out decoding. Inference/scorer/selection unchanged."
+}

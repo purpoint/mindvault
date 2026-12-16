@@ -1,5 +1,6 @@
 const { runRAG } = require('../ai/ragPipeline')
 const Chat = require('../models/Chat.model')
+const Document = require('../models/Document.model')
 
 // Ask a question
 exports.queryKnowledge = async (req, res) => {
@@ -10,7 +11,11 @@ exports.queryKnowledge = async (req, res) => {
       return res.status(400).json({ message: 'Question is required' })
     }
 
-    console.log(`\n💬 Query from user ${req.user.id}: "${question}"`)
+    if (documentId) {
+      if (typeof documentId !== 'string' || !/^[0-9a-f]{24}$/i.test(documentId)) return res.status(400).json({ message:'Invalid document ID' })
+      const owned = await Document.findOne({ _id:documentId, userId:req.user.id, status:'completed' })
+      if (!owned) return res.status(404).json({ message:'Document not found' })
+    }
 
     let chat
     if (chatId !== undefined && chatId !== null) {
@@ -21,7 +26,7 @@ exports.queryKnowledge = async (req, res) => {
       if (!chat) return res.status(404).json({ message: 'Chat not found' })
     }
 
-    const { answer, sources } = await runRAG(question, req.user.id, documentId || null)
+    const { answer, sources, availability } = await runRAG(question, req.user.id, documentId || null)
     if (!chat) {
       chat = await Chat.create({
         userId: req.user.id,
@@ -34,11 +39,11 @@ exports.queryKnowledge = async (req, res) => {
     chat.messages.push({ role: 'assistant', content: answer, sources })
     await chat.save()
 
-    res.json({ answer, sources, question, chatId: chat._id })
+    res.json({ answer, sources, question, chatId: chat._id, availability:availability||'available' })
 
   } catch (error) {
     console.error('Query error:', error.message)
-    res.status(500).json({ message: 'Failed to process query', error: error.message })
+    res.status(500).json({ message: 'Failed to process query' })
   }
 }
 
@@ -69,7 +74,8 @@ exports.getChatById = async (req, res) => {
 // Delete chat
 exports.deleteChat = async (req, res) => {
   try {
-    await Chat.findOneAndDelete({ _id: req.params.id, userId: req.user.id })
+    const removed=await Chat.findOneAndDelete({ _id: req.params.id, userId: req.user.id })
+    if(!removed)return res.status(404).json({message:'Chat not found'})
     res.json({ message: 'Chat deleted' })
   } catch (error) {
     res.status(500).json({ message: 'Failed to delete chat' })

@@ -1,0 +1,2188 @@
+{
+  "purpose": "Fixed development OCR inputs only; no table predictions. Reused v3 OCR traces verified by per-case hash; eight new validation receipts recognized in v4.",
+  "ocrDependencyHashes": {
+    "server/services/ocr.service.js": "b1c87777a35ec4a73de0c7d909f1bdf5193d572c7df285862523127931a72317",
+    "server/services/ocr-rows.service.js": "1b28ee5cb83e448e071c2e6c53c3a188c0556c337a8e5d4b7b1a0b2d3e6b38c5",
+    "server/services/receipt-table.service.js": "2c38b30c8f6a5bb0a90ce8ff4ce5f3efda9c64810931f812902b117991d03b08",
+    "server/services/layout.service.js": "2e64c64cb6b7e75e19ad01286c25a8830b0e0c328fdfa898c91dc90bb82c509d",
+    "server/services/money.service.js": "59974e2c62dac850bd6e5f1d4f14dbe8596e4ee4824f4fe864d93175d40ff21c"
+  },
+  "results": [
+    {
+      "id": 50,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "7f973a273d5ceaa42797ef961bbf3d64cbc1b48bdc3029c5f881f12083a2e837",
+      "ocr": {
+        "characters": 54,
+        "words": 10,
+        "charErrors": 23,
+        "wordErrors": 4,
+        "cer": 0.42592592592592593,
+        "wer": 0.4
+      },
+      "ocrSha256": "fbd0e9c83fd383c24a314e3e1208cee1681db8f03ee6f2799f62d256f6d81d98",
+      "error": null,
+      "ocrLatencyMs": 1585.7673329999998,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 50,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 50,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "abd67c75879a155155e46899517c948c9fb13b78f0d560a6f7db01d62ba465c2",
+      "ocr": {
+        "characters": 54,
+        "words": 10,
+        "charErrors": 54,
+        "wordErrors": 10,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrLatencyMs": 15994.583125000001,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 50,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 50,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "815570208d12eead3eee9162edd6d8ce17019fdf51d20827a6e00b542ad65b47",
+      "ocr": {
+        "characters": 54,
+        "words": 10,
+        "charErrors": 7,
+        "wordErrors": 1,
+        "cer": 0.12962962962962962,
+        "wer": 0.1
+      },
+      "ocrSha256": "b0822287cf82e7eb59a2e61242820edc38d7ceef3c591ab9e62094e876f72633",
+      "error": null,
+      "ocrLatencyMs": 1872.8082500000019,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 50,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 50,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "90b99262d562e6dad48547e434832fc12a0c1431e097a93fd2061104951af20f",
+      "ocr": {
+        "characters": 54,
+        "words": 10,
+        "charErrors": 23,
+        "wordErrors": 4,
+        "cer": 0.42592592592592593,
+        "wer": 0.4
+      },
+      "ocrSha256": "8c87169de9c4b5eb7a68657abc2c3585e305991a125fc1b6f71b3e283c3cdfc4",
+      "error": null,
+      "ocrLatencyMs": 2071.6017079999983,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 50,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 51,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "6b909f348e2acdee3eb839237de42b374322cc15af5450ac5303450bb130578a",
+      "ocr": {
+        "characters": 84,
+        "words": 16,
+        "charErrors": 10,
+        "wordErrors": 4,
+        "cer": 0.11904761904761904,
+        "wer": 0.25
+      },
+      "ocrSha256": "15d21e760d2f988915a7d64e436b46a869c854532cd02a58209f4194cfacb106",
+      "error": null,
+      "ocrLatencyMs": 7726.5875419999975,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 51,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 51,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "c0ffd6a044a2f88ea2f7c5e3e5c6f1473e5e3f97657a80707a08a94e61d095d7",
+      "ocr": {
+        "characters": 84,
+        "words": 16,
+        "charErrors": 50,
+        "wordErrors": 11,
+        "cer": 0.5952380952380952,
+        "wer": 0.6875
+      },
+      "ocrSha256": "3bd6b427f0909dd55fbd09cdea53bbb65b023a503f891a59267834037d717b44",
+      "error": null,
+      "ocrLatencyMs": 48468.4605,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 51,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 51,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "1d127167cd05c9aa29afc0ed0a5a1c7eef5bf46ac3a4cc9aab96e9a0ccb172c9",
+      "ocr": {
+        "characters": 84,
+        "words": 16,
+        "charErrors": 5,
+        "wordErrors": 2,
+        "cer": 0.05952380952380952,
+        "wer": 0.125
+      },
+      "ocrSha256": "0659ba5fa6b957ed9c3b8ebfa9afd6a6c98b19dfc13029fa5a2ffb9320a9dc7e",
+      "error": null,
+      "ocrLatencyMs": 6594.8192500000005,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 51,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 51,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "46c0c04e9368196383bc573634dc8ec95a1fffd28bc382f1a8210d01f7a2d67b",
+      "ocr": {
+        "characters": 84,
+        "words": 16,
+        "charErrors": 5,
+        "wordErrors": 3,
+        "cer": 0.05952380952380952,
+        "wer": 0.1875
+      },
+      "ocrSha256": "1f0c4d031cf56c29cb89969c510ee80ed0efdacc3a0274cd842cfb142c4fd688",
+      "error": null,
+      "ocrLatencyMs": 5391.100709000006,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 51,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 52,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "12b8f3f593f58af8356ea37bf7a2eddeb50c882b55cc1f2e7dac879ced471472",
+      "ocr": {
+        "characters": 96,
+        "words": 20,
+        "charErrors": 0,
+        "wordErrors": 0,
+        "cer": 0,
+        "wer": 0
+      },
+      "ocrSha256": "8f1f65e797610377e5297baebbdc6476b26d0aac42df1c6caede6a8592ac4ea5",
+      "error": null,
+      "ocrLatencyMs": 3151.1413750000065,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 52,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 52,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "9ffa81ad2ac269107ac13c58a0e74f0743bdf0b347c31dcf583898657fb9ecbd",
+      "ocr": {
+        "characters": 96,
+        "words": 20,
+        "charErrors": 19,
+        "wordErrors": 8,
+        "cer": 0.19791666666666666,
+        "wer": 0.4
+      },
+      "ocrSha256": "1d572fd8c85afbb0100d206cb7111271dfb6026debc363cfcd0ba637f5cc49e7",
+      "error": null,
+      "ocrLatencyMs": 8121.536917000005,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 52,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 52,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "bdebb6ca55a1b4e5aa2b51dbd044a1160f4724a22bcdb8b8a53fd8351c9e73a9",
+      "ocr": {
+        "characters": 96,
+        "words": 20,
+        "charErrors": 1,
+        "wordErrors": 1,
+        "cer": 0.010416666666666666,
+        "wer": 0.05
+      },
+      "ocrSha256": "89b2a85ebc90864e3b673271ecabfd0fa877d62134d42e0b880d3e3fe5f41655",
+      "error": null,
+      "ocrLatencyMs": 2537.0568330000096,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 52,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 52,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "0dd39baea9b5cf789255d5cd7faa62357cd74fed11f58db6509325595951d29c",
+      "ocr": {
+        "characters": 96,
+        "words": 20,
+        "charErrors": 1,
+        "wordErrors": 1,
+        "cer": 0.010416666666666666,
+        "wer": 0.05
+      },
+      "ocrSha256": "4475176fc8183fe48da21145dbd751b55ed1068c27f08e2b495a35353f9602e3",
+      "error": null,
+      "ocrLatencyMs": 3153.6105420000094,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 52,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 53,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "390bc99e33110b1f449238201713c919f76458cc6006848eaec0bff883758dac",
+      "ocr": {
+        "characters": 91,
+        "words": 22,
+        "charErrors": 7,
+        "wordErrors": 8,
+        "cer": 0.07692307692307693,
+        "wer": 0.36363636363636365
+      },
+      "ocrSha256": "e26112d3ac09fe074bee5aeb598646fadbbf587eb2e9cd75b00c8a4c27d6f439",
+      "error": null,
+      "ocrLatencyMs": 2133.013082999998,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 53,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 53,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "12cdebfb88998e4356d8942e3382b6f39c9a06b09d6d31517053a29db7dcb803",
+      "ocr": {
+        "characters": 91,
+        "words": 22,
+        "charErrors": 72,
+        "wordErrors": 21,
+        "cer": 0.7912087912087912,
+        "wer": 0.9545454545454546
+      },
+      "ocrSha256": "01c901aeeb53fadf870a4edbd24576094ad791324f656803b5e80b05dfd6aa74",
+      "error": null,
+      "ocrLatencyMs": 12538.030416000009,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 53,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 53,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "1b99a4dd78c8ab7b35dee212e3f4fcb4bd546f80668c3e2d7868f72066f8ec78",
+      "ocr": {
+        "characters": 91,
+        "words": 22,
+        "charErrors": 25,
+        "wordErrors": 13,
+        "cer": 0.27472527472527475,
+        "wer": 0.5909090909090909
+      },
+      "ocrSha256": "cbf1f7731a61dd01782bf1dd84ff499c52be897b42c486d2095ef28e932f121f",
+      "error": null,
+      "ocrLatencyMs": 2912.3682499999995,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 53,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 53,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "9df8502468e18c1559133e8c55e29d3737eaa224481a769859bb5d1ee7a7c58c",
+      "ocr": {
+        "characters": 91,
+        "words": 22,
+        "charErrors": 8,
+        "wordErrors": 9,
+        "cer": 0.08791208791208792,
+        "wer": 0.4090909090909091
+      },
+      "ocrSha256": "0269fa3cd4b1798f0d172fab8c2e1d10885dfb7b9d0ec466468c0be76f71c109",
+      "error": null,
+      "ocrLatencyMs": 2291.7192919999943,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 53,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 54,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "5c0eed5ab045a453abc105965efb32fc21a0d672b885e9f84294361d08dfe956",
+      "ocr": {
+        "characters": 120,
+        "words": 21,
+        "charErrors": 66,
+        "wordErrors": 26,
+        "cer": 0.55,
+        "wer": 1.2380952380952381
+      },
+      "ocrSha256": "c0485b99c7e5477eed771da240699624cf2f8ac49e7aed7e75badc40f9e35bc3",
+      "error": null,
+      "ocrLatencyMs": 5664.599665999995,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 54,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 54,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "fd622cea85e0905379b834e664ee8610507f52f826764550a90cf8df166b8f23",
+      "ocr": {
+        "characters": 120,
+        "words": 21,
+        "charErrors": 100,
+        "wordErrors": 22,
+        "cer": 0.8333333333333334,
+        "wer": 1.0476190476190477
+      },
+      "ocrSha256": "f3d130a008caa0b2245484d0cbcdffb0979d0ac721c9a32e48208c92d1389351",
+      "error": null,
+      "ocrLatencyMs": 25411.888542,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 54,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 54,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "1b9d99c8a1c5ef36dc7cce554242e959a0e3ea07e5458406351c53e81c3092c7",
+      "ocr": {
+        "characters": 120,
+        "words": 21,
+        "charErrors": 69,
+        "wordErrors": 16,
+        "cer": 0.575,
+        "wer": 0.7619047619047619
+      },
+      "ocrSha256": "af8ab246085336dfb0c7e432bc21c258a7ac8a3a1083b24bf82f8f43c4629058",
+      "error": null,
+      "ocrLatencyMs": 3677.500874999998,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 54,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 54,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "55e3770530bb77dba40ff868962634a9d77acc99e1bc7120380b9e68108f5bbb",
+      "ocr": {
+        "characters": 120,
+        "words": 21,
+        "charErrors": 43,
+        "wordErrors": 12,
+        "cer": 0.35833333333333334,
+        "wer": 0.5714285714285714
+      },
+      "ocrSha256": "2930cad1fc647398a156171edf5233dc5b6321371da8b541c47deb81c5e00825",
+      "error": null,
+      "ocrLatencyMs": 3087.706833000004,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 54,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 55,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "630171f631a7c749c1d483214328ce25de50f318f2176b111ebc451f2455f740",
+      "ocr": {
+        "characters": 89,
+        "words": 18,
+        "charErrors": 3,
+        "wordErrors": 2,
+        "cer": 0.033707865168539325,
+        "wer": 0.1111111111111111
+      },
+      "ocrSha256": "ce33e4ce33f059e3ac7a14f5034d3c04b2810e5d18f1da2fba4bb88637f66cff",
+      "error": null,
+      "ocrLatencyMs": 2331.180167000013,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 55,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 55,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "c4ced4312be762a6273f787253523a462651010ff6c3a594235bdf2092723e4c",
+      "ocr": {
+        "characters": 89,
+        "words": 18,
+        "charErrors": 4,
+        "wordErrors": 3,
+        "cer": 0.0449438202247191,
+        "wer": 0.16666666666666666
+      },
+      "ocrSha256": "1783dbeb95d7481c6570eed1471c3e16a54d100485b3420d3b6cd4628fcc17a5",
+      "error": null,
+      "ocrLatencyMs": 10009.052250000008,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 55,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 55,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "6e4e5aeac0b564f3ddcf812a9ca0236f8712ad7c1dc3a229dfa417ab0650d54d",
+      "ocr": {
+        "characters": 89,
+        "words": 18,
+        "charErrors": 3,
+        "wordErrors": 2,
+        "cer": 0.033707865168539325,
+        "wer": 0.1111111111111111
+      },
+      "ocrSha256": "f5a5393e8596354ab2a783d217a0fab4c4f6ba93dd67ddb277df0b62ad339449",
+      "error": null,
+      "ocrLatencyMs": 2541.2465840000077,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 55,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 55,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "11616bf3fc8cd773015928f8eeb235d563f82ad5f5b93ecf2c1737476229cf9f",
+      "ocr": {
+        "characters": 89,
+        "words": 18,
+        "charErrors": 9,
+        "wordErrors": 6,
+        "cer": 0.10112359550561797,
+        "wer": 0.3333333333333333
+      },
+      "ocrSha256": "ff77d3a06fd19e57e14a759b7f2d0bd02086ac4ab55831c398fe8de4e10028a6",
+      "error": null,
+      "ocrLatencyMs": 2437.8537500000093,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 55,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 56,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "96a2968f924041e2fa95504dde30ab5250b4e7f0f30db3372660e4d8b0838711",
+      "ocr": {
+        "characters": 68,
+        "words": 13,
+        "charErrors": 10,
+        "wordErrors": 6,
+        "cer": 0.14705882352941177,
+        "wer": 0.46153846153846156
+      },
+      "ocrSha256": "3ae9c587dbb9bf428054b1a3c265efb7a093289de6b0631caf9402c23800a0dd",
+      "error": null,
+      "ocrLatencyMs": 2229.5490419999987,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 56,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 56,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "0dee2cf71355244ffd2656bad7b5a6d07a9010e51aca9d47947ec351587bab31",
+      "ocr": {
+        "characters": 68,
+        "words": 13,
+        "charErrors": 10,
+        "wordErrors": 9,
+        "cer": 0.14705882352941177,
+        "wer": 0.6923076923076923
+      },
+      "ocrSha256": "d83969c5a70e5e614fa2c01162971b69da00c195088e049d869547b9e96d9905",
+      "error": null,
+      "ocrLatencyMs": 5711.160124999995,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 56,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 56,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "f25f57f7f5567deeaab8a738b9154dc8718f59ff35766c094201cab21d79272b",
+      "ocr": {
+        "characters": 68,
+        "words": 13,
+        "charErrors": 10,
+        "wordErrors": 5,
+        "cer": 0.14705882352941177,
+        "wer": 0.38461538461538464
+      },
+      "ocrSha256": "364439ac3155f00698a7ff6e3c965b73d059376eee72c45503d198b62cb2e05f",
+      "error": null,
+      "ocrLatencyMs": 1594.524040999997,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 56,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 56,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "9e495467a6ac3ebd5ed90bb5f1f399ea7f926b74ad7a98e16be9ff7da1340d02",
+      "ocr": {
+        "characters": 68,
+        "words": 13,
+        "charErrors": 14,
+        "wordErrors": 7,
+        "cer": 0.20588235294117646,
+        "wer": 0.5384615384615384
+      },
+      "ocrSha256": "e65b3afcb5704cda7596ff9a03a62fcca46115f73411f4d4e6b90d1a0a633216",
+      "error": null,
+      "ocrLatencyMs": 1638.4249169999966,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 56,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 57,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "af93ca9462a111d9ffa9f6d6fbc133a37216a2277e6e209d7cb6730452b2f259",
+      "ocr": {
+        "characters": 131,
+        "words": 25,
+        "charErrors": 99,
+        "wordErrors": 24,
+        "cer": 0.7557251908396947,
+        "wer": 0.96
+      },
+      "ocrSha256": "4285c1c9eded5bc2cb903eccb29edc42d307ec17a24bb9511f07a9d605c6710c",
+      "error": null,
+      "ocrLatencyMs": 4595.45087500001,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 57,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 57,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "1bf8dd36800dd9ce0a5a46c014d69c8d1332d56c4f4abf5ca04f36fd631169e8",
+      "ocr": {
+        "characters": 131,
+        "words": 25,
+        "charErrors": 53,
+        "wordErrors": 18,
+        "cer": 0.40458015267175573,
+        "wer": 0.72
+      },
+      "ocrSha256": "329815f35ebf0d60cd9b06826498c02fd35c493f268fa2cb12e552932b9c62cf",
+      "error": null,
+      "ocrLatencyMs": 8343.063874999993,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 57,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 57,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "5c9d3794dd09df7f6dd2580736fb75a7803bf805dddc9d6a2a69742cbe0f4c27",
+      "ocr": {
+        "characters": 131,
+        "words": 25,
+        "charErrors": 9,
+        "wordErrors": 8,
+        "cer": 0.06870229007633588,
+        "wer": 0.32
+      },
+      "ocrSha256": "93d5f156cb9a947ff720c66a108e545becde98b3928aec6a6311bd15600c0d29",
+      "error": null,
+      "ocrLatencyMs": 4197.068375000003,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 57,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 57,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "5bea1dfab501dda51dd3a6b63c3ad190f6f85a799992574d12da26ec0f4c46cf",
+      "ocr": {
+        "characters": 131,
+        "words": 25,
+        "charErrors": 21,
+        "wordErrors": 12,
+        "cer": 0.16030534351145037,
+        "wer": 0.48
+      },
+      "ocrSha256": "2fd64a0203a8b67c85eb22b8023a3e9e6d3a75221d61dd42466449e1a1001ad1",
+      "error": null,
+      "ocrLatencyMs": 2825.7847919999913,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/development-improved.json",
+        "sourceSha256": "ed70e6d602a2a633444de553f4a4cc00db2ec9272ea2b1ca730c7a18162c6f7d",
+        "id": 57,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 58,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "d8986d1805d4ff6f0f47a6e8c116a4810d8e370f40818fc6b29c83be472db96b",
+      "ocr": {
+        "characters": 78,
+        "words": 15,
+        "charErrors": 11,
+        "wordErrors": 5,
+        "cer": 0.14102564102564102,
+        "wer": 0.3333333333333333
+      },
+      "ocrSha256": "50fdb03e087985ee9afa6f4290552f19662ff5be009e9420ed9a51909fdf6078",
+      "error": null,
+      "ocrLatencyMs": 5024.937542,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 58,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "d4a747bfc0417f81ba48dacc10b3dc9f84140d82418e48cde30b3a016dd509ec",
+      "ocr": {
+        "characters": 78,
+        "words": 15,
+        "charErrors": 45,
+        "wordErrors": 10,
+        "cer": 0.5769230769230769,
+        "wer": 0.6666666666666666
+      },
+      "ocrSha256": "c066bc31a9887b2fe6de94a688f32b6bfd3cb70b99370ee69c4255aa0d59f6c4",
+      "error": null,
+      "ocrLatencyMs": 11435.217791,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 58,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "27ff139faa908b790fb797a52c463e1116bd800c700acac4a726baf632162963",
+      "ocr": {
+        "characters": 78,
+        "words": 15,
+        "charErrors": 10,
+        "wordErrors": 5,
+        "cer": 0.1282051282051282,
+        "wer": 0.3333333333333333
+      },
+      "ocrSha256": "22007f281008230a66b3a57c3a047488276ed740b85e6edd596bd70b8b4d80c7",
+      "error": null,
+      "ocrLatencyMs": 4338.059499999999,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 58,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "65034c7933c58545e8e522c587b6b34dd8aae36235a7d1126449a7dee1f70544",
+      "ocr": {
+        "characters": 78,
+        "words": 15,
+        "charErrors": 12,
+        "wordErrors": 7,
+        "cer": 0.15384615384615385,
+        "wer": 0.4666666666666667
+      },
+      "ocrSha256": "332b16c44e00a73ec4eae26795f86b1a6bb4616f71d6f2ad7d5a5986c9f4cc45",
+      "error": null,
+      "ocrLatencyMs": 3566.645833999999,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 59,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "9efca77d15ce5e079e92ba57c3f89b504d763e8484197102899a890d9ab51c50",
+      "ocr": {
+        "characters": 238,
+        "words": 51,
+        "charErrors": 238,
+        "wordErrors": 51,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrLatencyMs": 5253.060207999999,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 59,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "6fdd1bc175bc30ee7ad2a5b10255906cf1d690e3f6a00de9b65387b4b78b5178",
+      "ocr": {
+        "characters": 238,
+        "words": 51,
+        "charErrors": 228,
+        "wordErrors": 52,
+        "cer": 0.957983193277311,
+        "wer": 1.0196078431372548
+      },
+      "ocrSha256": "b5324f643b72523be7cac6d40e6a3cc7360ebb5a32128793a5ccf1b712fbb118",
+      "error": null,
+      "ocrLatencyMs": 16079.93825,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 59,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "240ded00ccb3a4d7a3e6e0e7b85c78435ceb24014988f6008953bee5c321d838",
+      "ocr": {
+        "characters": 238,
+        "words": 51,
+        "charErrors": 39,
+        "wordErrors": 25,
+        "cer": 0.1638655462184874,
+        "wer": 0.49019607843137253
+      },
+      "ocrSha256": "9c08d15059dfbedfba260602b9486072e19d708524a2d9d54156a85582376516",
+      "error": null,
+      "ocrLatencyMs": 2375.6914590000015,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 59,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "9e844558975ea3b42954252f22a5a728881df7f5247fb3892d3eccc3fde7a0df",
+      "ocr": {
+        "characters": 238,
+        "words": 51,
+        "charErrors": 141,
+        "wordErrors": 51,
+        "cer": 0.592436974789916,
+        "wer": 1
+      },
+      "ocrSha256": "5a0eb9d59b34db921fbed853d2971498a53eaa6e6a9ca2eba69f7502055aae24",
+      "error": null,
+      "ocrLatencyMs": 1566.9658750000017,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 60,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "322e887313c317837ce188b0fbeb505ce2e4fc364eeb189de0013c054a884251",
+      "ocr": {
+        "characters": 62,
+        "words": 11,
+        "charErrors": 25,
+        "wordErrors": 6,
+        "cer": 0.4032258064516129,
+        "wer": 0.5454545454545454
+      },
+      "ocrSha256": "ef8b99dc308bd4d1ca8f4703f0e96409d43901df80ead08b3f28b808f94b18be",
+      "error": null,
+      "ocrLatencyMs": 10377.158416999999,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 60,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "30bb54d81277c765b4c8d70f4a1e905ccf892fa6d4121446d136c1e15c61af76",
+      "ocr": {
+        "characters": 62,
+        "words": 11,
+        "charErrors": 33,
+        "wordErrors": 7,
+        "cer": 0.532258064516129,
+        "wer": 0.6363636363636364
+      },
+      "ocrSha256": "6510df0192f455b6caf7a82ba0a46a29cb6ab13f12b89435d53f75dc9f862176",
+      "error": null,
+      "ocrLatencyMs": 16142.977292000003,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 60,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "246701f0b3203847cd86c99be18354c1461998e258a2b486e249c15ad3d2dc7f",
+      "ocr": {
+        "characters": 62,
+        "words": 11,
+        "charErrors": 34,
+        "wordErrors": 8,
+        "cer": 0.5483870967741935,
+        "wer": 0.7272727272727273
+      },
+      "ocrSha256": "620993354b56fcd30ed14bc321a2d05045bd7216638198540ca1598491459b10",
+      "error": null,
+      "ocrLatencyMs": 7354.560292000009,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 60,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "e2e8a8969acf95fc83c33d2e5857d70d570481d14d9475b9b2e320931dc1dd04",
+      "ocr": {
+        "characters": 62,
+        "words": 11,
+        "charErrors": 29,
+        "wordErrors": 12,
+        "cer": 0.46774193548387094,
+        "wer": 1.0909090909090908
+      },
+      "ocrSha256": "ef459273a0f7356555fb3e70d2944e88720a07b173cac9f09db4c8d513c6454a",
+      "error": null,
+      "ocrLatencyMs": 3139.917499999996,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 61,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "6e318ca862751607805fdbc7f19b38985b510bd8878d89495e978610066701dd",
+      "ocr": {
+        "characters": 171,
+        "words": 31,
+        "charErrors": 18,
+        "wordErrors": 14,
+        "cer": 0.10526315789473684,
+        "wer": 0.45161290322580644
+      },
+      "ocrSha256": "a127516589823f5d3bad21fbbd3dd7a974a474b33b3e0275f3879c12ca2938ef",
+      "error": null,
+      "ocrLatencyMs": 3313.378457999992,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 61,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "d9e70b2cd54ddad79801112307aed5cc98fb353d38725222b1b7365bfdcd5fd0",
+      "ocr": {
+        "characters": 171,
+        "words": 31,
+        "charErrors": 29,
+        "wordErrors": 16,
+        "cer": 0.1695906432748538,
+        "wer": 0.5161290322580645
+      },
+      "ocrSha256": "b6722b478c4618e5c4094a61a1638e329e5e9785ad4952a1c88ef3337d313ecb",
+      "error": null,
+      "ocrLatencyMs": 3703.135875000007,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 61,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "4f765a4bc33246ceff60e6986430601d71f3a167c824b8f600db06e72eccd222",
+      "ocr": {
+        "characters": 171,
+        "words": 31,
+        "charErrors": 19,
+        "wordErrors": 10,
+        "cer": 0.1111111111111111,
+        "wer": 0.3225806451612903
+      },
+      "ocrSha256": "42929e0a04c370a0dd6a6bb2994a973328b48f9aaea919cf468186580d6ff972",
+      "error": null,
+      "ocrLatencyMs": 3185.3985410000023,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 61,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "2349b98198cf5671ab57ceb91272640155ad13cfab7776dcda23c7f3e82a7349",
+      "ocr": {
+        "characters": 171,
+        "words": 31,
+        "charErrors": 17,
+        "wordErrors": 9,
+        "cer": 0.09941520467836257,
+        "wer": 0.2903225806451613
+      },
+      "ocrSha256": "788bb4ae09041acfe8b3a1aee8ecc642e1c82804c2c93ed016446c91dba73635",
+      "error": null,
+      "ocrLatencyMs": 3022.3579169999866,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 62,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "8511c05f0462a2af0c24f565f09019306bfb1a41304c64c0e3dd34d8766b11ed",
+      "ocr": {
+        "characters": 110,
+        "words": 21,
+        "charErrors": 56,
+        "wordErrors": 26,
+        "cer": 0.509090909090909,
+        "wer": 1.2380952380952381
+      },
+      "ocrSha256": "bd0840d8a6bc04f1776f0654edb14536c2d891aedcaa8433c6b5717280143fcd",
+      "error": null,
+      "ocrLatencyMs": 4793.146124999999,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 62,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "bc4aef68d9e91122b3f69b216f384349d448df8f229f94b20c8c5e0d8b300f60",
+      "ocr": {
+        "characters": 110,
+        "words": 21,
+        "charErrors": 49,
+        "wordErrors": 32,
+        "cer": 0.44545454545454544,
+        "wer": 1.5238095238095237
+      },
+      "ocrSha256": "f42e038deab2995148cfaf7da0f89bcaee0369f9a55f0f87d8675a486f9a6ce7",
+      "error": null,
+      "ocrLatencyMs": 15035.324083,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 62,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "cb938dbcba0d2a740b40fa4c79664893ef036a525a18218af2e1dde5e5e5e7b7",
+      "ocr": {
+        "characters": 110,
+        "words": 21,
+        "charErrors": 62,
+        "wordErrors": 17,
+        "cer": 0.5636363636363636,
+        "wer": 0.8095238095238095
+      },
+      "ocrSha256": "27ab99d8fd1f9bc78ea919b5ef9ff06b582efa17c8c442992c74757ac3092043",
+      "error": null,
+      "ocrLatencyMs": 4831.895082999996,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 62,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "f81377940b8f3298d4dd3268d0f5225bf685d4fd405adfd619c20cfc092ec0fd",
+      "ocr": {
+        "characters": 110,
+        "words": 21,
+        "charErrors": 53,
+        "wordErrors": 24,
+        "cer": 0.4818181818181818,
+        "wer": 1.1428571428571428
+      },
+      "ocrSha256": "03e1c7c194ed2dae331b6db4576eef90bf54305ba3afaeb92ba87838ab52520c",
+      "error": null,
+      "ocrLatencyMs": 4988.899292000002,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 63,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "6611579cc909df8634ba18adb4dfc3172d029fb4becab15acd9f411e311d08fb",
+      "ocr": {
+        "characters": 123,
+        "words": 23,
+        "charErrors": 58,
+        "wordErrors": 27,
+        "cer": 0.4715447154471545,
+        "wer": 1.173913043478261
+      },
+      "ocrSha256": "f51dc0d76435901d09588c184e577cf49e4d7073d792fc24cc9ddea5d1fe0e48",
+      "error": null,
+      "ocrLatencyMs": 3373.5592079999915,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 63,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "c84c7db480ff20ce1045c53a4655ea8b5597f7dc202fd1263c3e106ee3c8a3ab",
+      "ocr": {
+        "characters": 123,
+        "words": 23,
+        "charErrors": 70,
+        "wordErrors": 24,
+        "cer": 0.5691056910569106,
+        "wer": 1.0434782608695652
+      },
+      "ocrSha256": "fe8319ffbf8d007c3dfd854339b72d8eab231294538e6c48bb89530a8471f510",
+      "error": null,
+      "ocrLatencyMs": 9313.403707999998,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 63,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "06ebd96253a86e472177f919da307a9c08fa27ff030491c315710f933dc82842",
+      "ocr": {
+        "characters": 123,
+        "words": 23,
+        "charErrors": 58,
+        "wordErrors": 17,
+        "cer": 0.4715447154471545,
+        "wer": 0.7391304347826086
+      },
+      "ocrSha256": "b8a690fb413de59d4a6342112ff2b911b08a15a396b3e37e617ca9069e187815",
+      "error": null,
+      "ocrLatencyMs": 2769.1488340000215,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 63,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "5d3e6493b969b9d4e23f6e1721af0cd6b496afdfe0444cef602befd91f39fbe3",
+      "ocr": {
+        "characters": 123,
+        "words": 23,
+        "charErrors": 50,
+        "wordErrors": 19,
+        "cer": 0.4065040650406504,
+        "wer": 0.8260869565217391
+      },
+      "ocrSha256": "be6fae1c66738f53e984b017327fbb0cea6ddbf0218bd7512b397ba04592b989",
+      "error": null,
+      "ocrLatencyMs": 3251.7819590000145,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 64,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "1b3ef68043fce2998f785e3a5c65a70421be80fb47c9bf329bcadd04fb1a3d90",
+      "ocr": {
+        "characters": 65,
+        "words": 12,
+        "charErrors": 41,
+        "wordErrors": 10,
+        "cer": 0.6307692307692307,
+        "wer": 0.8333333333333334
+      },
+      "ocrSha256": "fe41c5d73af6ddb0962a30d455585b7b532b562b40ef3a2d97eb5133e2d2467d",
+      "error": null,
+      "ocrLatencyMs": 2984.382165999996,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 64,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "7964192a94a8117f5bac28935c6f79334e1830b76a6e5f46fb5c242253adba24",
+      "ocr": {
+        "characters": 65,
+        "words": 12,
+        "charErrors": 33,
+        "wordErrors": 14,
+        "cer": 0.5076923076923077,
+        "wer": 1.1666666666666667
+      },
+      "ocrSha256": "3948e8cd58d6c7d7c99275e62d57c436ae06bc62db210a19af4f847d53d0c022",
+      "error": null,
+      "ocrLatencyMs": 8327.761666999984,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 64,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "b6c55a4b6e80e33c2e790ce03b730adc58150421c212e3dbd14ddc54d394cca2",
+      "ocr": {
+        "characters": 65,
+        "words": 12,
+        "charErrors": 34,
+        "wordErrors": 8,
+        "cer": 0.5230769230769231,
+        "wer": 0.6666666666666666
+      },
+      "ocrSha256": "4c2c42e91767c09df367d57a9317c52e2b3e6111b6d0ac46f19b2726703d2554",
+      "error": null,
+      "ocrLatencyMs": 1967.4510840000003,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 64,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "e331b11ce6392d3f55ca290766ac29181645b5f2d5116057e792fda52b214711",
+      "ocr": {
+        "characters": 65,
+        "words": 12,
+        "charErrors": 40,
+        "wordErrors": 8,
+        "cer": 0.6153846153846154,
+        "wer": 0.6666666666666666
+      },
+      "ocrSha256": "03c83e997e0823c9ce01339ff9405a0ae30a7df24afd9f27fb2ef960ccf3603b",
+      "error": null,
+      "ocrLatencyMs": 2050.380291999987,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 65,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "b6ce5cb3b1e2de542fbdd4ff0e5dba5ff35866bc1fc4f251099844f7d5ea71d8",
+      "ocr": {
+        "characters": 115,
+        "words": 23,
+        "charErrors": 115,
+        "wordErrors": 23,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrLatencyMs": 734.8852079999924,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 65,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "90be6ab560d8881ad87a1ba5ead306481de702c8fb3f4390837d67001b8cba36",
+      "ocr": {
+        "characters": 115,
+        "words": 23,
+        "charErrors": 115,
+        "wordErrors": 23,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrLatencyMs": 3632.5929170000018,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 65,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "8f2269c41e1ab39e11bed455a2f23da054b3eb70e80be06ff72e54bc6144a818",
+      "ocr": {
+        "characters": 115,
+        "words": 23,
+        "charErrors": 115,
+        "wordErrors": 23,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrLatencyMs": 664.1380840000056,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 65,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "f4060fdef80497ea8074e8ad793f28fb3ef30258ac301af7406d8ac4d31cbf2e",
+      "ocr": {
+        "characters": 115,
+        "words": 23,
+        "charErrors": 93,
+        "wordErrors": 22,
+        "cer": 0.808695652173913,
+        "wer": 0.9565217391304348
+      },
+      "ocrSha256": "06a236ef1cffa010d48a3395e716e679b050b589472268f25686cdd3a539056d",
+      "error": null,
+      "ocrLatencyMs": 1627.085208000004,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      }
+    },
+    {
+      "id": 76,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "0371a2af4873f9f3c148c078164d9a96dfa1682f4ecf5d18375dbf0b26c0ffd9",
+      "ocr": {
+        "characters": 87,
+        "words": 19,
+        "charErrors": 23,
+        "wordErrors": 13,
+        "cer": 0.26436781609195403,
+        "wer": 0.6842105263157895
+      },
+      "ocrSha256": "bafdcda546177ba88cc8771a18e29e98cf8aed195379f9647a4291f352e8f94c",
+      "error": null,
+      "ocrLatencyMs": 1830.5428339999999,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 76,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 76,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "da52485ea2f22775ec5304cfd6a8ebc4330ebbf77785aa73f65a47f7cef5f980",
+      "ocr": {
+        "characters": 87,
+        "words": 19,
+        "charErrors": 27,
+        "wordErrors": 15,
+        "cer": 0.3103448275862069,
+        "wer": 0.7894736842105263
+      },
+      "ocrSha256": "fcf9b5f41239259968708ad69f0f69b9bf46c870b28fa4e0418ad637d8097ca8",
+      "error": null,
+      "ocrLatencyMs": 4588.72425,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 76,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 76,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "2ca2e4daf2f8b761078ab6024246dbc442ab275298fa1b596eed5b621f674bd9",
+      "ocr": {
+        "characters": 87,
+        "words": 19,
+        "charErrors": 24,
+        "wordErrors": 14,
+        "cer": 0.27586206896551724,
+        "wer": 0.7368421052631579
+      },
+      "ocrSha256": "b9ae144c5c68985acfadff8f3a9053ed65ba83a6842fbf3c97c7fffa20d2e229",
+      "error": null,
+      "ocrLatencyMs": 2180.832791,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 76,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 76,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "32bf887485a0f6ca734f06d515060e7b275fff4d4cfbd8256bf9daeefc108d0f",
+      "ocr": {
+        "characters": 87,
+        "words": 19,
+        "charErrors": 22,
+        "wordErrors": 14,
+        "cer": 0.25287356321839083,
+        "wer": 0.7368421052631579
+      },
+      "ocrSha256": "019797e95f60fcfb99784d26f693b6735600dcd039fb6b7589592ed496754eff",
+      "error": null,
+      "ocrLatencyMs": 2087.591875,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 76,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 77,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "794e5a57cfa4974f0e0de3998f2a6d6801b2fe5f3d9c8df5a6e1564dd228cb67",
+      "ocr": {
+        "characters": 94,
+        "words": 18,
+        "charErrors": 3,
+        "wordErrors": 5,
+        "cer": 0.031914893617021274,
+        "wer": 0.2777777777777778
+      },
+      "ocrSha256": "1dadc011754caf0fd191628a42dd53fb246caa93f5d72079c7c1a058db09dceb",
+      "error": null,
+      "ocrLatencyMs": 2308.487500000001,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 77,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 77,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "69a87f4b87cc3d459b69750d722a034504af90fbff9daed4b1123acce39f06a4",
+      "ocr": {
+        "characters": 94,
+        "words": 18,
+        "charErrors": 14,
+        "wordErrors": 6,
+        "cer": 0.14893617021276595,
+        "wer": 0.3333333333333333
+      },
+      "ocrSha256": "b85418e9c50f4aa5cdcf75827ba10682d95d786de2dfff540d96ea48ad2c299c",
+      "error": null,
+      "ocrLatencyMs": 2156.280166999999,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 77,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 77,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "d82fa9a3c01391dce0a56c9e07b68648b21e956c98cf33320ebb4b8b8cdd7a40",
+      "ocr": {
+        "characters": 94,
+        "words": 18,
+        "charErrors": 9,
+        "wordErrors": 5,
+        "cer": 0.09574468085106383,
+        "wer": 0.2777777777777778
+      },
+      "ocrSha256": "dd7dda31a2192e70bbc598e0cd55e50132b8b562d403af6c22553c910c03a39a",
+      "error": null,
+      "ocrLatencyMs": 1806.4642079999994,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 77,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 77,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "fbc4ca3e33d1ad6831408ac4505282018e502cf7e7717a66c5e7b7ca19a152f0",
+      "ocr": {
+        "characters": 94,
+        "words": 18,
+        "charErrors": 20,
+        "wordErrors": 15,
+        "cer": 0.2127659574468085,
+        "wer": 0.8333333333333334
+      },
+      "ocrSha256": "56742d8401937902cf01d8cdc4939e62074be95d543839a3784f4278361c2fc2",
+      "error": null,
+      "ocrLatencyMs": 2545.7583749999976,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 77,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 78,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "bdc50150b629530c052c1ccc3c009dbfa019fcd94b53e1d495c261ba99b94bcd",
+      "ocr": {
+        "characters": 76,
+        "words": 16,
+        "charErrors": 2,
+        "wordErrors": 1,
+        "cer": 0.02631578947368421,
+        "wer": 0.0625
+      },
+      "ocrSha256": "8ac5207bbffa5758b317c46db5e12d0016892473da112ee911c4808063db353c",
+      "error": null,
+      "ocrLatencyMs": 1850.2656659999993,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 78,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 78,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "187a3f56f6c9c8c992aeeeb72d2c967723001c0fe076173a27e76af1449734a0",
+      "ocr": {
+        "characters": 76,
+        "words": 16,
+        "charErrors": 27,
+        "wordErrors": 12,
+        "cer": 0.35526315789473684,
+        "wer": 0.75
+      },
+      "ocrSha256": "7831b19ff11286ba2bb0e1aba06fa82080fc8928bf1190fa68cbb634c9936f45",
+      "error": null,
+      "ocrLatencyMs": 8862.970541000002,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 78,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 78,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "2cc8ef4c03f1ac4d47f86d12fa98da4b300b590c1eaf658ea3130a23bb8f2fe3",
+      "ocr": {
+        "characters": 76,
+        "words": 16,
+        "charErrors": 2,
+        "wordErrors": 2,
+        "cer": 0.02631578947368421,
+        "wer": 0.125
+      },
+      "ocrSha256": "acf12a23c9ddde22e1390277ab4463421430059716d7fb95be4aacd4c5553397",
+      "error": null,
+      "ocrLatencyMs": 2051.9006249999984,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 78,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 78,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "3f8e73491be4352f27ff3dc3219dfa638e5074eeeca31e1deb28ead4318d5760",
+      "ocr": {
+        "characters": 76,
+        "words": 16,
+        "charErrors": 16,
+        "wordErrors": 7,
+        "cer": 0.21052631578947367,
+        "wer": 0.4375
+      },
+      "ocrSha256": "65358363eec244c9caa47894322bc0a72df2d05079e918e88d63778e454b1e47",
+      "error": null,
+      "ocrLatencyMs": 1803.1018750000003,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 78,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 79,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "b32eac8a19bb87cb8e58c2d3ccbb306027718274f5d64de448f2c884f1e10912",
+      "ocr": {
+        "characters": 79,
+        "words": 16,
+        "charErrors": 24,
+        "wordErrors": 9,
+        "cer": 0.3037974683544304,
+        "wer": 0.5625
+      },
+      "ocrSha256": "0595624b6fdec633f0c403a596a93bbe357d1e2cdc201ad3c5e97ed4f12a8159",
+      "error": null,
+      "ocrLatencyMs": 3199.612208000006,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 79,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 79,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "3f3af23cff4bcdb2a4d79e6dc47031c2d3e53ad77d2995d66a37f68845d4c1e2",
+      "ocr": {
+        "characters": 79,
+        "words": 16,
+        "charErrors": 79,
+        "wordErrors": 16,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrLatencyMs": 18498.236417,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 79,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 79,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "711e427ba13ce6257c328cb92be3c39009054754c99764b262b5f0ec80c2e2e0",
+      "ocr": {
+        "characters": 79,
+        "words": 16,
+        "charErrors": 14,
+        "wordErrors": 6,
+        "cer": 0.17721518987341772,
+        "wer": 0.375
+      },
+      "ocrSha256": "c54703131a05b387dfe838b3f79e3c7674b03fdfb2df04888fb5c271d89f742a",
+      "error": null,
+      "ocrLatencyMs": 2186.2889170000053,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 79,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 79,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "0cc0b92bebc8dd507df10221ee20e108c99384370fa1a3c81d68fac0cdaafa74",
+      "ocr": {
+        "characters": 79,
+        "words": 16,
+        "charErrors": 8,
+        "wordErrors": 6,
+        "cer": 0.10126582278481013,
+        "wer": 0.375
+      },
+      "ocrSha256": "3abb0cd2f66776f1e823ebf07d40615a21292a0dbbb29efb7a73b93516fc4004",
+      "error": null,
+      "ocrLatencyMs": 2439.162250000001,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 79,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 80,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "bcd7324b4d25ad41e0db931a129f3a0af6db301d99a2e137f96a724fe5830ee1",
+      "ocr": {
+        "characters": 78,
+        "words": 15,
+        "charErrors": 12,
+        "wordErrors": 8,
+        "cer": 0.15384615384615385,
+        "wer": 0.5333333333333333
+      },
+      "ocrSha256": "62ed408f00a2428c64367a73ffd815d73adecaffe0dd27f635fc167530b2b31e",
+      "error": null,
+      "ocrLatencyMs": 3313.9572499999995,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 80,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 80,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "2069d1868fc8d4d3fd33cb81c863bb374cd5891536b2b8879f5fdb261d0f37dd",
+      "ocr": {
+        "characters": 78,
+        "words": 15,
+        "charErrors": 45,
+        "wordErrors": 12,
+        "cer": 0.5769230769230769,
+        "wer": 0.8
+      },
+      "ocrSha256": "d2e67687d93037a213d5f2641c6b3d5d3c18fd72d00db1ed1d98364aaa08d9dc",
+      "error": null,
+      "ocrLatencyMs": 12773.328957999998,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 80,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 80,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "a7b4ea1956a86d339d6f7744d32d2877d42e2c4642bded61837733f166e5a121",
+      "ocr": {
+        "characters": 78,
+        "words": 15,
+        "charErrors": 10,
+        "wordErrors": 6,
+        "cer": 0.1282051282051282,
+        "wer": 0.4
+      },
+      "ocrSha256": "b89ea8a62b5fc08faa626f8bad6406a977b1558313d44d710534da925214f2cb",
+      "error": null,
+      "ocrLatencyMs": 3275.7247500000085,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 80,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 80,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "37841aea32fca16175c4aa3af18ad14ee91315f10417972a1db4957e8cdb3472",
+      "ocr": {
+        "characters": 78,
+        "words": 15,
+        "charErrors": 15,
+        "wordErrors": 9,
+        "cer": 0.19230769230769232,
+        "wer": 0.6
+      },
+      "ocrSha256": "14aec1a430e5f6ac66df75db0528f63028df3cb41e23b58f3b1b2013c4817c95",
+      "error": null,
+      "ocrLatencyMs": 2030.6570839999913,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 80,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 81,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "63b3340082ee691b7601dbe3f1c2638bc973a6b4cad0d87e49904a5c3ecbb276",
+      "ocr": {
+        "characters": 116,
+        "words": 22,
+        "charErrors": 27,
+        "wordErrors": 9,
+        "cer": 0.23275862068965517,
+        "wer": 0.4090909090909091
+      },
+      "ocrSha256": "537fc78d2b64410a14d9ec2fe17339148807082ce40b41e11817f3d63dae899e",
+      "error": null,
+      "ocrLatencyMs": 1680.9506669999973,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 81,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 81,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "fc6eaff59c91857e3bd51977742a8c5c33cd9cd573222365d2e9a656c76ba574",
+      "ocr": {
+        "characters": 116,
+        "words": 22,
+        "charErrors": 44,
+        "wordErrors": 16,
+        "cer": 0.3793103448275862,
+        "wer": 0.7272727272727273
+      },
+      "ocrSha256": "621de2f3ed7a5715868562d3d8458cbe4703984f082d67ce890aaa9bec653132",
+      "error": null,
+      "ocrLatencyMs": 2756.089875000005,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 81,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 81,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "54ef8ac553f38d8ae9b46aa6977aba233af8881e6197aad8d31b3d4bea1e5c42",
+      "ocr": {
+        "characters": 116,
+        "words": 22,
+        "charErrors": 79,
+        "wordErrors": 16,
+        "cer": 0.6810344827586207,
+        "wer": 0.7272727272727273
+      },
+      "ocrSha256": "532c3c00c7d769a62da9de6bbbb139e78a12ecc26de4cf234e5e074120a771e6",
+      "error": null,
+      "ocrLatencyMs": 1851.639249999993,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 81,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 81,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "14bd0291980e60f5bcd42fdccc9fb3afe413f882984ed00c7f8626c76c97a85f",
+      "ocr": {
+        "characters": 116,
+        "words": 22,
+        "charErrors": 116,
+        "wordErrors": 22,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrLatencyMs": 1180.5185000000056,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 81,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 82,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "6942fbb589c9d6b11d059e59725da3870db8f66a93eea946a46624f950014b04",
+      "ocr": {
+        "characters": 172,
+        "words": 30,
+        "charErrors": 0,
+        "wordErrors": 0,
+        "cer": 0,
+        "wer": 0
+      },
+      "ocrSha256": "9701e2a9d3d88fff943bf8f7aed6c086ac7dc7bc985f3e24bbb1b5ec3963ebc2",
+      "error": null,
+      "ocrLatencyMs": 3560.6578750000044,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 82,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 82,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "8ce1e3965b63908e3015956f3a40182157b9553ba554a46987edd80a683c3d34",
+      "ocr": {
+        "characters": 172,
+        "words": 30,
+        "charErrors": 8,
+        "wordErrors": 6,
+        "cer": 0.046511627906976744,
+        "wer": 0.2
+      },
+      "ocrSha256": "fd3f84b3e14eefc96b38cc49479754e6fdbef831169c25bb3f1e9fc417776daa",
+      "error": null,
+      "ocrLatencyMs": 7050.450708000004,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 82,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 82,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "20bdcc5273eeeb80cee6c96d939a655aeaf0b7cde8db5dc2e3cfbaf23eda4a89",
+      "ocr": {
+        "characters": 172,
+        "words": 30,
+        "charErrors": 0,
+        "wordErrors": 0,
+        "cer": 0,
+        "wer": 0
+      },
+      "ocrSha256": "033130961198e4a13f7a43c272c86f6a44cb74bed619e389e807da927083db74",
+      "error": null,
+      "ocrLatencyMs": 5518.7303329999995,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 82,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 82,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "517aca8359b8b7f1775df0d26f62fde255dc825abd7d05184b9d887de8c4353b",
+      "ocr": {
+        "characters": 172,
+        "words": 30,
+        "charErrors": 2,
+        "wordErrors": 1,
+        "cer": 0.011627906976744186,
+        "wer": 0.03333333333333333
+      },
+      "ocrSha256": "8efa833b27ad9d19e3d982e21e67305a8e9662bfbf516695f69b6654ffb47d1a",
+      "error": null,
+      "ocrLatencyMs": 4119.9535830000095,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 82,
+        "variant": "skew7"
+      }
+    },
+    {
+      "id": 83,
+      "variant": "original",
+      "partition": "development",
+      "imageSha256": "651d50120bc29d417f03790429f6cf304ce81c363fb8f3a8bb55348b5fb08101",
+      "ocr": {
+        "characters": 95,
+        "words": 17,
+        "charErrors": 86,
+        "wordErrors": 28,
+        "cer": 0.9052631578947369,
+        "wer": 1.6470588235294117
+      },
+      "ocrSha256": "9b5903bbff12a7b62913fa1119de2b938564927d2f8f31ca6dc73ebd34ead236",
+      "error": null,
+      "ocrLatencyMs": 1395.0110419999983,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 83,
+        "variant": "original"
+      }
+    },
+    {
+      "id": 83,
+      "variant": "noise",
+      "partition": "development",
+      "imageSha256": "f035ea2350d06c3257f05e4fd0be5e5aec61d4b07580042924b659528c246ec1",
+      "ocr": {
+        "characters": 95,
+        "words": 17,
+        "charErrors": 95,
+        "wordErrors": 17,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrLatencyMs": 5654.549417000002,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 83,
+        "variant": "noise"
+      }
+    },
+    {
+      "id": 83,
+      "variant": "rotated90",
+      "partition": "development",
+      "imageSha256": "06e2d7df9560d9276e9d3cf3946efe439d8f8129fd18bf41421610b493f9c38e",
+      "ocr": {
+        "characters": 95,
+        "words": 17,
+        "charErrors": 95,
+        "wordErrors": 17,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocrLatencyMs": 1209.4007909999928,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 83,
+        "variant": "rotated90"
+      }
+    },
+    {
+      "id": 83,
+      "variant": "skew7",
+      "partition": "development",
+      "imageSha256": "80d69eabc0d68810ffcbd60b1f2384f37ffe1f3d6d43980468d3979985610795",
+      "ocr": {
+        "characters": 95,
+        "words": 17,
+        "charErrors": 89,
+        "wordErrors": 27,
+        "cer": 0.9368421052631579,
+        "wer": 1.588235294117647
+      },
+      "ocrSha256": "72583001f87318a49108b5c6d9b1cc00dd953055617a8592e47227030b04f86e",
+      "error": null,
+      "ocrLatencyMs": 812.497417000006,
+      "ocrProvenance": {
+        "kind": "reused-unchanged-ocr",
+        "source": "evaluation/real-v3/heldOut-improved.json",
+        "sourceSha256": "d0256286ce8255ea12406cbff8662863666a4c1f05a028294aac6adc07c3e7f1",
+        "id": 83,
+        "variant": "skew7"
+      }
+    }
+  ]
+}

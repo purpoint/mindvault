@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import { useNavigate } from 'react-router-dom'
 import api from '../services/api'
 
@@ -9,6 +9,7 @@ export default function Upload() {
   const navigate = useNavigate()
   const fileInputRef = useRef(null)
 
+  const [extractionMode,setExtractionMode] = useState('offline')
   const [dragging, setDragging] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -17,17 +18,19 @@ export default function Upload() {
   const [success, setSuccess] = useState('')
   const [deletingId, setDeletingId] = useState(null)
 
-  useEffect(() => {
-    if (!loading && !user) navigate('/login')
-    if (user) fetchDocuments()
-  }, [user, loading])
-
   const fetchDocuments = async () => {
     try {
       const res = await api.get('/api/upload')
       setDocuments(res.data.documents)
-    } catch {}
+    } catch { /* local storage or refresh may be unavailable */ }
   }
+
+
+  useEffect(() => {
+    if (!loading && !user) navigate('/login')
+    if (user) queueMicrotask(fetchDocuments)
+  }, [user, loading, navigate])
+
 
   // Auto-refresh while any document is still being processed,
   // then stop so we aren't polling an idle page forever.
@@ -43,7 +46,7 @@ export default function Upload() {
 
   const handleFile = async (file) => {
     if (!file) return
-    if (file.type !== 'application/pdf') { setError('Only PDF files are allowed'); return }
+    if (!['application/pdf', 'image/png', 'image/jpeg'].includes(file.type)) { setError('Upload a PDF, PNG, or JPEG'); return }
     if (file.size > 10 * 1024 * 1024) { setError('File size must be under 10MB'); return }
 
     setError('')
@@ -53,6 +56,7 @@ export default function Upload() {
 
     const formData = new FormData()
     formData.append('pdf', file)
+    formData.append('extractionMode',extractionMode)
 
     try {
       await api.post('/api/upload', formData, {
@@ -109,6 +113,7 @@ export default function Upload() {
           <span className="text-zinc-300 text-sm font-medium">Upload</span>
         </div>
         <div className="flex items-center gap-3">
+          <button onClick={() => navigate('/library')} className="text-xs text-violet-300 px-3 py-2">Review documents</button>
           <button onClick={() => navigate('/chat')}
             className="text-xs bg-violet-600 hover:bg-violet-500 text-white px-4 py-2 rounded-xl transition-colors">
             💬 Chat with docs
@@ -121,7 +126,7 @@ export default function Upload() {
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <h1 className="text-3xl font-display font-bold text-white mb-1">Knowledge Vault</h1>
-          <p className="text-zinc-500 text-sm">Upload PDFs to build your personal knowledge base</p>
+          <p className="text-zinc-500 text-sm">Upload documents for extraction and chat</p>
         </motion.div>
 
         {/* Stats row */}
@@ -142,6 +147,7 @@ export default function Upload() {
           ))}
         </motion.div>
 
+        <label className="block mb-4 text-sm text-zinc-300">Extraction method <select aria-label="Extraction method" value={extractionMode} onChange={e=>setExtractionMode(e.target.value)} className="bg-zinc-900 p-2 rounded ml-2"><option value="offline">Offline</option><option value="groq">Groq (requires server opt-in)</option></select></label>
         {/* Drop Zone */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
           className={`relative rounded-2xl border-2 border-dashed p-12 text-center cursor-pointer transition-all duration-300 mb-4 ${
@@ -156,7 +162,7 @@ export default function Upload() {
           onDrop={handleDrop}
           onClick={() => !uploading && fileInputRef.current?.click()}
         >
-          <input ref={fileInputRef} type="file" accept=".pdf" className="hidden"
+          <input aria-label="Upload document" ref={fileInputRef} type="file" accept=".pdf,.png,.jpg,.jpeg" className="hidden"
             onChange={e => handleFile(e.target.files[0])} />
 
           {/* Background glow when dragging */}
@@ -184,11 +190,11 @@ export default function Upload() {
           ) : (
             <>
               <p className="text-white font-semibold text-lg mb-1">
-                {dragging ? 'Drop your PDF here!' : 'Drag & drop your PDF'}
+                {dragging ? 'Drop your document here!' : 'Drag & drop a document'}
               </p>
               <p className="text-zinc-500 text-sm mb-4">or click to browse files</p>
               <div className="inline-flex items-center gap-4 text-xs text-zinc-600">
-                <span>📋 PDF only</span>
+                <span>📋 PDF, PNG, JPEG</span>
                 <span>•</span>
                 <span>📦 Max 10MB</span>
                 <span>•</span>

@@ -1,0 +1,275 @@
+{
+  "decision": "accepted",
+  "partitions": {
+    "development": {
+      "independentReceipts": 122,
+      "variants": {
+        "all": {
+          "baseline": {
+            "cases": 488,
+            "failures": 61,
+            "exactRows": 205,
+            "predictedRows": 1004,
+            "expectedRows": 1268,
+            "rowPrecision": 0.20418326693227093,
+            "rowRecall": 0.16167192429022081,
+            "exactCells": 742,
+            "expectedCells": 2536,
+            "cellAccuracy": 0.29258675078864355
+          },
+          "candidate": {
+            "cases": 488,
+            "failures": 61,
+            "exactRows": 225,
+            "predictedRows": 977,
+            "expectedRows": 1268,
+            "rowPrecision": 0.23029682702149437,
+            "rowRecall": 0.1774447949526814,
+            "exactCells": 765,
+            "expectedCells": 2536,
+            "cellAccuracy": 0.30165615141955837
+          }
+        },
+        "original": {
+          "baseline": {
+            "cases": 122,
+            "failures": 10,
+            "exactRows": 63,
+            "predictedRows": 295,
+            "expectedRows": 317,
+            "rowPrecision": 0.2135593220338983,
+            "rowRecall": 0.19873817034700317,
+            "exactCells": 223,
+            "expectedCells": 634,
+            "cellAccuracy": 0.35173501577287064
+          },
+          "candidate": {
+            "cases": 122,
+            "failures": 10,
+            "exactRows": 68,
+            "predictedRows": 291,
+            "expectedRows": 317,
+            "rowPrecision": 0.23367697594501718,
+            "rowRecall": 0.21451104100946372,
+            "exactCells": 229,
+            "expectedCells": 634,
+            "cellAccuracy": 0.361198738170347
+          }
+        },
+        "noise": {
+          "baseline": {
+            "cases": 122,
+            "failures": 31,
+            "exactRows": 16,
+            "predictedRows": 158,
+            "expectedRows": 317,
+            "rowPrecision": 0.10126582278481013,
+            "rowRecall": 0.050473186119873815,
+            "exactCells": 96,
+            "expectedCells": 634,
+            "cellAccuracy": 0.15141955835962145
+          },
+          "candidate": {
+            "cases": 122,
+            "failures": 31,
+            "exactRows": 22,
+            "predictedRows": 145,
+            "expectedRows": 317,
+            "rowPrecision": 0.15172413793103448,
+            "rowRecall": 0.0694006309148265,
+            "exactCells": 104,
+            "expectedCells": 634,
+            "cellAccuracy": 0.1640378548895899
+          }
+        },
+        "rotated90": {
+          "baseline": {
+            "cases": 122,
+            "failures": 12,
+            "exactRows": 63,
+            "predictedRows": 249,
+            "expectedRows": 317,
+            "rowPrecision": 0.25301204819277107,
+            "rowRecall": 0.19873817034700317,
+            "exactCells": 208,
+            "expectedCells": 634,
+            "cellAccuracy": 0.3280757097791798
+          },
+          "candidate": {
+            "cases": 122,
+            "failures": 12,
+            "exactRows": 69,
+            "predictedRows": 243,
+            "expectedRows": 317,
+            "rowPrecision": 0.2839506172839506,
+            "rowRecall": 0.21766561514195584,
+            "exactCells": 214,
+            "expectedCells": 634,
+            "cellAccuracy": 0.33753943217665616
+          }
+        },
+        "skew7": {
+          "baseline": {
+            "cases": 122,
+            "failures": 8,
+            "exactRows": 63,
+            "predictedRows": 302,
+            "expectedRows": 317,
+            "rowPrecision": 0.20860927152317882,
+            "rowRecall": 0.19873817034700317,
+            "exactCells": 215,
+            "expectedCells": 634,
+            "cellAccuracy": 0.3391167192429022
+          },
+          "candidate": {
+            "cases": 122,
+            "failures": 8,
+            "exactRows": 66,
+            "predictedRows": 298,
+            "expectedRows": 317,
+            "rowPrecision": 0.2214765100671141,
+            "rowRecall": 0.2082018927444795,
+            "exactCells": 218,
+            "expectedCells": 634,
+            "cellAccuracy": 0.3438485804416404
+          }
+        }
+      }
+    },
+    "heldOut": {
+      "independentReceipts": 32,
+      "variants": {
+        "all": {
+          "baseline": {
+            "cases": 128,
+            "failures": 18,
+            "exactRows": 76,
+            "predictedRows": 246,
+            "expectedRows": 364,
+            "rowPrecision": 0.3089430894308943,
+            "rowRecall": 0.2087912087912088,
+            "exactCells": 231,
+            "expectedCells": 728,
+            "cellAccuracy": 0.3173076923076923
+          },
+          "candidate": {
+            "cases": 128,
+            "failures": 18,
+            "exactRows": 76,
+            "predictedRows": 241,
+            "expectedRows": 364,
+            "rowPrecision": 0.3153526970954357,
+            "rowRecall": 0.2087912087912088,
+            "exactCells": 231,
+            "expectedCells": 728,
+            "cellAccuracy": 0.3173076923076923
+          }
+        },
+        "original": {
+          "baseline": {
+            "cases": 32,
+            "failures": 2,
+            "exactRows": 27,
+            "predictedRows": 78,
+            "expectedRows": 91,
+            "rowPrecision": 0.34615384615384615,
+            "rowRecall": 0.2967032967032967,
+            "exactCells": 69,
+            "expectedCells": 182,
+            "cellAccuracy": 0.3791208791208791
+          },
+          "candidate": {
+            "cases": 32,
+            "failures": 2,
+            "exactRows": 27,
+            "predictedRows": 76,
+            "expectedRows": 91,
+            "rowPrecision": 0.35526315789473684,
+            "rowRecall": 0.2967032967032967,
+            "exactCells": 69,
+            "expectedCells": 182,
+            "cellAccuracy": 0.3791208791208791
+          }
+        },
+        "noise": {
+          "baseline": {
+            "cases": 32,
+            "failures": 9,
+            "exactRows": 8,
+            "predictedRows": 34,
+            "expectedRows": 91,
+            "rowPrecision": 0.23529411764705882,
+            "rowRecall": 0.08791208791208792,
+            "exactCells": 31,
+            "expectedCells": 182,
+            "cellAccuracy": 0.17032967032967034
+          },
+          "candidate": {
+            "cases": 32,
+            "failures": 9,
+            "exactRows": 8,
+            "predictedRows": 33,
+            "expectedRows": 91,
+            "rowPrecision": 0.24242424242424243,
+            "rowRecall": 0.08791208791208792,
+            "exactCells": 31,
+            "expectedCells": 182,
+            "cellAccuracy": 0.17032967032967034
+          }
+        },
+        "rotated90": {
+          "baseline": {
+            "cases": 32,
+            "failures": 5,
+            "exactRows": 21,
+            "predictedRows": 62,
+            "expectedRows": 91,
+            "rowPrecision": 0.3387096774193548,
+            "rowRecall": 0.23076923076923078,
+            "exactCells": 61,
+            "expectedCells": 182,
+            "cellAccuracy": 0.33516483516483514
+          },
+          "candidate": {
+            "cases": 32,
+            "failures": 5,
+            "exactRows": 21,
+            "predictedRows": 61,
+            "expectedRows": 91,
+            "rowPrecision": 0.3442622950819672,
+            "rowRecall": 0.23076923076923078,
+            "exactCells": 61,
+            "expectedCells": 182,
+            "cellAccuracy": 0.33516483516483514
+          }
+        },
+        "skew7": {
+          "baseline": {
+            "cases": 32,
+            "failures": 2,
+            "exactRows": 20,
+            "predictedRows": 72,
+            "expectedRows": 91,
+            "rowPrecision": 0.2777777777777778,
+            "rowRecall": 0.21978021978021978,
+            "exactCells": 70,
+            "expectedCells": 182,
+            "cellAccuracy": 0.38461538461538464
+          },
+          "candidate": {
+            "cases": 32,
+            "failures": 2,
+            "exactRows": 20,
+            "predictedRows": 71,
+            "expectedRows": 91,
+            "rowPrecision": 0.28169014084507044,
+            "rowRecall": 0.21978021978021978,
+            "exactCells": 70,
+            "expectedCells": 182,
+            "cellAccuracy": 0.38461538461538464
+          }
+        }
+      }
+    }
+  }
+}

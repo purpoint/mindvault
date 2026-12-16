@@ -1,4 +1,4 @@
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -57,6 +57,8 @@ function Sidebar({ user, logout, navigate, docs }) {
                   { icon: '🏠', label: 'Dashboard', path: '/dashboard', active: true },
                   { icon: '💬', label: 'Chat', path: '/chat', badge: completed > 0 ? completed : null },
                   { icon: '📤', label: 'Upload', path: '/upload' },
+                  { icon: '📋', label: 'Review', path: '/library' },
+                  { icon: '📊', label: 'Evaluation', path: '/evaluation' },
                 ].map((item, i) => (
                   <button key={i} onClick={() => navigate(item.path)}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-all ${
@@ -136,7 +138,7 @@ function Sidebar({ user, logout, navigate, docs }) {
                   <p className="text-white text-xs font-medium truncate">{user?.name}</p>
                   <p className="text-zinc-600 text-xs truncate">{user?.email}</p>
                 </div>
-                <button onClick={() => { logout(); navigate('/login') }}
+                <button aria-label="Sign out" onClick={() => { logout(); navigate('/login') }}
                   className="text-zinc-600 hover:text-red-400 transition-colors text-xs px-2 py-1 rounded hover:bg-red-500/10">
                   Out
                 </button>
@@ -155,17 +157,19 @@ export default function Dashboard() {
   const navigate = useNavigate()
   const [docs, setDocs] = useState([])
 
-  useEffect(() => {
-    if (!loading && !user) navigate('/login')
-    if (user) fetchDocs()
-  }, [user, loading])
-
   const fetchDocs = async () => {
     try {
       const res = await api.get('/api/upload')
       setDocs(res.data.documents)
-    } catch {}
+    } catch { /* local storage or refresh may be unavailable */ }
   }
+
+
+  useEffect(() => {
+    if (!loading && !user) navigate('/login')
+    if (user) queueMicrotask(fetchDocs)
+  }, [user, loading, navigate])
+
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center">
@@ -295,7 +299,7 @@ export default function Dashboard() {
                     initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.3 + i * 0.06 }}
-                    onClick={() => navigate('/chat')}
+                    onClick={() => navigate('/library')}
                     className="glass-card p-4 flex items-center gap-4 hover:border-violet-500/25 transition-all cursor-pointer group"
                   >
                     <div className="w-10 h-10 rounded-xl bg-zinc-800 border border-zinc-700/50 flex items-center justify-center text-lg flex-shrink-0">

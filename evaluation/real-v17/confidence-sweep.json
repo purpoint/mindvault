@@ -1,0 +1,53 @@
+{
+  "phase": "development only; available PSM11 native traces; no fresh data",
+  "results": [
+    {
+      "confidence": 75,
+      "cases": 359,
+      "baselineRows": 263,
+      "candidateRows": 269,
+      "baselinePredictions": 814,
+      "candidatePredictions": 819,
+      "baselineCells": 755,
+      "candidateCells": 766,
+      "losses": [
+        "train:768:rotated90"
+      ]
+    },
+    {
+      "confidence": 80,
+      "cases": 359,
+      "baselineRows": 263,
+      "candidateRows": 268,
+      "baselinePredictions": 814,
+      "candidatePredictions": 817,
+      "baselineCells": 755,
+      "candidateCells": 763,
+      "losses": [
+        "train:768:rotated90"
+      ]
+    },
+    {
+      "confidence": 85,
+      "cases": 359,
+      "baselineRows": 263,
+      "candidateRows": 268,
+      "baselinePredictions": 814,
+      "candidatePredictions": 816,
+      "baselineCells": 755,
+      "candidateCells": 762,
+      "losses": []
+    },
+    {
+      "confidence": 90,
+      "cases": 359,
+      "baselineRows": 263,
+      "candidateRows": 266,
+      "baselinePredictions": 814,
+      "candidatePredictions": 814,
+      "baselineCells": 755,
+      "candidateCells": 758,
+      "losses": []
+    }
+  ]
+}

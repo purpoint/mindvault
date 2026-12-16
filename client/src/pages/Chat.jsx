@@ -1,11 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth-context'
 import { useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import api from '../services/api'
-
-const STORAGE_KEY = 'mindvault_chat_history'
 
 const suggestedQuestions = [
   { icon: '📋', text: 'Summarize this document' },
@@ -144,6 +142,7 @@ function ChatMessage({ message, onCopy }) {
 
 export default function Chat() {
   const { user, loading } = useAuth()
+  const STORAGE_KEY = `mindvault_chat_history:${user?._id || user?.id || 'guest'}`
   const navigate = useNavigate()
   const bottomRef = useRef(null)
   const inputRef = useRef(null)
@@ -162,21 +161,6 @@ export default function Chat() {
   const [docsLoading, setDocsLoading] = useState(true)
   const [pendingCount, setPendingCount] = useState(0)
 
-  useEffect(() => {
-    if (!loading && !user) navigate('/login')
-    if (user) fetchDocuments()
-  }, [user, loading])
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, thinking])
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
-    } catch {}
-  }, [messages])
-
   const fetchDocuments = async () => {
     try {
       const res = await api.get('/api/upload')
@@ -185,9 +169,26 @@ export default function Chat() {
       setPendingCount(
         all.filter(d => d.status === 'processing' || d.status === 'uploaded').length
       )
-    } catch {}
+    } catch { /* local storage or refresh may be unavailable */ }
     finally { setDocsLoading(false) }
   }
+
+
+  useEffect(() => {
+    if (!loading && !user) navigate('/login')
+    if (user) queueMicrotask(fetchDocuments)
+  }, [user, loading, navigate])
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, thinking])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
+    } catch { /* local storage or refresh may be unavailable */ }
+  }, [messages, STORAGE_KEY])
+
 
   // Keep the sidebar in sync while documents are still being processed
   useEffect(() => {
@@ -479,6 +480,7 @@ export default function Chat() {
                 style={{ minHeight: '24px' }}
               />
               <button
+                aria-label="Send question"
                 onClick={() => sendMessage()}
                 disabled={!input.trim() || thinking}
                 className="bg-violet-600 hover:bg-violet-500 disabled:opacity-30 disabled:cursor-not-allowed text-white p-2 rounded-xl transition-all flex-shrink-0"

@@ -3,7 +3,7 @@ const { querySimilar } = require('../services/pinecone.service')
 const { buildRAGPrompt } = require('./promptBuilder')
 const Groq = require('groq-sdk')
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
+let groq
 
 // Groq retires models on a rolling schedule (llama3-8b-8192 and then
 // llama-3.1-8b-instant were both shut down under us). Rather than pin a single
@@ -25,6 +25,8 @@ function isModelMissing(err) {
 }
 
 async function completeWithFallback(prompt) {
+  if (!process.env.GROQ_API_KEY) throw new Error('Groq is not configured')
+  if (!groq) groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
   const ordered = activeModel
     ? [activeModel, ...MODEL_CANDIDATES.filter(m => m !== activeModel)]
     : MODEL_CANDIDATES
@@ -55,16 +57,17 @@ async function completeWithFallback(prompt) {
   throw lastError
 }
 
-async function runRAG(userQuestion, userId, documentId = null) {
+async function runRAG(userQuestion, userId, documentId = null, adapters = {}) {
   try {
+    if (!process.env.PINECONE_API_KEY || !process.env.PINECONE_INDEX || !process.env.GROQ_API_KEY) return {answer:'Document chat is unavailable because search and generation are not configured. You can still inspect and review extracted text.',sources:[],availability:'unavailable'}
     // Step 1: Convert question to embedding
-    console.log(`🔍 Embedding question: "${userQuestion}"`)
-    const queryEmbedding = await generateEmbedding(userQuestion)
+    const queryEmbedding = await (adapters.generateEmbedding || generateEmbedding)(userQuestion)
 
     // Step 2: Search Pinecone for similar chunks
     console.log('🔎 Searching Pinecone for relevant chunks...')
     const filter = documentId ? { userId, documentId } : { userId }
-const matches = await querySimilar(queryEmbedding, 5, filter)
+    const matches = ((await (adapters.querySimilar || querySimilar)(queryEmbedding, 5, filter)) || []).filter(m =>
+      m.metadata?.userId === userId && (!documentId || m.metadata?.documentId === documentId))
     
     if (!matches || matches.length === 0) {
       return {
@@ -105,14 +108,14 @@ const matches = await querySimilar(queryEmbedding, 5, filter)
       .map((m, i) => `[Source ${i + 1} - ${m.metadata.filename}]\n${m.metadata.text}`)
       .join('\n\n---\n\n')
 
-    const sources = [...new Set(relevant.map(m => m.metadata.filename))]
+    const sources = [...new Set(relevant.map(m => `${m.metadata.filename}${m.metadata.page ? ` · page ${m.metadata.page}` : ''}`))]
 
     // Step 4: Build RAG prompt
     const prompt = buildRAGPrompt(userQuestion, contextChunks)
 
     // Step 5: Call Groq LLM
     console.log('🤖 Generating answer with Groq...')
-    const answer = await completeWithFallback(prompt)
+    const answer = await (adapters.complete || completeWithFallback)(prompt)
 
     console.log('✅ Answer generated successfully')
 

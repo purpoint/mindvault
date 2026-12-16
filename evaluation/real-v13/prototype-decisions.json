@@ -1,0 +1,9 @@
+{
+  "phase": "development only; before fresh held-out decoding",
+  "rejected": {
+    "method": "Two agreeing crop rereads could replace an alphabetic token with a different word",
+    "regression": "Development train9 skew7: correct THAI replaced with THAT; one exact row and cell lost",
+    "decision": "Reject unrestricted substitutions"
+  },
+  "final": "Only insert missing letters; both crop preprocessing variants agree at confidence >=85 and all original letters remain in order. No language dictionary or annotation is used at inference."
+}

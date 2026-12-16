@@ -1,0 +1,4968 @@
+{
+  "partition": "heldOut",
+  "mode": "improved",
+  "sharedOcr": true,
+  "model": "Tesseract.js 7.0.0, eng",
+  "sharp": {
+    "aom": "3.15.3",
+    "archive": "3.8.11",
+    "cairo": "1.18.6",
+    "cgif": "0.5.4",
+    "exif": "0.6.26",
+    "expat": "2.11.0",
+    "ffi": "3.8.2",
+    "fontconfig": "2.18.4",
+    "freetype": "2.15.0",
+    "fribidi": "1.0.18",
+    "glib": "2.91.0",
+    "harfbuzz": "15.2.0",
+    "heif": "1.23.7",
+    "highway": "1.4.0",
+    "imagequant": "2.4.1",
+    "lcms": "2.20",
+    "mozjpeg": "0826579",
+    "pango": "1.58.2",
+    "pixman": "0.46.4",
+    "png": "1.6.59",
+    "proxy-libintl": "0.5",
+    "rsvg": "2.63.4",
+    "tiff": "4.7.2",
+    "uhdr": "2.0.2",
+    "vips": "8.18.8",
+    "webp": "1.6.0",
+    "xml2": "2.15.4",
+    "zlib-ng": "2.3.3",
+    "sharp": "0.35.6"
+  },
+  "runtime": {
+    "node": "v25.2.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 10
+  },
+  "results": [
+    {
+      "id": 200,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "f564812a2a7c35d9006921dd22f796393467ff3454e3f7f8c21a67df9fdddd73",
+      "ocr": {
+        "characters": 111,
+        "words": 23,
+        "charErrors": 37,
+        "wordErrors": 11,
+        "cer": 0.3333333333333333,
+        "wer": 0.4782608695652174
+      },
+      "ocrSha256": "620dd759110ec7824c9bbe9ffb902851a6d0b2c5c060abdf3b67f0dd575a1c45",
+      "rotationDegrees": 0,
+      "confidence": 56,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 2577.808917,
+      "tableLatencyMs": 1.4937079999999696,
+      "latencyMs": 2579.302625
+    },
+    {
+      "id": 200,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "69e24ec32c5feeeb2320cbec0d4435b03045bd19aff1ac6ec6548fe28a686417",
+      "ocr": {
+        "characters": 111,
+        "words": 23,
+        "charErrors": 61,
+        "wordErrors": 19,
+        "cer": 0.5495495495495496,
+        "wer": 0.8260869565217391
+      },
+      "ocrSha256": "3f2e644367ec3912f4c3904888059020c328d2bac6932d0197f4ef6c54ddb857",
+      "rotationDegrees": 0,
+      "confidence": 35,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 2,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "aT rT IH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 16000,
+          "evidence": {
+            "page": 1,
+            "text": "aT rT IH 16.000",
+            "bbox": {
+              "x0": 139,
+              "y0": 993,
+              "x1": 641,
+              "y1": 1076
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "FASO KLAH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 1,
+          "evidence": {
+            "page": 1,
+            "text": "FASO KLAH 1",
+            "bbox": {
+              "x0": 136,
+              "y0": 1077,
+              "x1": 510,
+              "y1": 1127
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 11490.311208,
+      "tableLatencyMs": 0.9094999999997526,
+      "latencyMs": 11491.220707999999
+    },
+    {
+      "id": 200,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "d3b2dcd7b0520d1b210d63adf668941ef32ad7ab873e36d1d02f959b3896e46f",
+      "ocr": {
+        "characters": 111,
+        "words": 23,
+        "charErrors": 40,
+        "wordErrors": 13,
+        "cer": 0.36036036036036034,
+        "wer": 0.5652173913043478
+      },
+      "ocrSha256": "ff8f2a5d2f5ad29c454fe73cd1a798d469ff62012df899986e01e4df22746f50",
+      "rotationDegrees": 270,
+      "confidence": 55,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 2471.037625000001,
+      "tableLatencyMs": 0.18799999999828287,
+      "latencyMs": 2471.225624999999
+    },
+    {
+      "id": 200,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "9433af8d069a945278d071ae42e9e029e23796b2f57a467e111347de08845439",
+      "ocr": {
+        "characters": 111,
+        "words": 23,
+        "charErrors": 36,
+        "wordErrors": 18,
+        "cer": 0.32432432432432434,
+        "wer": 0.782608695652174
+      },
+      "ocrSha256": "eb49331f49dc8b0fc74ece2f9f12fc70cf590409a9751a684aadf269714fb864",
+      "rotationDegrees": -7,
+      "confidence": 41,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "RASO KLOH",
+          "quantity": null,
+          "unitPrice": 143836,
+          "lineTotal": 43634,
+          "evidence": {
+            "page": 1,
+            "text": "RASO KLOH 143.836 43,634 pe",
+            "bbox": {
+              "x0": 389,
+              "y0": 1409,
+              "x1": 1347,
+              "y1": 1471
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3158.412625000001,
+      "tableLatencyMs": 0.25458399999843095,
+      "latencyMs": 3158.6672089999993
+    },
+    {
+      "id": 201,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "a96f18134f9e6d6454e5f1049daaa7447a8491d2937bce1adf9230974a4c923e",
+      "ocr": {
+        "characters": 111,
+        "words": 22,
+        "charErrors": 28,
+        "wordErrors": 11,
+        "cer": 0.25225225225225223,
+        "wer": 0.5
+      },
+      "ocrSha256": "819af10cb08599ab19c3436d31ee33c8e8172ceb9c0db2092c23d6e6383ddbd6",
+      "rotationDegrees": 0,
+      "confidence": 66,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 10436.670959,
+      "tableLatencyMs": 0.10812500000247383,
+      "latencyMs": 10436.779084000002
+    },
+    {
+      "id": 201,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "3fdd8c04e7ced3aa8e36179444a645094273cef7eac4561f9e99939419057e79",
+      "ocr": {
+        "characters": 111,
+        "words": 22,
+        "charErrors": 62,
+        "wordErrors": 19,
+        "cer": 0.5585585585585585,
+        "wer": 0.8636363636363636
+      },
+      "ocrSha256": "463858d6d11642e21970241605d502dcd61f6d4ce103b425ed171dafe2ac4cc7",
+      "rotationDegrees": 0,
+      "confidence": 51,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "CHA Ae",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 27000,
+          "evidence": {
+            "page": 1,
+            "text": "CHA Ae 27,000",
+            "bbox": {
+              "x0": 200,
+              "y0": 1094,
+              "x1": 858,
+              "y1": 1124
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 18451.312540999996,
+      "tableLatencyMs": 0.7740000000048894,
+      "latencyMs": 18452.086541
+    },
+    {
+      "id": 201,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "4e44e85482623d2b23afef02af9b82c827a265f0ff110cf6e38108d514275a8c",
+      "ocr": {
+        "characters": 111,
+        "words": 22,
+        "charErrors": 28,
+        "wordErrors": 11,
+        "cer": 0.25225225225225223,
+        "wer": 0.5
+      },
+      "ocrSha256": "4bf38560b6b5aab1064be0a7ff861fcb1ff68c6cd92e75c964c483332477f9ca",
+      "rotationDegrees": 270,
+      "confidence": 71,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 2,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.5
+      },
+      "predicted": [
+        {
+          "description": "ARAMEL ALMOND",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 23000,
+          "evidence": {
+            "page": 1,
+            "text": "ARAMEL ALMOND\ni x 23,000",
+            "bbox": {
+              "x0": 229,
+              "y0": 696,
+              "x1": 487,
+              "y1": 758
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "CARAMEL DIP*",
+          "quantity": 0,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "~ *CARAMEL DIP*\n1 x0 0",
+            "bbox": {
+              "x0": 190,
+              "y0": 773,
+              "x1": 841,
+              "y1": 841
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 8828.093,
+      "tableLatencyMs": 0.281542000004265,
+      "latencyMs": 8828.374542000005
+    },
+    {
+      "id": 201,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "a765ae9b4b0793df932ef4718f9bd9c74e472808f3cf17a9526415026dc51ec5",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 111,
+        "words": 22,
+        "charErrors": 111,
+        "wordErrors": 22,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 7149.802625000004,
+      "tableLatencyMs": 0.0009169999975711107,
+      "latencyMs": 7149.8035420000015
+    },
+    {
+      "id": 202,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "ccbd30605446e88e599cfdfb3396ee77ed9f58c60e51bcbdc40c0ba78ad5cf21",
+      "ocr": {
+        "characters": 116,
+        "words": 21,
+        "charErrors": 114,
+        "wordErrors": 27,
+        "cer": 0.9827586206896551,
+        "wer": 1.2857142857142858
+      },
+      "ocrSha256": "38f2314f09bebfb8e60eb7a532c30e3982eb5536fb5cfaeb486df0ea4320ecf3",
+      "rotationDegrees": 0,
+      "confidence": 41,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "SE CHICKER KATSU CURRY UDON li",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 36364,
+          "evidence": {
+            "page": 1,
+            "text": "SE CHICKER KATSU CURRY UDON li 36,364",
+            "bbox": {
+              "x0": 0,
+              "y0": 806,
+              "x1": 1337,
+              "y1": 868
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 1451.563166,
+      "tableLatencyMs": 0.19441599999845494,
+      "latencyMs": 1451.7575819999984
+    },
+    {
+      "id": 202,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "b46b0bb8a848a58530243badc108c4a1d47049fedb1052937a45a039c199781d",
+      "ocr": {
+        "characters": 116,
+        "words": 21,
+        "charErrors": 101,
+        "wordErrors": 25,
+        "cer": 0.8706896551724138,
+        "wer": 1.1904761904761905
+      },
+      "ocrSha256": "d931a392937da78930bb88e29772d25d1643ef036b3cb53e30aefa0f68c50caa",
+      "rotationDegrees": 0,
+      "confidence": 35,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "HICKEN KA SURRY UEON",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 36,
+          "evidence": {
+            "page": 1,
+            "text": "HICKEN KA SURRY UEON 36, at",
+            "bbox": {
+              "x0": 193,
+              "y0": 598,
+              "x1": 1006,
+              "y1": 642
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2723.2083749999874,
+      "tableLatencyMs": 0.1783329999889247,
+      "latencyMs": 2723.3867079999764
+    },
+    {
+      "id": 202,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "853f848de1970dbd09fac49d65f5eefa148ef4a6bdd2775dd3188a3eda0f8d35",
+      "ocr": {
+        "characters": 116,
+        "words": 21,
+        "charErrors": 123,
+        "wordErrors": 34,
+        "cer": 1.0603448275862069,
+        "wer": 1.619047619047619
+      },
+      "ocrSha256": "fc976ddad37cbd493b4b2053c3024e28776a5816259846ce2c2b506b283a102d",
+      "rotationDegrees": 270,
+      "confidence": 32,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 1598.8247499999998,
+      "tableLatencyMs": 0.11708400001225527,
+      "latencyMs": 1598.941834000012
+    },
+    {
+      "id": 202,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "a9cdcd2e8a8a16ec6090175e493bbd8d1b550e148f9a463d3a3d004cad40a68e",
+      "ocr": {
+        "characters": 116,
+        "words": 21,
+        "charErrors": 103,
+        "wordErrors": 22,
+        "cer": 0.8879310344827587,
+        "wer": 1.0476190476190477
+      },
+      "ocrSha256": "da2102fdc1436a3d531b4867dd6222d0f1a9a85cd3d78a190340aff69eedb4eb",
+      "rotationDegrees": -7,
+      "confidence": 38,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 1486.2882090000057,
+      "tableLatencyMs": 0.09491600000183098,
+      "latencyMs": 1486.3831250000076
+    },
+    {
+      "id": 203,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "293af8d2b771fe624c653125368ea5e57aae0ef4390986390c901fdbd9acf821",
+      "ocr": {
+        "characters": 430,
+        "words": 86,
+        "charErrors": 199,
+        "wordErrors": 77,
+        "cer": 0.4627906976744186,
+        "wer": 0.8953488372093024
+      },
+      "ocrSha256": "8ead6d5ebe5b02c5c067d0b68cbb02e0c67ddd6e617139ede5345d74288ad9af",
+      "rotationDegrees": -7,
+      "confidence": 48,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 13,
+        "predictedRows": 12,
+        "exactRows": 0,
+        "exactCells": 7,
+        "expectedCells": 26,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.2692307692307692
+      },
+      "predicted": [
+        {
+          "description": "YAH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "YAH 20,000",
+            "bbox": {
+              "x0": 67,
+              "y0": 540,
+              "x1": 509,
+              "y1": 626
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ONAT AYAH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "ONAT AYAH 20,000",
+            "bbox": {
+              "x0": 77,
+              "y0": 609,
+              "x1": 518,
+              "y1": 694
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "orl SISIR",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 11,
+          "evidence": {
+            "page": 1,
+            "text": "orl SISIR 11 a",
+            "bbox": {
+              "x0": 86,
+              "y0": 678,
+              "x1": 526,
+              "y1": 762
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ANANA gpLIT 2%",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 635,
+          "evidence": {
+            "page": 1,
+            "text": "ANANA gpLIT 2% 635",
+            "bbox": {
+              "x0": 96,
+              "y0": 747,
+              "x1": 538,
+              "y1": 832
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ONATCOKLAT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 40000,
+          "evidence": {
+            "page": 1,
+            "text": "ONATCOKLAT 40,000",
+            "bbox": {
+              "x0": 103,
+              "y0": 816,
+              "x1": 548,
+              "y1": 899
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "GER ROLL P16",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 8636,
+          "evidence": {
+            "page": 1,
+            "text": "GER ROLL P16 8,636",
+            "bbox": {
+              "x0": 111,
+              "y0": 885,
+              "x1": 559,
+              "y1": 969
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ARMER AKE pI",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 5818,
+          "evidence": {
+            "page": 1,
+            "text": "ARMER AKE pI 5,818",
+            "bbox": {
+              "x0": 123,
+              "y0": 953,
+              "x1": 570,
+              "y1": 1040
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "JLU HAYAT PING",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 5909,
+          "evidence": {
+            "page": 1,
+            "text": "JLU HAYAT PING 5.909",
+            "bbox": {
+              "x0": 127,
+              "y0": 1019,
+              "x1": 583,
+              "y1": 1110
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "AON CAKE PTC Co",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 6818,
+          "evidence": {
+            "page": 1,
+            "text": "AON CAKE PTC Co 6,818",
+            "bbox": {
+              "x0": 140,
+              "y0": 1092,
+              "x1": 592,
+              "y1": 1182
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ANORRIN CAKE oa",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 16364,
+          "evidence": {
+            "page": 1,
+            "text": "ANORRIN CAKE oa 16,364",
+            "bbox": {
+              "x0": 142,
+              "y0": 1163,
+              "x1": 602,
+              "y1": 1262
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "J 8 js cH rl",
+          "quantity": 16,
+          "unitPrice": null,
+          "lineTotal": 2,
+          "evidence": {
+            "page": 1,
+            "text": "* 16 J 8 js cH rl 2",
+            "bbox": {
+              "x0": 152,
+              "y0": 1203,
+              "x1": 631,
+              "y1": 1289
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "AKE PITA",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 318,
+          "evidence": {
+            "page": 1,
+            "text": "AKE PITA 318",
+            "bbox": {
+              "x0": 164,
+              "y0": 1315,
+              "x1": 626,
+              "y1": 1398
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [
+        {
+          "description": "IB TOTAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 61,
+          "evidence": {
+            "page": 1,
+            "text": "IB TOTAL 61",
+            "bbox": {
+              "x0": 181,
+              "y0": 1422,
+              "x1": 638,
+              "y1": 1504
+            },
+            "coordinateSpace": "normalized-image"
+          },
+          "reason": "Financial summary or payment row"
+        }
+      ],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text",
+        "Page 1: excluded financial row from items: IB TOTAL; Financial summary or payment row; source evidence retained"
+      ],
+      "ocrLatencyMs": 4583.365542,
+      "tableLatencyMs": 1.3838339999929303,
+      "latencyMs": 4584.7493759999925
+    },
+    {
+      "id": 203,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "683139c7aaccd3c8bd090e46b45a40fc3f9e74528ea26958b2b0dd6223e2849e",
+      "ocr": {
+        "characters": 430,
+        "words": 86,
+        "charErrors": 125,
+        "wordErrors": 58,
+        "cer": 0.29069767441860467,
+        "wer": 0.6744186046511628
+      },
+      "ocrSha256": "9f62c0753f3b04a0db012ce21cfa85b3ef2bbc94ffbaf9781d1bfe4687c42b0c",
+      "rotationDegrees": 0,
+      "confidence": 49,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 13,
+        "predictedRows": 16,
+        "exactRows": 0,
+        "exactCells": 10,
+        "expectedCells": 26,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.38461538461538464
+      },
+      "predicted": [
+        {
+          "description": "NAT AYAM",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "NAT AYAM 20,000",
+            "bbox": {
+              "x0": 0,
+              "y0": 607,
+              "x1": 439,
+              "y1": 638
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "HANA. SPLIT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 28635,
+          "evidence": {
+            "page": 1,
+            "text": "HANA. SPLIT 28,635 |",
+            "bbox": {
+              "x0": 0,
+              "y0": 746,
+              "x1": 489,
+              "y1": 776
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "JNATCOKLAT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 40000,
+          "evidence": {
+            "page": 1,
+            "text": "JNATCOKLAT 40,000",
+            "bbox": {
+              "x0": 0,
+              "y0": 816,
+              "x1": 442,
+              "y1": 845
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "GER ROLL PTE",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 8636,
+          "evidence": {
+            "page": 1,
+            "text": "GER ROLL PTE 8,636",
+            "bbox": {
+              "x0": 0,
+              "y0": 885,
+              "x1": 444,
+              "y1": 914
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "RHER CAKE PTC",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 5818,
+          "evidence": {
+            "page": 1,
+            "text": "RHER CAKE PTC 5,818",
+            "bbox": {
+              "x0": 0,
+              "y0": 952,
+              "x1": 446,
+              "y1": 988
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "LU HAWAL PTNG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 5909,
+          "evidence": {
+            "page": 1,
+            "text": "LU HAWAL PTNG 5,909",
+            "bbox": {
+              "x0": 0,
+              "y0": 1024,
+              "x1": 449,
+              "y1": 1055
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "NANA CAKE PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 6818,
+          "evidence": {
+            "page": 1,
+            "text": "NANA CAKE PTG 6,818",
+            "bbox": {
+              "x0": 0,
+              "y0": 1095,
+              "x1": 451,
+              "y1": 1127
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "HOARTN CAKE PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 16364,
+          "evidence": {
+            "page": 1,
+            "text": "HOARTN CAKE PTG 16,364",
+            "bbox": {
+              "x0": 0,
+              "y0": 1168,
+              "x1": 453,
+              "y1": 1200
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "PIS SURABAYA PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 33636,
+          "evidence": {
+            "page": 1,
+            "text": "PIS SURABAYA PTG 33,636",
+            "bbox": {
+              "x0": 0,
+              "y0": 1240,
+              "x1": 455,
+              "y1": 1272
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "KE PITA",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 11818,
+          "evidence": {
+            "page": 1,
+            "text": "KE PITA 11,818",
+            "bbox": {
+              "x0": 0,
+              "y0": 1313,
+              "x1": 457,
+              "y1": 1346
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ASTIK TENTENG KECIL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "ASTIK TENTENG KECIL 0",
+            "bbox": {
+              "x0": 0,
+              "y0": 1391,
+              "x1": 459,
+              "y1": 1420
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "BTOTAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 216361,
+          "evidence": {
+            "page": 1,
+            "text": "BTOTAL ©. 216.361",
+            "bbox": {
+              "x0": 0,
+              "y0": 1429,
+              "x1": 458,
+              "y1": 1462
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "10UNT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 21836,
+          "evidence": {
+            "page": 1,
+            "text": "10UNT : 21,836",
+            "bbox": {
+              "x0": 0,
+              "y0": 1502,
+              "x1": 482,
+              "y1": 1535
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "OTAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 237997,
+          "evidence": {
+            "page": 1,
+            "text": "OTAL 237,997",
+            "bbox": {
+              "x0": 0,
+              "y0": 1619,
+              "x1": 465,
+              "y1": 1649
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ASH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 300000,
+          "evidence": {
+            "page": 1,
+            "text": "ASH 300,000",
+            "bbox": {
+              "x0": 0,
+              "y0": 1656,
+              "x1": 466,
+              "y1": 1688
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "HANGE 5",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 62003,
+          "evidence": {
+            "page": 1,
+            "text": "HANGE 5 62,003",
+            "bbox": {
+              "x0": 0,
+              "y0": 1693,
+              "x1": 466,
+              "y1": 1732
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3803.147084000011,
+      "tableLatencyMs": 1.2422089999890886,
+      "latencyMs": 3804.389293
+    },
+    {
+      "id": 203,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "a0aa603c3baea9b6944f8eb3254202192438beb265ce184f6dd4c547754608d2",
+      "ocr": {
+        "characters": 430,
+        "words": 86,
+        "charErrors": 76,
+        "wordErrors": 51,
+        "cer": 0.17674418604651163,
+        "wer": 0.5930232558139535
+      },
+      "ocrSha256": "0b46eae661da59d0fb999e9e9f4e303f9f60ef385e44e5bef09363b4de42e7c2",
+      "rotationDegrees": 270,
+      "confidence": 71,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 13,
+        "predictedRows": 18,
+        "exactRows": 0,
+        "exactCells": 12,
+        "expectedCells": 26,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.46153846153846156
+      },
+      "predicted": [
+        {
+          "description": "YAM",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "YAM 20,000 ©",
+            "bbox": {
+              "x0": 1,
+              "y0": 428,
+              "x1": 394,
+              "y1": 454
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ONAT AYAH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "ONAT AYAH 20,000",
+            "bbox": {
+              "x0": 2,
+              "y0": 485,
+              "x1": 356,
+              "y1": 509
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "SISIR",
+          "quantity": 11,
+          "unitPrice": null,
+          "lineTotal": 17721,
+          "evidence": {
+            "page": 1,
+            "text": "011 SISIR 17,721",
+            "bbox": {
+              "x0": 2,
+              "y0": 541,
+              "x1": 357,
+              "y1": 565
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ANANA SPLIT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 28635,
+          "evidence": {
+            "page": 1,
+            "text": "ANANA SPLIT 28.635",
+            "bbox": {
+              "x0": 2,
+              "y0": 596,
+              "x1": 359,
+              "y1": 619
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ONATCOKLAT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 40000,
+          "evidence": {
+            "page": 1,
+            "text": "ONATCOKLAT 40,000",
+            "bbox": {
+              "x0": 2,
+              "y0": 652,
+              "x1": 360,
+              "y1": 675
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "IGER ROLL PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 8636,
+          "evidence": {
+            "page": 1,
+            "text": "IGER ROLL PTG 8,636",
+            "bbox": {
+              "x0": 3,
+              "y0": 707,
+              "x1": 361,
+              "y1": 730
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ARHER CAKE PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 6818,
+          "evidence": {
+            "page": 1,
+            "text": "ARHER CAKE PTG 6,818",
+            "bbox": {
+              "x0": 0,
+              "y0": 763,
+              "x1": 363,
+              "y1": 787
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "JLU HAWAT PTNG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 5909,
+          "evidence": {
+            "page": 1,
+            "text": "JLU HAWAT PTNG 5,909",
+            "bbox": {
+              "x0": 0,
+              "y0": 818,
+              "x1": 366,
+              "y1": 844
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ANANA CAKE PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 6818,
+          "evidence": {
+            "page": 1,
+            "text": "ANANA CAKE PTG 6,818",
+            "bbox": {
+              "x0": 0,
+              "y0": 875,
+              "x1": 367,
+              "y1": 901
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ANUARIN CAKE PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 16364,
+          "evidence": {
+            "page": 1,
+            "text": "ANUARIN CAKE PTG 16,364",
+            "bbox": {
+              "x0": 0,
+              "y0": 933,
+              "x1": 368,
+              "y1": 959
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "APTS SURABAYA PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 33636,
+          "evidence": {
+            "page": 1,
+            "text": "APTS SURABAYA PTG 33,636",
+            "bbox": {
+              "x0": 0,
+              "y0": 991,
+              "x1": 370,
+              "y1": 1017
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "AKE PITA",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 11818,
+          "evidence": {
+            "page": 1,
+            "text": "AKE PITA 11,818",
+            "bbox": {
+              "x0": 0,
+              "y0": 1051,
+              "x1": 372,
+              "y1": 1076
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "LASTIK TENTENG KECIL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "LASTIK TENTENG KECIL 0",
+            "bbox": {
+              "x0": 2,
+              "y0": 1111,
+              "x1": 374,
+              "y1": 1135
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "UBTOTAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 216361,
+          "evidence": {
+            "page": 1,
+            "text": "UBTOTAL 216,361",
+            "bbox": {
+              "x0": 1,
+              "y0": 1142,
+              "x1": 372,
+              "y1": 1166
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "MOUNT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 21636,
+          "evidence": {
+            "page": 1,
+            "text": "MOUNT 21,636",
+            "bbox": {
+              "x0": 2,
+              "y0": 1203,
+              "x1": 376,
+              "y1": 1226
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "OTAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 237997,
+          "evidence": {
+            "page": 1,
+            "text": "[OTAL 237,997",
+            "bbox": {
+              "x0": 0,
+              "y0": 1294,
+              "x1": 378,
+              "y1": 1318
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ASH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 300000,
+          "evidence": {
+            "page": 1,
+            "text": "ASH 300,000",
+            "bbox": {
+              "x0": 0,
+              "y0": 1324,
+              "x1": 379,
+              "y1": 1348
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "HANGE",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 62003,
+          "evidence": {
+            "page": 1,
+            "text": "\"HANGE 62,003",
+            "bbox": {
+              "x0": 1,
+              "y0": 1354,
+              "x1": 379,
+              "y1": 1378
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2432.433833000003,
+      "tableLatencyMs": 1.251749999995809,
+      "latencyMs": 2433.6855829999986
+    },
+    {
+      "id": 203,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "6bafea4f3eb49623b3e0bd312979eb20ed5f64383fd2b08c35e4602f7d1cc328",
+      "ocr": {
+        "characters": 430,
+        "words": 86,
+        "charErrors": 73,
+        "wordErrors": 36,
+        "cer": 0.1697674418604651,
+        "wer": 0.4186046511627907
+      },
+      "ocrSha256": "61d82069f35b81892ecf7f87e9c92e4f2d40b97317d8737d6aff0765fb8c1885",
+      "rotationDegrees": -7,
+      "confidence": 53,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 13,
+        "predictedRows": 12,
+        "exactRows": 5,
+        "exactCells": 14,
+        "expectedCells": 26,
+        "rowPrecision": 0.4166666666666667,
+        "rowRecall": 0.38461538461538464,
+        "cellAccuracy": 0.5384615384615384
+      },
+      "predicted": [
+        {
+          "description": "IW AYAH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 20,
+          "evidence": {
+            "page": 1,
+            "text": "“IW AYAH 20, STU eR",
+            "bbox": {
+              "x0": 369,
+              "y0": 637,
+              "x1": 1376,
+              "y1": 687
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "DONAT AYAH",
+          "quantity": 5,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "5 DONAT AYAH 20,000 [RRR Ra",
+            "bbox": {
+              "x0": 288,
+              "y0": 709,
+              "x1": 1425,
+              "y1": 746
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "C0 BANANA SPLIT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 28635,
+          "evidence": {
+            "page": 1,
+            "text": "C0 BANANA SPLIT 28,635 [SEEN eS",
+            "bbox": {
+              "x0": 503,
+              "y0": 834,
+              "x1": 1446,
+              "y1": 886
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "BE DONATCOKLAT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 10000,
+          "evidence": {
+            "page": 1,
+            "text": "BE DONATCOKLAT 10,000 BEE Ea ed Ras",
+            "bbox": {
+              "x0": 397,
+              "y0": 870,
+              "x1": 1432,
+              "y1": 945
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "i» TIGER ROLL PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 863,
+          "evidence": {
+            "page": 1,
+            "text": "i» TIGER ROLL PTG 863% SONNE SE",
+            "bbox": {
+              "x0": 412,
+              "y0": 964,
+              "x1": 1385,
+              "y1": 1012
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "av HARHER CAKE PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 6818,
+          "evidence": {
+            "page": 1,
+            "text": "av HARHER CAKE PTG 6,818 Fo",
+            "bbox": {
+              "x0": 274,
+              "y0": 1039,
+              "x1": 1144,
+              "y1": 1089
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "BOLU HAWAL PTNG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 5909,
+          "evidence": {
+            "page": 1,
+            "text": "%: BOLU HAWAL PTNG 5,909 SE",
+            "bbox": {
+              "x0": 241,
+              "y0": 1099,
+              "x1": 1220,
+              "y1": 1137
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "BANANA CAKE PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 6818,
+          "evidence": {
+            "page": 1,
+            "text": "BANANA CAKE PTG 6,818 FN",
+            "bbox": {
+              "x0": 577,
+              "y0": 1168,
+              "x1": 1155,
+              "y1": 1201
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "MANDARIN CAKE PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 16364,
+          "evidence": {
+            "page": 1,
+            "text": "MANDARIN CAKE PTG 16,364",
+            "bbox": {
+              "x0": 539,
+              "y0": 1237,
+              "x1": 1022,
+              "y1": 1269
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "LAPIS SURABAYA PTG",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 33636,
+          "evidence": {
+            "page": 1,
+            "text": "LAPIS SURABAYA PTG 33,636",
+            "bbox": {
+              "x0": 537,
+              "y0": 1305,
+              "x1": 1024,
+              "y1": 1336
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "CAKE PITA",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 11818,
+          "evidence": {
+            "page": 1,
+            "text": "CAKE PITA 11,818",
+            "bbox": {
+              "x0": 536,
+              "y0": 1373,
+              "x1": 1027,
+              "y1": 1413
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "PLASTIK TENTENG KECIL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "~ PLASTIK TENTENG KECIL 0",
+            "bbox": {
+              "x0": 544,
+              "y0": 1444,
+              "x1": 1029,
+              "y1": 1475
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 7597.852832999997,
+      "tableLatencyMs": 2.432667000000947,
+      "latencyMs": 7600.285499999998
+    },
+    {
+      "id": 204,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "22da03efbf10c7132ef82b095ad289aee05cba2b02a633215478b7573662b15c",
+      "ocr": {
+        "characters": 90,
+        "words": 17,
+        "charErrors": 29,
+        "wordErrors": 5,
+        "cer": 0.32222222222222224,
+        "wer": 0.29411764705882354
+      },
+      "ocrSha256": "4f4baea6fd7cd97ed5a915f86a916ccbc40e3d75267471872c7bfd1da3a3f99c",
+      "rotationDegrees": 0,
+      "confidence": 75,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 1,
+        "exactCells": 2,
+        "expectedCells": 2,
+        "rowPrecision": 1,
+        "rowRecall": 1,
+        "cellAccuracy": 1
+      },
+      "predicted": [
+        {
+          "description": "CINNAMON SUGAR",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 17000,
+          "evidence": {
+            "page": 1,
+            "text": "CINNAMON SUGAR\n| 1 17,000",
+            "bbox": {
+              "x0": 0,
+              "y0": 673,
+              "x1": 492,
+              "y1": 784
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3925.6827909999993,
+      "tableLatencyMs": 0.1738750000076834,
+      "latencyMs": 3925.856666000007
+    },
+    {
+      "id": 204,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "f2b46dc8b02e51e682666f25ab3a6c7979ca2e52eec657fb41e57129f7d62dfb",
+      "ocr": {
+        "characters": 90,
+        "words": 17,
+        "charErrors": 45,
+        "wordErrors": 22,
+        "cer": 0.5,
+        "wer": 1.2941176470588236
+      },
+      "ocrSha256": "90b0c790bc16ee04ee889e78003abaedf0ffe1cdafeb3dfd86b66ae7d1309d4e",
+      "rotationDegrees": 0,
+      "confidence": 32,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 2,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.5
+      },
+      "predicted": [
+        {
+          "description": "i q AR000",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 17000,
+          "evidence": {
+            "page": 1,
+            "text": "i q AR000\n. “17.000",
+            "bbox": {
+              "x0": 0,
+              "y0": 730,
+              "x1": 971,
+              "y1": 848
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 12819.47920799999,
+      "tableLatencyMs": 1.1552090000041062,
+      "latencyMs": 12820.634416999994
+    },
+    {
+      "id": 204,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "331ee6f1e25b2237c0952db7d59ec0bb77a071cf64e01abbabb664982c1d910a",
+      "ocr": {
+        "characters": 90,
+        "words": 17,
+        "charErrors": 6,
+        "wordErrors": 5,
+        "cer": 0.06666666666666667,
+        "wer": 0.29411764705882354
+      },
+      "ocrSha256": "f03b5c1cb512114edae503709fa3eff3b2b5a6ba5942a8bcc2893868bf5cbe9d",
+      "rotationDegrees": 270,
+      "confidence": 63,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 1,
+        "exactCells": 2,
+        "expectedCells": 2,
+        "rowPrecision": 1,
+        "rowRecall": 1,
+        "cellAccuracy": 1
+      },
+      "predicted": [
+        {
+          "description": "CINNAMON SUGAR",
+          "quantity": null,
+          "unitPrice": 17000,
+          "lineTotal": 17000,
+          "evidence": {
+            "page": 1,
+            "text": "CINNAMON SUGAR\n1 17.000 17.000",
+            "bbox": {
+              "x0": 109,
+              "y0": 512,
+              "x1": 710,
+              "y1": 577
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3685.969167000003,
+      "tableLatencyMs": 0.2940410000010161,
+      "latencyMs": 3686.263208000004
+    },
+    {
+      "id": 204,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "4c7c4d02354cd8c463d83ebed691e1072aeb56f290f53670871532dd6341863f",
+      "ocr": {
+        "characters": 90,
+        "words": 17,
+        "charErrors": 10,
+        "wordErrors": 7,
+        "cer": 0.1111111111111111,
+        "wer": 0.4117647058823529
+      },
+      "ocrSha256": "2684eadd478955738f8638f9b352d2263fcaa70939e492a4e0c5716530d1bdb0",
+      "rotationDegrees": -7,
+      "confidence": 55,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 1,
+        "predictedRows": 1,
+        "exactRows": 1,
+        "exactCells": 2,
+        "expectedCells": 2,
+        "rowPrecision": 1,
+        "rowRecall": 1,
+        "cellAccuracy": 1
+      },
+      "predicted": [
+        {
+          "description": "CINNAMON SUGAR",
+          "quantity": null,
+          "unitPrice": 17000,
+          "lineTotal": 17000,
+          "evidence": {
+            "page": 1,
+            "text": "CINNAMON SUGAR\n1 17.000 17.000",
+            "bbox": {
+              "x0": 395,
+              "y0": 945,
+              "x1": 1327,
+              "y1": 1047
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2098.7781670000113,
+      "tableLatencyMs": 0.09608400000433903,
+      "latencyMs": 2098.8742510000156
+    },
+    {
+      "id": 205,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "154915d7915b4deaed707551e19068f67d79d8b26c5d18ef6179657acec8b2e8",
+      "ocr": {
+        "characters": 81,
+        "words": 16,
+        "charErrors": 39,
+        "wordErrors": 10,
+        "cer": 0.48148148148148145,
+        "wer": 0.625
+      },
+      "ocrSha256": "cec855acf4acf74a847b5238df519d7769ab5a77a231e4ac3c52608016473ce2",
+      "rotationDegrees": 0,
+      "confidence": 41,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.25
+      },
+      "predicted": [
+        {
+          "description": "Popcorn Salt (8).",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "> 1 Popcorn Salt (8). 20.000",
+            "bbox": {
+              "x0": 0,
+              "y0": 1245,
+              "x1": 1095,
+              "y1": 1349
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Page 1: ignored distant low-confidence numeric fragment after price; verify source",
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2745.9054590000014,
+      "tableLatencyMs": 0.20650000000023283,
+      "latencyMs": 2746.1119590000017
+    },
+    {
+      "id": 205,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "131c00de582c31cf82bbded97fb3ce1063888da9dd0ea5cf4ed2f08225431e8a",
+      "ocr": {
+        "characters": 81,
+        "words": 16,
+        "charErrors": 40,
+        "wordErrors": 15,
+        "cer": 0.49382716049382713,
+        "wer": 0.9375
+      },
+      "ocrSha256": "1aff5a18b83577a83fb85a8b3929e87ce24e904f3a7bbbd15e9277eb9f644b4e",
+      "rotationDegrees": 0,
+      "confidence": 31,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 2,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.25
+      },
+      "predicted": [
+        {
+          "description": "Lemon Tea (B).",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 26000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Lemon Tea (B). 26.000 gg",
+            "bbox": {
+              "x0": 62,
+              "y0": 1173,
+              "x1": 1326,
+              "y1": 1274
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Papcorn Salt (8),",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "+1 Papcorn Salt (8), 20.000 a",
+            "bbox": {
+              "x0": 61,
+              "y0": 1245,
+              "x1": 1262,
+              "y1": 1347
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 4792.104083000013,
+      "tableLatencyMs": 0.49266600000555627,
+      "latencyMs": 4792.5967490000185
+    },
+    {
+      "id": 205,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "299e2fadf41faf88c4cfbbdcacec323ba7f85ba613926265ff9e814c83bf11fb",
+      "ocr": {
+        "characters": 81,
+        "words": 16,
+        "charErrors": 75,
+        "wordErrors": 16,
+        "cer": 0.9259259259259259,
+        "wer": 1
+      },
+      "ocrSha256": "d3045a01a2302752e943afe68d84cb28277b19d1b8d6b4a8b4460fcfcbb1d64b",
+      "rotationDegrees": 90,
+      "confidence": 43,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 1490.7487079999992,
+      "tableLatencyMs": 0.03895899999770336,
+      "latencyMs": 1490.7876669999969
+    },
+    {
+      "id": 205,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "fe4acd66e956ec0891d8546b750c08985deb45f2913126147e3d25c561894dcb",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 81,
+        "words": 16,
+        "charErrors": 81,
+        "wordErrors": 16,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 964.145417000007,
+      "tableLatencyMs": 0.00016700000560376793,
+      "latencyMs": 964.1455840000126
+    },
+    {
+      "id": 206,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "8ba11cdb27d7fd269df5d5c0df0a527adbecd8c509c1c0a5e993a16c61ea235d",
+      "ocr": {
+        "characters": 141,
+        "words": 28,
+        "charErrors": 138,
+        "wordErrors": 28,
+        "cer": 0.9787234042553191,
+        "wer": 1
+      },
+      "ocrSha256": "0596a04204ca707adc65a5bb3312daff8719142394e32b15e22470d70cd81f90",
+      "rotationDegrees": 270,
+      "confidence": 40,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 3303.542042000001,
+      "tableLatencyMs": 0.05779099999926984,
+      "latencyMs": 3303.599833
+    },
+    {
+      "id": 206,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "c3cd4e523de74e8716db7d22dc69271f2e6d191a1b65c2d56a852e0e196ffb55",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 141,
+        "words": 28,
+        "charErrors": 141,
+        "wordErrors": 28,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 19611.708083000005,
+      "tableLatencyMs": 0.00008399999933317304,
+      "latencyMs": 19611.708167000004
+    },
+    {
+      "id": 206,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "7b6b84e31fa570a3af30955bac9d5f3bc4444d53fd5985953549cb378bc30767",
+      "ocr": {
+        "characters": 141,
+        "words": 28,
+        "charErrors": 141,
+        "wordErrors": 28,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": "26be4eebb634ee00673ccbe3c4b236208bd841ddd6c6f053e9e15b4de8ead4b4",
+      "rotationDegrees": 180,
+      "confidence": 33,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 2477.378666000004,
+      "tableLatencyMs": 0.036334000003989786,
+      "latencyMs": 2477.415000000008
+    },
+    {
+      "id": 206,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "39a2762cb2c4d712f1ae1d011fcc7179223894be5318a8bed4a16728abf67cb6",
+      "ocr": {
+        "characters": 141,
+        "words": 28,
+        "charErrors": 107,
+        "wordErrors": 30,
+        "cer": 0.7588652482269503,
+        "wer": 1.0714285714285714
+      },
+      "ocrSha256": "3e10ce40e47624167cc334c18a72f2c704bb6f9d37ba2f267cb0dd94bf8d1385",
+      "rotationDegrees": -7,
+      "confidence": 34,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 2,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "fe]",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 57.63,
+          "evidence": {
+            "page": 1,
+            "text": "fe] 57,63 Q",
+            "bbox": {
+              "x0": 301,
+              "y0": 1254,
+              "x1": 1466,
+              "y1": 1368
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "nl 10.00 Jy",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 74,
+          "evidence": {
+            "page": 1,
+            "text": "nl 10.00 Jy 74",
+            "bbox": {
+              "x0": 293,
+              "y0": 1404,
+              "x1": 1255,
+              "y1": 1470
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2797.809041999979,
+      "tableLatencyMs": 0.22387499999604188,
+      "latencyMs": 2798.032916999975
+    },
+    {
+      "id": 207,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "e3a4c5d77e861bf15c3aea226485797e6a990ea6e57829b3e86a6ca67a065097",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 140,
+        "words": 28,
+        "charErrors": 140,
+        "wordErrors": 28,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 3757.2726660000044,
+      "tableLatencyMs": 0.00016599998343735933,
+      "latencyMs": 3757.272831999988
+    },
+    {
+      "id": 207,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "fed397f6b4ef167813dfba3b3e572a072bef2d77b3bf59d2e4932fef4c3f2ff1",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 140,
+        "words": 28,
+        "charErrors": 140,
+        "wordErrors": 28,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 17188.780916999996,
+      "tableLatencyMs": 0.00012499999138526618,
+      "latencyMs": 17188.781041999988
+    },
+    {
+      "id": 207,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "e16b700651eaac80df13791d5bd4ac5bc672e97f7d58b51fdc8c4f9d70415931",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 140,
+        "words": 28,
+        "charErrors": 140,
+        "wordErrors": 28,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 2073.6071250000095,
+      "tableLatencyMs": 0.00012500002048909664,
+      "latencyMs": 2073.60725000003
+    },
+    {
+      "id": 207,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "f3fea516a39daddf2b4ba07cbd36dce3a9d15b4c9670268eb55249825ec29a7e",
+      "ocr": {
+        "characters": 140,
+        "words": 28,
+        "charErrors": 154,
+        "wordErrors": 47,
+        "cer": 1.1,
+        "wer": 1.6785714285714286
+      },
+      "ocrSha256": "39ef0c537c41147bdd8b06f72a17181567347231d2add93878dd98968a6b8308",
+      "rotationDegrees": 0,
+      "confidence": 32,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 4,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "Lash Ro.",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 50,
+          "evidence": {
+            "page": 1,
+            "text": "Lash Ro. 50. nnn",
+            "bbox": {
+              "x0": 167,
+              "y0": 1542,
+              "x1": 1008,
+              "y1": 1655
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Ya PRE ORs UL",
+          "quantity": 0,
+          "unitPrice": null,
+          "lineTotal": 1,
+          "evidence": {
+            "page": 1,
+            "text": "£00 Ya PRE ORs UL 1,",
+            "bbox": {
+              "x0": 785,
+              "y0": 1833,
+              "x1": 1097,
+              "y1": 1871
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "add i pad a ar SSL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 1,
+          "evidence": {
+            "page": 1,
+            "text": "add i pad a ar SSL 1",
+            "bbox": {
+              "x0": 732,
+              "y0": 1845,
+              "x1": 1101,
+              "y1": 1897
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Tene aa",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 3,
+          "evidence": {
+            "page": 1,
+            "text": "Tene aa $3",
+            "bbox": {
+              "x0": 217,
+              "y0": 1873,
+              "x1": 1099,
+              "y1": 1972
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 1598.8972910000011,
+      "tableLatencyMs": 0.5586250000051223,
+      "latencyMs": 1599.4559160000063
+    },
+    {
+      "id": 208,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "4e54767136bac72de40f27e5f4bbc7062219b7bad7af0186d4a0e6bb53106034",
+      "ocr": {
+        "characters": 91,
+        "words": 19,
+        "charErrors": 14,
+        "wordErrors": 9,
+        "cer": 0.15384615384615385,
+        "wer": 0.47368421052631576
+      },
+      "ocrSha256": "420c5487ef0e8cf025a60543c831337fe3f6c7d86c835e864b70d1fa144a5419",
+      "rotationDegrees": 7,
+      "confidence": 49,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 2,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.3333333333333333
+      },
+      "predicted": [
+        {
+          "description": "I TROPICAL PUNCH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 30,
+          "evidence": {
+            "page": 1,
+            "text": "| I TROPICAL PUNCH 30, 00g",
+            "bbox": {
+              "x0": 100,
+              "y0": 830,
+              "x1": 1197,
+              "y1": 1278
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "SOUP soy",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 7273,
+          "evidence": {
+            "page": 1,
+            "text": "1 SOUP soy 7,273",
+            "bbox": {
+              "x0": 250,
+              "y0": 1220,
+              "x1": 1191,
+              "y1": 1350
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "I SALAD Bak 50%",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 17273,
+          "evidence": {
+            "page": 1,
+            "text": "I SALAD Bak 50% 17,273",
+            "bbox": {
+              "x0": 242,
+              "y0": 1296,
+              "x1": 1188,
+              "y1": 1426
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3527.9377499999828,
+      "tableLatencyMs": 0.2793330000131391,
+      "latencyMs": 3528.217082999996
+    },
+    {
+      "id": 208,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "e5c8ccb01d81a996a847e4293b713033c59e4d5fe721d054d31caee0c96a9326",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 91,
+        "words": 19,
+        "charErrors": 91,
+        "wordErrors": 19,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 17969.766999999993,
+      "tableLatencyMs": 0.00008299999171867967,
+      "latencyMs": 17969.767082999984
+    },
+    {
+      "id": 208,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "1d83054383cdca0a7cbe25f3c40d1bbfcde6ac4d6123c5d5ef0826fb44f01743",
+      "ocr": {
+        "characters": 91,
+        "words": 19,
+        "charErrors": 45,
+        "wordErrors": 9,
+        "cer": 0.4945054945054945,
+        "wer": 0.47368421052631576
+      },
+      "ocrSha256": "c8dffdc68dce4790a18f851eb2e98c820278e7c507848bda2ebe9c411beb6c25",
+      "rotationDegrees": 270,
+      "confidence": 42,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 3146.8437080000003,
+      "tableLatencyMs": 0.4653330000001006,
+      "latencyMs": 3147.3090410000004
+    },
+    {
+      "id": 208,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "b7a6b523d2f307c1ab52428f9298fc2d9f4cde767ffb73a15027aff28bf31b9f",
+      "ocr": {
+        "characters": 91,
+        "words": 19,
+        "charErrors": 17,
+        "wordErrors": 10,
+        "cer": 0.18681318681318682,
+        "wer": 0.5263157894736842
+      },
+      "ocrSha256": "9444a389a55ff7bdcf8ada8779e73ef252a3598dc7a2fcdd4ac928b7fc0636c4",
+      "rotationDegrees": 0,
+      "confidence": 49,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 2,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.3333333333333333
+      },
+      "predicted": [
+        {
+          "description": "I TROPICAL punch",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 30,
+          "evidence": {
+            "page": 1,
+            "text": "I TROPICAL punch 30, 00g",
+            "bbox": {
+              "x0": 242,
+              "y0": 1066,
+              "x1": 1113,
+              "y1": 1189
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "I SOUP soy",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 7273,
+          "evidence": {
+            "page": 1,
+            "text": "I SOUP soy 7,273",
+            "bbox": {
+              "x0": 233,
+              "y0": 1136,
+              "x1": 1107,
+              "y1": 1257
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "SALAD Rak 50",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 17273,
+          "evidence": {
+            "page": 1,
+            "text": "1 SALAD Rak 50 17,273",
+            "bbox": {
+              "x0": 225,
+              "y0": 1207,
+              "x1": 1106,
+              "y1": 1328
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2070.961540999997,
+      "tableLatencyMs": 0.18779200001154095,
+      "latencyMs": 2071.1493330000085
+    },
+    {
+      "id": 209,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "751bc68006377f4d13f699220b554d777884a2d834eab7a743c0f4261765f157",
+      "ocr": {
+        "characters": 138,
+        "words": 25,
+        "charErrors": 138,
+        "wordErrors": 25,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": "5f603f0f27d2f69eec0c8450f29b9dc19f30386aa90ef0fdb726fb9cd3c1e7f2",
+      "rotationDegrees": 0,
+      "confidence": 30,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 4,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 8,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 1106.802416999999,
+      "tableLatencyMs": 0.07254200000897981,
+      "latencyMs": 1106.874959000008
+    },
+    {
+      "id": 209,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "c4818323525fb1d4160ab80f05c0c81203c9267716d40ecbe5dcc0da73981b38",
+      "ocr": {
+        "characters": 138,
+        "words": 25,
+        "charErrors": 99,
+        "wordErrors": 19,
+        "cer": 0.717391304347826,
+        "wer": 0.76
+      },
+      "ocrSha256": "f9200c0718df3eecbc34ba189bb9172a334a796f6730c226c7a9dcce9fc334fb",
+      "rotationDegrees": 0,
+      "confidence": 84,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 4,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 3,
+        "expectedCells": 8,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.375
+      },
+      "predicted": [
+        {
+          "description": "CHOCO DONUT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "CHOCO DONUT 20,000",
+            "bbox": {
+              "x0": 18,
+              "y0": 745,
+              "x1": 420,
+              "y1": 795
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "IST",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 32000,
+          "evidence": {
+            "page": 1,
+            "text": "IST 32,000 °",
+            "bbox": {
+              "x0": 2,
+              "y0": 802,
+              "x1": 457,
+              "y1": 843
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "TE ROLL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 16000,
+          "evidence": {
+            "page": 1,
+            "text": "TE ROLL 16,000",
+            "bbox": {
+              "x0": 0,
+              "y0": 848,
+              "x1": 436,
+              "y1": 891
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 1539.2072920000064,
+      "tableLatencyMs": 0.1043329999956768,
+      "latencyMs": 1539.311625000002
+    },
+    {
+      "id": 209,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "b8b8126569d2b07ece0c1a8f675070838d961e95e6394f7928197c7375d866e4",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 138,
+        "words": 25,
+        "charErrors": 138,
+        "wordErrors": 25,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 4,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 8,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 828.4920839999977,
+      "tableLatencyMs": 0.00012499999138526618,
+      "latencyMs": 828.4922089999891
+    },
+    {
+      "id": 209,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "1b3c7fd2541a36fae80498c133fbc5f6e7f49baf5d24d5abe4c4871768d8902f",
+      "ocr": {
+        "characters": 138,
+        "words": 25,
+        "charErrors": 90,
+        "wordErrors": 20,
+        "cer": 0.6521739130434783,
+        "wer": 0.8
+      },
+      "ocrSha256": "3d0313038c7bcdad039fcf6d5c31d0224e3c8a6869b990d2e33653e7e1fdeec1",
+      "rotationDegrees": -7,
+      "confidence": 59,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 4,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 2,
+        "expectedCells": 8,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.25
+      },
+      "predicted": [
+        {
+          "description": "RANGE CHOCO DONUT",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 20000,
+          "evidence": {
+            "page": 1,
+            "text": "RANGE CHOCO DONUT 20,000",
+            "bbox": {
+              "x0": 191,
+              "y0": 1750,
+              "x1": 1410,
+              "y1": 1842
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "TWIST",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 32000,
+          "evidence": {
+            "page": 1,
+            "text": "TWIST 32,000",
+            "bbox": {
+              "x0": 205,
+              "y0": 1860,
+              "x1": 1411,
+              "y1": 1955
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "COLATE ROLL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 18,
+          "evidence": {
+            "page": 1,
+            "text": "COLATE ROLL 18 ane",
+            "bbox": {
+              "x0": 229,
+              "y0": 1970,
+              "x1": 1407,
+              "y1": 2050
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2097.7494590000133,
+      "tableLatencyMs": 0.17674999998416752,
+      "latencyMs": 2097.9262089999975
+    },
+    {
+      "id": 210,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "8df6887e2426fad3585c0d5f86716e87cec36b0734493518af7c7f5831d02dbb",
+      "ocr": {
+        "characters": 141,
+        "words": 25,
+        "charErrors": 10,
+        "wordErrors": 8,
+        "cer": 0.07092198581560284,
+        "wer": 0.32
+      },
+      "ocrSha256": "f46a76f2d6ae650cb76f090bb2835d496e9c0815bc2cbe68862fa203ac189029",
+      "rotationDegrees": 0,
+      "confidence": 37,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.16666666666666666
+      },
+      "predicted": [
+        {
+          "description": "A LL. oN \"eB.",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0.5,
+          "evidence": {
+            "page": 1,
+            "text": "A LL. ¥. oN \"eB. 0.5",
+            "bbox": {
+              "x0": 537,
+              "y0": 215,
+              "x1": 1125,
+              "y1": 268
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "5001-Corn Flakes Cookies dom",
+          "quantity": null,
+          "unitPrice": 54000,
+          "lineTotal": 54000,
+          "evidence": {
+            "page": 1,
+            "text": "5001-Corn Flakes Cookies dom ©\n{ 54.000 #1 54.000",
+            "bbox": {
+              "x0": 153,
+              "y0": 1060,
+              "x1": 1125,
+              "y1": 1155
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "4003-Rlueherry Fuji",
+          "quantity": 1,
+          "unitPrice": 40000,
+          "lineTotal": 40000,
+          "evidence": {
+            "page": 1,
+            "text": "| 4003-Rlueherry Fuji §\n40.000 x1 40.000",
+            "bbox": {
+              "x0": 159,
+              "y0": 1161,
+              "x1": 985,
+              "y1": 1235
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 4446.354749999999,
+      "tableLatencyMs": 0.7806250000139698,
+      "latencyMs": 4447.135375000013
+    },
+    {
+      "id": 210,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "12c57b3dfe02abb35fed465160fa6778962eb317d876e41824613186d86cea93",
+      "ocr": {
+        "characters": 141,
+        "words": 25,
+        "charErrors": 141,
+        "wordErrors": 25,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": "9a0610b5e40aa40a579855617e3e7de26f4707a6d56f2b1e2a97436093dd9ef6",
+      "rotationDegrees": 7,
+      "confidence": 30,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 12357.970332999976,
+      "tableLatencyMs": 0.8867500000051223,
+      "latencyMs": 12358.85708299998
+    },
+    {
+      "id": 210,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "4d19ff069a124537348013f400ff50aca46f7e7778ca5fcbad85091e377b6a16",
+      "ocr": {
+        "characters": 141,
+        "words": 25,
+        "charErrors": 20,
+        "wordErrors": 10,
+        "cer": 0.14184397163120568,
+        "wer": 0.4
+      },
+      "ocrSha256": "bb2cfa7ce5b8a27d35efe20b4374611251915c8fb8ce20f0f50b795c0b05e458",
+      "rotationDegrees": 270,
+      "confidence": 37,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 3693.0555830000085,
+      "tableLatencyMs": 0.3407080000033602,
+      "latencyMs": 3693.396291000012
+    },
+    {
+      "id": 210,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "2a7bf47d5c52d4508ae11d736a6018c5038c5237fdc187948e3a805ec20d5206",
+      "ocr": {
+        "characters": 141,
+        "words": 25,
+        "charErrors": 19,
+        "wordErrors": 11,
+        "cer": 0.1347517730496454,
+        "wer": 0.44
+      },
+      "ocrSha256": "a2022ec4c6de0323cc0e819da98eefa9f5a5aea15bb7d0ce80d4687070dc3f9b",
+      "rotationDegrees": -7,
+      "confidence": 40,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "5001-Corn Flakes Cookies v ed",
+          "quantity": null,
+          "unitPrice": 56000,
+          "lineTotal": 54000,
+          "evidence": {
+            "page": 1,
+            "text": "5001-Corn Flakes Cookies v * ed\n| 56,000 #1 54.000",
+            "bbox": {
+              "x0": 372,
+              "y0": 1110,
+              "x1": 1288,
+              "y1": 1217
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 4447.183083000011,
+      "tableLatencyMs": 0.2866249999788124,
+      "latencyMs": 4447.46970799999
+    },
+    {
+      "id": 211,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "ec20ae61f2273d43e59ea79237555e83e401ab53a4de17650e4bf306599e8a97",
+      "ocr": {
+        "characters": 94,
+        "words": 20,
+        "charErrors": 18,
+        "wordErrors": 7,
+        "cer": 0.19148936170212766,
+        "wer": 0.35
+      },
+      "ocrSha256": "fd679d67cdf127f09c433bc677d90e0bd72577becaac318ab5e2e3fa950c67ea",
+      "rotationDegrees": 0,
+      "confidence": 62,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 3,
+        "exactRows": 1,
+        "exactCells": 4,
+        "expectedCells": 6,
+        "rowPrecision": 0.3333333333333333,
+        "rowRecall": 0.3333333333333333,
+        "cellAccuracy": 0.6666666666666666
+      },
+      "predicted": [
+        {
+          "description": "Coke",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 25000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Coke 25.000",
+            "bbox": {
+              "x0": 144,
+              "y0": 1227,
+              "x1": 1154,
+              "y1": 1298
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Extra Jelly Lychee",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 5000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Extra Jelly Lychee 5.000",
+            "bbox": {
+              "x0": 145,
+              "y0": 1286,
+              "x1": 1154,
+              "y1": 1362
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Popcorn Sait Gh",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 40000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Popcorn Sait Gh 40.000",
+            "bbox": {
+              "x0": 144,
+              "y0": 1345,
+              "x1": 1155,
+              "y1": 1426
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2415.8697499999835,
+      "tableLatencyMs": 0.26937500000349246,
+      "latencyMs": 2416.139124999987
+    },
+    {
+      "id": 211,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "22cc1c911bdd3fecb58777946bd5eecddbe4180fe5fdc8a5b7487de5932935c7",
+      "ocr": {
+        "characters": 94,
+        "words": 20,
+        "charErrors": 64,
+        "wordErrors": 17,
+        "cer": 0.6808510638297872,
+        "wer": 0.85
+      },
+      "ocrSha256": "25f6831b78aa6ca3e4b0aee7394499081c1030d004d0e9241f329663790f15e8",
+      "rotationDegrees": 0,
+      "confidence": 32,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "Lad popcorn Salt (Bo",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "Lad popcorn Salt (Bo 0,000. |",
+            "bbox": {
+              "x0": 0,
+              "y0": 1274,
+              "x1": 1327,
+              "y1": 1465
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "CHANGED Sera",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "~~ CHANGED Sera 0",
+            "bbox": {
+              "x0": 2,
+              "y0": 1681,
+              "x1": 1160,
+              "y1": 1812
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "SH i 5 Gi ie oe x",
+          "quantity": 3,
+          "unitPrice": null,
+          "lineTotal": 7,
+          "evidence": {
+            "page": 1,
+            "text": ": 3 SH = : i 5 Gi ie * % oe x £7",
+            "bbox": {
+              "x0": 0,
+              "y0": 1755,
+              "x1": 1332,
+              "y1": 1886
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3241.900250000006,
+      "tableLatencyMs": 0.20600000000558794,
+      "latencyMs": 3242.1062500000116
+    },
+    {
+      "id": 211,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "f5004d7c1e7ec05603b657cf11ac73ce980606b11c6ccb2c81f86ee69f1bc91d",
+      "ocr": {
+        "characters": 94,
+        "words": 20,
+        "charErrors": 13,
+        "wordErrors": 7,
+        "cer": 0.13829787234042554,
+        "wer": 0.35
+      },
+      "ocrSha256": "cc5728e6700186d70ff8735b1bda4eb727bda213bed231aa2c2634b4bd1b1f73",
+      "rotationDegrees": 270,
+      "confidence": 57,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 3,
+        "exactRows": 1,
+        "exactCells": 4,
+        "expectedCells": 6,
+        "rowPrecision": 0.3333333333333333,
+        "rowRecall": 0.3333333333333333,
+        "cellAccuracy": 0.6666666666666666
+      },
+      "predicted": [
+        {
+          "description": "Coke WL)",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 25000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Coke WL) 25.000",
+            "bbox": {
+              "x0": 116,
+              "y0": 981,
+              "x1": 923,
+              "y1": 1038
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Extra Jelly Lychee",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 5000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Extra Jelly Lychee 5.000",
+            "bbox": {
+              "x0": 116,
+              "y0": 1028,
+              "x1": 924,
+              "y1": 1088
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Popcorn Sait (1)",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 40000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Popcorn Sait (1) 40.000",
+            "bbox": {
+              "x0": 115,
+              "y0": 1075,
+              "x1": 924,
+              "y1": 1140
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2828.8175000000047,
+      "tableLatencyMs": 0.21016600000439212,
+      "latencyMs": 2829.027666000009
+    },
+    {
+      "id": 211,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "7fd8ea7cb1056450b51f3c0e0185f2e235851a01dcee6b6a73d3e8f1a23380cc",
+      "ocr": {
+        "characters": 94,
+        "words": 20,
+        "charErrors": 22,
+        "wordErrors": 7,
+        "cer": 0.23404255319148937,
+        "wer": 0.35
+      },
+      "ocrSha256": "d2b9c3e75b581968c7161c517bcddb27c5538a0cfc3ed03c776a8138e94f78fe",
+      "rotationDegrees": -7,
+      "confidence": 63,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 3,
+        "exactRows": 1,
+        "exactCells": 4,
+        "expectedCells": 6,
+        "rowPrecision": 0.3333333333333333,
+        "rowRecall": 0.3333333333333333,
+        "cellAccuracy": 0.6666666666666666
+      },
+      "predicted": [
+        {
+          "description": "Coke",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 25000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Coke 25.000",
+            "bbox": {
+              "x0": 360,
+              "y0": 1293,
+              "x1": 1299,
+              "y1": 1359
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Extra Jelly Lychee",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 5000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Extra Jelly Lychee 5.000",
+            "bbox": {
+              "x0": 360,
+              "y0": 1348,
+              "x1": 1300,
+              "y1": 1418
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Popcorn Salt (9",
+          "quantity": 1,
+          "unitPrice": null,
+          "lineTotal": 40000,
+          "evidence": {
+            "page": 1,
+            "text": "1 Popcorn Salt (9 40.000",
+            "bbox": {
+              "x0": 359,
+              "y0": 1403,
+              "x1": 1301,
+              "y1": 1478
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 1800.8862090000184,
+      "tableLatencyMs": 0.1522910000057891,
+      "latencyMs": 1801.0385000000242
+    },
+    {
+      "id": 212,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "8cea4e5925475df462bf44f13d06b50ffe86a8af0804f6957d94ad695fb1ab79",
+      "ocr": {
+        "characters": 102,
+        "words": 16,
+        "charErrors": 80,
+        "wordErrors": 21,
+        "cer": 0.7843137254901961,
+        "wer": 1.3125
+      },
+      "ocrSha256": "7291cdba3b034764d7b72073191dd715c8afb9cb8eb8fc682df3036ec24d5b9c",
+      "rotationDegrees": 0,
+      "confidence": 47,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 0,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 0,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 6899.035957999993,
+      "tableLatencyMs": 0.0770419999898877,
+      "latencyMs": 6899.112999999983
+    },
+    {
+      "id": 212,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "0cb97b132bbef603b2092037087cb4602290b37d11292d096c3875a69c58b6ca",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 102,
+        "words": 16,
+        "charErrors": 102,
+        "wordErrors": 16,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 0,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 0,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 7335.281292,
+      "tableLatencyMs": 0.00020899999071843922,
+      "latencyMs": 7335.28150099999
+    },
+    {
+      "id": 212,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "3ea123a381c76be90ea1a4430f8e3d5e24ff89f7ed107f030bb71d687e363d15",
+      "ocr": {
+        "characters": 102,
+        "words": 16,
+        "charErrors": 75,
+        "wordErrors": 20,
+        "cer": 0.7352941176470589,
+        "wer": 1.25
+      },
+      "ocrSha256": "639e8c5166db87fd28407f442f6f7e50c3cc199fcdd73fbca6084d904db0d1b2",
+      "rotationDegrees": 270,
+      "confidence": 32,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 0,
+        "predictedRows": 1,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 0,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "lassi.",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 10500.09,
+          "evidence": {
+            "page": 1,
+            "text": "lassi. 10.500,09",
+            "bbox": {
+              "x0": 100,
+              "y0": 1247,
+              "x1": 795,
+              "y1": 1274
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 6076.269958000019,
+      "tableLatencyMs": 0.10366600000998005,
+      "latencyMs": 6076.373624000029
+    },
+    {
+      "id": 212,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "62218a6a8bd83f1b0586e34266a62f76ea22636adb4f4c1a861db32a19a68354",
+      "ocr": {
+        "characters": 102,
+        "words": 16,
+        "charErrors": 77,
+        "wordErrors": 25,
+        "cer": 0.7549019607843137,
+        "wer": 1.5625
+      },
+      "ocrSha256": "1fe1ee6a5d05596133a221f1c59d44ae50bd94c6ff93e0aaa0d58ed1b27b39fa",
+      "rotationDegrees": 0,
+      "confidence": 39,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 0,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 0,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 3391.6769170000334,
+      "tableLatencyMs": 0.09916600002907217,
+      "latencyMs": 3391.7760830000625
+    },
+    {
+      "id": 213,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "39f895eec49eab51141e09db72dbc06d29007fa5b705c56f389353eaaf06bbe3",
+      "ocr": {
+        "characters": 116,
+        "words": 21,
+        "charErrors": 46,
+        "wordErrors": 11,
+        "cer": 0.39655172413793105,
+        "wer": 0.5238095238095238
+      },
+      "ocrSha256": "41e95d646c82c4426a5ea106bd4213377e8178d6689bc86239a61e166436ef9f",
+      "rotationDegrees": 0,
+      "confidence": 62,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.25
+      },
+      "predicted": [
+        {
+          "description": "THAL ICED GREEN TEA",
+          "quantity": null,
+          "unitPrice": 22000,
+          "lineTotal": 22000,
+          "evidence": {
+            "page": 1,
+            "text": "THAL ICED GREEN TEA\n1 22.000 22.000",
+            "bbox": {
+              "x0": 300,
+              "y0": 968,
+              "x1": 1171,
+              "y1": 1101
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "SUB-TOTAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 2,
+          "evidence": {
+            "page": 1,
+            "text": "SUB-TOTAL £2.00",
+            "bbox": {
+              "x0": 303,
+              "y0": 1118,
+              "x1": 1177,
+              "y1": 1241
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "CHANGED",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "CHANGED 0",
+            "bbox": {
+              "x0": 297,
+              "y0": 1584,
+              "x1": 1208,
+              "y1": 1666
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2441.1105419999803,
+      "tableLatencyMs": 0.3129590000025928,
+      "latencyMs": 2441.423500999983
+    },
+    {
+      "id": 213,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "0cd10e8e7f96dcb7429bf0b40f96e29364cbcc929f9b6d3c407402b2ea807050",
+      "ocr": {
+        "characters": 116,
+        "words": 21,
+        "charErrors": 63,
+        "wordErrors": 16,
+        "cer": 0.5431034482758621,
+        "wer": 0.7619047619047619
+      },
+      "ocrSha256": "8f5cb84e26296e1aa6fb1fb827bfbcba294b955214b19a0477e66aa46e6d7e31",
+      "rotationDegrees": 0,
+      "confidence": 34,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [
+        "No supported receipt item rows detected; review source"
+      ],
+      "ocrLatencyMs": 9190.654833000037,
+      "tableLatencyMs": 0.09108400001423433,
+      "latencyMs": 9190.745917000051
+    },
+    {
+      "id": 213,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "3d8d8b73e2a60dc23ed31728f7d1ed09a51cfee8918351118785f85c4877cdbc",
+      "ocr": {
+        "characters": 116,
+        "words": 21,
+        "charErrors": 17,
+        "wordErrors": 4,
+        "cer": 0.14655172413793102,
+        "wer": 0.19047619047619047
+      },
+      "ocrSha256": "d1d93cbaa3758969590fa79d2ebc01a243e4f2ea5beac9cd8e3ad4c54d357f00",
+      "rotationDegrees": 270,
+      "confidence": 70,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 2,
+        "exactRows": 1,
+        "exactCells": 2,
+        "expectedCells": 4,
+        "rowPrecision": 0.5,
+        "rowRecall": 0.5,
+        "cellAccuracy": 0.5
+      },
+      "predicted": [
+        {
+          "description": "THAI ICED GREEN TEA",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 22000,
+          "evidence": {
+            "page": 1,
+            "text": "THAI ICED GREEN TEA\n1 @22.000 22.000",
+            "bbox": {
+              "x0": 240,
+              "y0": 774,
+              "x1": 937,
+              "y1": 880
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "SUB-TOTAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 42000,
+          "evidence": {
+            "page": 1,
+            "text": "SUB-TOTAL 42.000",
+            "bbox": {
+              "x0": 243,
+              "y0": 932,
+              "x1": 945,
+              "y1": 992
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2723.380541999999,
+      "tableLatencyMs": 0.1339159999624826,
+      "latencyMs": 2723.5144579999615
+    },
+    {
+      "id": 213,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "466105584630361f74d8b089d99238d9a5845c254d113d225447dd124ccfe755",
+      "ocr": {
+        "characters": 116,
+        "words": 21,
+        "charErrors": 34,
+        "wordErrors": 15,
+        "cer": 0.29310344827586204,
+        "wer": 0.7142857142857143
+      },
+      "ocrSha256": "a3424b323ff127ef2be51d1c3ac526b45dcfccf51898b37780e50b238becdad9",
+      "rotationDegrees": 0,
+      "confidence": 58,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 2,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "SUB-TOTAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 2000,
+          "evidence": {
+            "page": 1,
+            "text": "| SUB-TOTAL 2.000 |",
+            "bbox": {
+              "x0": 92,
+              "y0": 1108,
+              "x1": 1314,
+              "y1": 1255
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ERaADTOTAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 2000,
+          "evidence": {
+            "page": 1,
+            "text": "| ERaADTOTAL 2.000",
+            "bbox": {
+              "x0": 77,
+              "y0": 1236,
+              "x1": 1173,
+              "y1": 1433
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 2552.776125000033,
+      "tableLatencyMs": 0.22775000002002344,
+      "latencyMs": 2553.003875000053
+    },
+    {
+      "id": 214,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "68780d801c5a25ea286da660f0c47ecd108eaf6c48bc3aa1f32c115a0d8c8f34",
+      "ocr": {
+        "characters": 102,
+        "words": 19,
+        "charErrors": 45,
+        "wordErrors": 18,
+        "cer": 0.4411764705882353,
+        "wer": 0.9473684210526315
+      },
+      "ocrSha256": "131c85fcf09ea8b267ee3bd4088ba783b808ed95491c8bc0f1e18b3e37e668db",
+      "rotationDegrees": 0,
+      "confidence": 43,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 2,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "FARES AYAR",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 26008,
+          "evidence": {
+            "page": 1,
+            "text": "FARES AYAR 26,008",
+            "bbox": {
+              "x0": 120,
+              "y0": 836,
+              "x1": 727,
+              "y1": 884
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Dendens PDS",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 27609,
+          "evidence": {
+            "page": 1,
+            "text": "Dendens PDS 27.609",
+            "bbox": {
+              "x0": 119,
+              "y0": 892,
+              "x1": 722,
+              "y1": 952
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3002.3363749999553,
+      "tableLatencyMs": 0.3227920000208542,
+      "latencyMs": 3002.659166999976
+    },
+    {
+      "id": 214,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "5b92eb4d2e284973f2de1588d32d4064d0fde3bc14b1dff2ce6f930b105b0400",
+      "ocr": {
+        "characters": 102,
+        "words": 19,
+        "charErrors": 49,
+        "wordErrors": 19,
+        "cer": 0.4803921568627451,
+        "wer": 1
+      },
+      "ocrSha256": "6e9671a7732f1b54fcae95a46a1c0b7d048172d917345506dd256cac9b4aeb6c",
+      "rotationDegrees": 0,
+      "confidence": 31,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 4,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "ORANDS MYAR",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 24000,
+          "evidence": {
+            "page": 1,
+            "text": "ORANDS MYAR 24.000",
+            "bbox": {
+              "x0": 60,
+              "y0": 1046,
+              "x1": 908,
+              "y1": 1103
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Dendens PBS",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 27008,
+          "evidence": {
+            "page": 1,
+            "text": "~~ Dendens PBS 27.008",
+            "bbox": {
+              "x0": 8,
+              "y0": 1116,
+              "x1": 1016,
+              "y1": 1189
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "ITERG",
+          "quantity": 2.8,
+          "unitPrice": null,
+          "lineTotal": 4,
+          "evidence": {
+            "page": 1,
+            "text": "£ 2.80 ITERG <4",
+            "bbox": {
+              "x0": 2,
+              "y0": 1381,
+              "x1": 1016,
+              "y1": 1470
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Co T0TAL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 58608,
+          "evidence": {
+            "page": 1,
+            "text": "Co T0TAL 58.608",
+            "bbox": {
+              "x0": 6,
+              "y0": 1470,
+              "x1": 907,
+              "y1": 1538
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 5186.386625000043,
+      "tableLatencyMs": 0.27495799999451265,
+      "latencyMs": 5186.661583000037
+    },
+    {
+      "id": 214,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "4b807a02d5937a7e38c5304be54bc5c0879a61a571deb83f9e58e68c017efc17",
+      "ocr": {
+        "characters": 102,
+        "words": 19,
+        "charErrors": 44,
+        "wordErrors": 21,
+        "cer": 0.43137254901960786,
+        "wer": 1.105263157894737
+      },
+      "ocrSha256": "26091b2e6b3cd900fc3502e21d5d078991e7e0fbac28b11070f20b4caaefd8d5",
+      "rotationDegrees": 270,
+      "confidence": 34,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 4,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "FRAMES RYAN",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 26808,
+          "evidence": {
+            "page": 1,
+            "text": "FRAMES RYAN 26.808",
+            "bbox": {
+              "x0": 90,
+              "y0": 626,
+              "x1": 545,
+              "y1": 662
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Dendens PDS",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 7069,
+          "evidence": {
+            "page": 1,
+            "text": "Dendens PDS 7.069",
+            "bbox": {
+              "x0": 90,
+              "y0": 669,
+              "x1": 541,
+              "y1": 705
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "DIst",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 188,
+          "evidence": {
+            "page": 1,
+            "text": "DIst » - 188",
+            "bbox": {
+              "x0": 89,
+              "y0": 797,
+              "x1": 544,
+              "y1": 836
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "T07AL",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 56608,
+          "evidence": {
+            "page": 1,
+            "text": "T07AL 56.608",
+            "bbox": {
+              "x0": 94,
+              "y0": 881,
+              "x1": 545,
+              "y1": 923
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3211.830874999985,
+      "tableLatencyMs": 0.9440000000176951,
+      "latencyMs": 3212.774875000003
+    },
+    {
+      "id": 214,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "228fe3ccadee6a2a9e728eb0fd59999801692b0a0d8932ca63aad3cb48b7cea7",
+      "ocr": {
+        "characters": 102,
+        "words": 19,
+        "charErrors": 54,
+        "wordErrors": 23,
+        "cer": 0.5294117647058824,
+        "wer": 1.2105263157894737
+      },
+      "ocrSha256": "6ae77031b7dfce90318166a235aecc9b7c182e327756222740a215e6b76558fe",
+      "rotationDegrees": -7,
+      "confidence": 31,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 2,
+        "predictedRows": 2,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 4,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "BARES AYAR",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 24608,
+          "evidence": {
+            "page": 1,
+            "text": "BARES AYAR 24,608",
+            "bbox": {
+              "x0": 271,
+              "y0": 1081,
+              "x1": 963,
+              "y1": 1134
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "CLASH",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 166608,
+          "evidence": {
+            "page": 1,
+            "text": "CLASH 166.608",
+            "bbox": {
+              "x0": 260,
+              "y0": 1535,
+              "x1": 956,
+              "y1": 1614
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Page 1: split grouped amount normalized from 166. 608; verify original",
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 5273.283125000016,
+      "tableLatencyMs": 0.16862499999115244,
+      "latencyMs": 5273.451750000007
+    },
+    {
+      "id": 215,
+      "sampleSplit": "train",
+      "variant": "original",
+      "partition": "heldOut",
+      "imageSha256": "590523ab87b1b5d62c59a2550d8128fd033a0780a8818272867d647f877846fa",
+      "ocr": {
+        "characters": 148,
+        "words": 29,
+        "charErrors": 33,
+        "wordErrors": 18,
+        "cer": 0.22297297297297297,
+        "wer": 0.6206896551724138
+      },
+      "ocrSha256": "93bca8fc94e31c09b0c1f377621ea451acc0037692b79511213e2fa25f196b16",
+      "rotationDegrees": 0,
+      "confidence": 44,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 2,
+        "exactRows": 0,
+        "exactCells": 1,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0.16666666666666666
+      },
+      "predicted": [
+        {
+          "description": "7-775 LHEESER 20,455",
+          "quantity": null,
+          "unitPrice": 2,
+          "lineTotal": 0.9,
+          "evidence": {
+            "page": 1,
+            "text": "7-775 LHEESER 20,455 2, 0,90 f",
+            "bbox": {
+              "x0": 0,
+              "y0": 1019,
+              "x1": 1269,
+              "y1": 1097
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "TAKE Aiiay 1",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 909,
+          "evidence": {
+            "page": 1,
+            "text": "TAKE Aiiay - 1 909 305k",
+            "bbox": {
+              "x0": 271,
+              "y0": 1072,
+              "x1": 1272,
+              "y1": 1157
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3752.9085839999607,
+      "tableLatencyMs": 0.2772920000134036,
+      "latencyMs": 3753.185875999974
+    },
+    {
+      "id": 215,
+      "sampleSplit": "train",
+      "variant": "noise",
+      "partition": "heldOut",
+      "imageSha256": "83181361ed93dce8359e19c6dfe5aa6bd2c4755a00e8c38f6424040dddb6225c",
+      "error": "OCR quality below minimum; upload a clearer or better aligned scan",
+      "ocr": {
+        "characters": 148,
+        "words": 29,
+        "charErrors": 148,
+        "wordErrors": 29,
+        "cer": 1,
+        "wer": 1
+      },
+      "ocrSha256": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 0,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [],
+      "excludedRows": [],
+      "warnings": [],
+      "ocrLatencyMs": 9532.419374999998,
+      "tableLatencyMs": 0.00008399999933317304,
+      "latencyMs": 9532.419458999997
+    },
+    {
+      "id": 215,
+      "sampleSplit": "train",
+      "variant": "rotated90",
+      "partition": "heldOut",
+      "imageSha256": "77212677f0b895b7b8f40f4106919abe9f812647569dd000cdb45e65807afd48",
+      "ocr": {
+        "characters": 148,
+        "words": 29,
+        "charErrors": 29,
+        "wordErrors": 13,
+        "cer": 0.19594594594594594,
+        "wer": 0.4482758620689655
+      },
+      "ocrSha256": "d938c9b51f09d75218cfedb61b06a86330f4aaafbb80c4b6c1d768ec64f82c5f",
+      "rotationDegrees": 270,
+      "confidence": 46,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 3,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "a Apply Amount",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 0,
+          "evidence": {
+            "page": 1,
+            "text": "a | Apply Amount 00,000 §",
+            "bbox": {
+              "x0": 0,
+              "y0": 1195,
+              "x1": 1038,
+              "y1": 1275
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Changing",
+          "quantity": 4,
+          "unitPrice": null,
+          "lineTotal": 26000,
+          "evidence": {
+            "page": 1,
+            "text": "4 Changing 26,000",
+            "bbox": {
+              "x0": 5,
+              "y0": 1233,
+              "x1": 955,
+              "y1": 1328
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "o in, LTR",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 4,
+          "evidence": {
+            "page": 1,
+            "text": "“ o in, LTR 4 : rss | Er",
+            "bbox": {
+              "x0": 12,
+              "y0": 1483,
+              "x1": 1059,
+              "y1": 1600
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3678.3810829999857,
+      "tableLatencyMs": 0.34041599999181926,
+      "latencyMs": 3678.7214989999775
+    },
+    {
+      "id": 215,
+      "sampleSplit": "train",
+      "variant": "skew7",
+      "partition": "heldOut",
+      "imageSha256": "f5e6ed13ed800a255bc785f81d805d02b77b84c21251feb71fa742180d9cc2f0",
+      "ocr": {
+        "characters": 148,
+        "words": 29,
+        "charErrors": 60,
+        "wordErrors": 21,
+        "cer": 0.40540540540540543,
+        "wer": 0.7241379310344828
+      },
+      "ocrSha256": "ec780a4d0551500e0e99ded01e5f2f6a83c2a3fdde4cbdf189f8ceba47bcf721",
+      "rotationDegrees": -7,
+      "confidence": 40,
+      "error": null,
+      "ocrProvenance": {
+        "kind": "fresh-ocr"
+      },
+      "mode": "improved",
+      "table": {
+        "expectedRows": 3,
+        "predictedRows": 2,
+        "exactRows": 0,
+        "exactCells": 0,
+        "expectedCells": 6,
+        "rowPrecision": 0,
+        "rowRecall": 0,
+        "cellAccuracy": 0
+      },
+      "predicted": [
+        {
+          "description": "7 Apply Amount",
+          "quantity": 2,
+          "unitPrice": null,
+          "lineTotal": 100000,
+          "evidence": {
+            "page": 1,
+            "text": "2 7 | Apply Amount 100,000",
+            "bbox": {
+              "x0": 229,
+              "y0": 1555,
+              "x1": 1357,
+              "y1": 1627
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        },
+        {
+          "description": "Aq Changing",
+          "quantity": null,
+          "unitPrice": null,
+          "lineTotal": 26000,
+          "evidence": {
+            "page": 1,
+            "text": "Aq | Changing 26,000 i",
+            "bbox": {
+              "x0": 242,
+              "y0": 1619,
+              "x1": 1459,
+              "y1": 1690
+            },
+            "coordinateSpace": "normalized-image"
+          }
+        }
+      ],
+      "excludedRows": [],
+      "warnings": [
+        "Receipt rows reconstructed from OCR evidence; verify missing values, modifiers and wrapped text"
+      ],
+      "ocrLatencyMs": 3670.473707999976,
+      "tableLatencyMs": 0.40483399998629466,
+      "latencyMs": 3670.878541999962
+    }
+  ]
+}

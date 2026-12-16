@@ -1,0 +1,22 @@
+{
+  "dataset": "CORD v2",
+  "development": {
+    "split": "validation",
+    "offset": 0,
+    "length": 50
+  },
+  "heldOut": {
+    "split": "test",
+    "offset": 10,
+    "length": 50
+  },
+  "excluded": "Test indices 0–9 were previously inspected and are excluded from the expanded evaluation.",
+  "frozenBeforeHeldOutDownload": "2026-12-14T14:29:05.636Z",
+  "inferenceHashes": {
+    "server/services/receipt.service.js": "495b281354d89f4eee921253033fb93a1e51af18cb75333c86b6566e183620f8",
+    "server/services/money.service.js": "59974e2c62dac850bd6e5f1d4f14dbe8596e4ee4824f4fe864d93175d40ff21c",
+    "server/services/layout.service.js": "2e64c64cb6b7e75e19ad01286c25a8830b0e0c328fdfa898c91dc90bb82c509d",
+    "server/services/tables.service.js": "4bc1fdab7bbd1c6542cb897eddc8eb96490e03afedb7b17b553fc15ed3a2f53b",
+    "evaluation/receipt-benchmark.js": "8515d91df467aa5a1845e02975609cae60e19cc0fb645b52833b047fa4f25066"
+  }
+}

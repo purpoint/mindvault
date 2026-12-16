@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-14T15:45:41.842Z",
+  "dataset": "Three synthetic raster paths derived from the same invoice image; not independent documents",
+  "results": [
+    {
+      "file": "invoice-scan.png",
+      "page": 0,
+      "method": "ocr",
+      "cer": 0,
+      "wer": 0,
+      "latencyMs": 894.442416,
+      "expectedCharacters": 43,
+      "expectedWords": 6,
+      "error": null
+    },
+    {
+      "file": "invoice-scan.pdf",
+      "page": 0,
+      "method": "ocr",
+      "cer": 0,
+      "wer": 0,
+      "latencyMs": 1044.730458,
+      "expectedCharacters": 43,
+      "expectedWords": 6,
+      "error": null
+    },
+    {
+      "file": "mixed.pdf",
+      "page": 1,
+      "method": "ocr",
+      "cer": 0,
+      "wer": 0,
+      "latencyMs": 1197.277125,
+      "expectedCharacters": 43,
+      "expectedWords": 6,
+      "error": null
+    }
+  ]
+}

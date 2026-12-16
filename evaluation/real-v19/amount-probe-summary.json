@@ -1,0 +1,62 @@
+{
+  "scope": "Original126 development receipts, before v18 held-out promotion. Amount-only experimental probe on already-recorded Tesseract strips; no fresh data consumed.",
+  "gains": [
+    {
+      "id": 52,
+      "split": "validation",
+      "variant": "noise",
+      "rows": 1,
+      "cells": 2
+    },
+    {
+      "id": 52,
+      "split": "validation",
+      "variant": "rotated90",
+      "rows": 1,
+      "cells": 1
+    },
+    {
+      "id": 85,
+      "split": "validation",
+      "variant": "original",
+      "rows": 1,
+      "cells": 1
+    },
+    {
+      "id": 768,
+      "split": "train",
+      "variant": "rotated90",
+      "rows": 1,
+      "cells": 2
+    },
+    {
+      "id": 768,
+      "split": "train",
+      "variant": "skew7",
+      "rows": 1,
+      "cells": 2
+    },
+    {
+      "id": 776,
+      "split": "train",
+      "variant": "skew7",
+      "rows": 1,
+      "cells": 1
+    },
+    {
+      "id": 779,
+      "split": "train",
+      "variant": "noise",
+      "rows": 1,
+      "cells": 1
+    },
+    {
+      "id": 797,
+      "split": "train",
+      "variant": "rotated90",
+      "rows": 1,
+      "cells": 1
+    }
+  ],
+  "method": "Not the final neural-reader candidate"
+}

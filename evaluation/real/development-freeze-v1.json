@@ -1,0 +1,22 @@
+{
+  "frozenAt": "2026-12-14T14:47:50.792Z",
+  "development": "CORD validation 50–57, inspected for development",
+  "heldOut": "CORD test 60–67; not acquired or inspected before this freeze",
+  "variants": [
+    "original",
+    "noise",
+    "rotated90",
+    "skew7"
+  ],
+  "inferenceHashes": {
+    "server/services/ocr.service.js": "7ddbfa142e7904c58b318a508aa90ab1c92c0af8b60bb2d44f509c1a1a853a66",
+    "server/services/ocr-rows.service.js": "ded8eae025b65b809298a5f69843e7487beb8855e448b280e2daa8eff1082525",
+    "server/services/receipt-table.service.js": "f4ed4dd160a8ff3f3502ee84fd734c469cae719cdf81fa9b2e1594a90e506b4f",
+    "server/services/tables.service.js": "f3edeb6b96565f3970d57bf21fa4ae6c3841b152b6e9e5865bc50a13921b4510",
+    "server/services/layout.service.js": "2e64c64cb6b7e75e19ad01286c25a8830b0e0c328fdfa898c91dc90bb82c509d",
+    "server/services/money.service.js": "59974e2c62dac850bd6e5f1d4f14dbe8596e4ee4824f4fe864d93175d40ff21c",
+    "server/services/intelligence.service.js": "39b60ccaf7fd99512749134d1c6246e6bff5d104e2cb8bf2a7b06c15a8d020fe",
+    "evaluation/real/metrics.js": "78afe8b94f0cb23d63f395e29fc5968b1ebf24c07b6aeb4c3de206c84b7c666c",
+    "evaluation/real/variants.js": "c548f27170f775c73c716757c4e519c9d0d573d54bdf35f0d485c32c46b7e4c0"
+  }
+}

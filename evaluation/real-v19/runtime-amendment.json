@@ -1,0 +1,7 @@
+{
+  "reason": "Remote Node22 CI exposed a helper-exit race during asynchronous preview preparation. The production reader now rechecks availability after writing the preview and before queuing the request, returning baseline fallback immediately rather than waiting for its deadline.",
+  "scope": "Runtime orchestration only; successful recognition, model configuration, inference selection, scoring, data partitions and all recorded predictions/metrics are unchanged. The original frozen evaluator remains byte-identical.",
+  "timing": "After held-out scoring, while validating remote integration; not an accuracy-tuning change.",
+  "frozenReaderSha256": "eb3ce5a3dc0e67b0cdfd55990e11f942b7b1cdf6ec1eb76d90df1a3f869cbd8d",
+  "productionReaderSha256": "68975f3254f9cc2253a854465ebc4c299e677a04180caf15c386c3c5b65be2f0"
+}

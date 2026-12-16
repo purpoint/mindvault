@@ -1,0 +1,5 @@
+{
+  "status": "not-accepted",
+  "reason": "Held-out noisy precision2/14 (14.3%) unchanged, along with recall, cells and rejections. Primary strict improvement failed.",
+  "nextDevelopment": "Train0\u201315 promoted to development; next uninspected shard train200\u2013215."
+}

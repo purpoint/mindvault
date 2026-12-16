@@ -1,0 +1,21 @@
+{
+  "frozenAt": "2026-12-16",
+  "development": "122 previously inspected CORD receipts: v9 development90 + v9 held-out32 promoted after rejection",
+  "heldOut": "train600-631, unseen before this freeze",
+  "primary": "strict noisy exact-row precision increase in both partitions",
+  "safeguards": "No per-case exact-row or cell loss, no extra OCR rejection, no aggregate or variant precision/recall/cell regression",
+  "hashes": {
+    "evaluation/real-v10/financial.js": "4d7c0bd5f30a015a63301ad3259706db2f0c918b37a8c8fb602b9d61d05c6a3c",
+    "evaluation/real-v10/development.js": "7239995f568cd89e4ef5ac678e8f4fbf958e43d4cd890c3baa54c3f9e991d225",
+    "evaluation/real-v10/acquire.js": "6027a180414e7df5234fc7beaad8d7d692b39d0497f698d27ee8db58d106bb81",
+    "evaluation/real-v10/acquire-parquet.py": "d4c8a3af5716a81ad08d01b7ee7e8b8792f0cde8e5bb8d93b18570b79546dd21",
+    "evaluation/real-v10/runner.js": "a9ab0b72151d6c1f4f27f8f591d1ec4afc09e186ff410f320a805b5f99992406",
+    "evaluation/real-v10/parquet-source.json": "3ec8a60d55a3b4ca758b76998428fa0781ba94b64ca09984aee7a3c8f00785e7",
+    "evaluation/real-v9/wordjoin.js": "78b7a2649808227ba530727a94925aa7e24cc4f3420611d207e4a2e869a258a5",
+    "evaluation/real-v8/metrics.js": "78afe8b94f0cb23d63f395e29fc5968b1ebf24c07b6aeb4c3de206c84b7c666c",
+    "evaluation/real-v8/variants.js": "c548f27170f775c73c716757c4e519c9d0d573d54bdf35f0d485c32c46b7e4c0",
+    "evaluation/real-v8/frozen-code/server/services/ocr.service.js": "b1c87777a35ec4a73de0c7d909f1bdf5193d572c7df285862523127931a72317",
+    "evaluation/real-v8/frozen-code/server/services/tables.service.js": "bed79ab75549f0773528a2e960f8bcd5fc71eb459ee26ab32db5452d01ebc560",
+    "evaluation/baselines/image-v8/tables.service.js": "6dfb12cc4cc23a65b85b9851ffb0f8e95ff0c794904ffd2bce07b1f43ab47fbc"
+  }
+}

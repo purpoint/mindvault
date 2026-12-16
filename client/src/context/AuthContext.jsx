@@ -1,39 +1,26 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { useState } from 'react'
+import { AuthContext } from './auth-context'
 
-const AuthContext = createContext(null)
+function clearChatCache() {
+  Object.keys(localStorage).filter(key=>key==='mindvault_chat_history'||key.startsWith('mindvault_chat_history:')).forEach(key=>localStorage.removeItem(key))
+}
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
-  const [token, setToken] = useState(localStorage.getItem('token'))
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const savedUser = localStorage.getItem('user')
-    if (savedUser && token) {
-      setUser(JSON.parse(savedUser))
-    }
-    setLoading(false)
-  }, [])
-
+  const [user, setUser] = useState(() => {
+    try { return localStorage.getItem('token') ? JSON.parse(localStorage.getItem('user')) : null }
+    catch { return null }
+  })
+  const [token, setToken] = useState(() => localStorage.getItem('token'))
   const login = (userData, userToken) => {
-    setUser(userData)
-    setToken(userToken)
+    clearChatCache()
+    setUser(userData); setToken(userToken)
     localStorage.setItem('token', userToken)
     localStorage.setItem('user', JSON.stringify(userData))
   }
-
   const logout = () => {
-    setUser(null)
-    setToken(null)
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
+    clearChatCache()
+    setUser(null); setToken(null)
+    localStorage.removeItem('token'); localStorage.removeItem('user')
   }
-
-  return (
-    <AuthContext.Provider value={{ user, token, login, logout, loading }}>
-      {children}
-    </AuthContext.Provider>
-  )
+  return <AuthContext.Provider value={{ user, token, login, logout, loading:false }}>{children}</AuthContext.Provider>
 }
-
-export const useAuth = () => useContext(AuthContext)

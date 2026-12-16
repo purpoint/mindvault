@@ -1,0 +1,8 @@
+{
+  "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/main/data/train-00002-of-00004-688fe1305a55e5cc.parquet",
+  "size": 443802181,
+  "sha256": "591e2db8fe8b1d364b054f46e8c375b7f00e72578914ba46a573b6858162cab2",
+  "globalOffset": 400,
+  "selectedRows": "train400\u2013431",
+  "inspection": "Only path and size listed before inference freeze; no image or annotation decoded. Dataset viewer returned HTTP 422; acquisition uses the public Parquet shard."
+}

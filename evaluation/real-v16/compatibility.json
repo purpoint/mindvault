@@ -1,0 +1,30 @@
+{
+  "status": "aborted-before-freeze",
+  "freshDataDecoded": false,
+  "developmentCompleted": false,
+  "observations": [
+    {
+      "helper": "previous CPU-only Vision",
+      "fixture": "server/tests/fixtures/invoice-scan.png",
+      "timeoutMs": 5000,
+      "signal": "SIGTERM",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "helper": "language correction",
+      "timeoutMs": 20000,
+      "signal": "SIGTERM",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "helper": "explicit modern CPU device",
+      "timeoutMs": 10000,
+      "signal": "SIGTERM",
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "cause": "undetermined; local Vision requests stalled; not attributed to a specific OS service"
+}

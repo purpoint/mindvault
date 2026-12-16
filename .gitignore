@@ -4,3 +4,11 @@ client/dist/
 server/uploads/
 *.log
 .DS_Store
+UPGRADE_REPORT.md
+*.traineddata
+evaluation/.cache/
+client/test-results/
+client/playwright-report/
+evaluation/real-v17/heldOut-shard*.json
+server/ocr-models/
+server/.neural-ocr-env/

@@ -1,0 +1,47 @@
+{
+  "frozenAt": "2026-12-14T20:10:29.780Z",
+  "development": "74 receipts: previous58 plus explicitly promoted train0–15 after neutral iteration7",
+  "heldOut": "Fresh train200–215; opaque second Parquet shard cached beforehand, no image/annotation rows decoded or inspected before freeze; entire train200–399 excluded from future fresh cohorts",
+  "baselineCommit": "47264d4",
+  "sharedOcr": true,
+  "primaryMetric": "Strict noisy exact row precision improvement on both partitions",
+  "acceptance": "No per-case exact-row/cell loss, no extra OCR rejections or aggregate precision/recall/cell regression. All per-variant regressions reported.",
+  "variants": [
+    "original",
+    "noise",
+    "rotated90",
+    "skew7"
+  ],
+  "inferenceHashes": {
+    "server/services/ocr.service.js": "b1c87777a35ec4a73de0c7d909f1bdf5193d572c7df285862523127931a72317",
+    "server/services/ocr-rows.service.js": "1b28ee5cb83e448e071c2e6c53c3a188c0556c337a8e5d4b7b1a0b2d3e6b38c5",
+    "server/services/receipt-table.service.js": "2c38b30c8f6a5bb0a90ce8ff4ce5f3efda9c64810931f812902b117991d03b08",
+    "server/services/tables.service.js": "bed79ab75549f0773528a2e960f8bcd5fc71eb459ee26ab32db5452d01ebc560",
+    "server/services/layout.service.js": "2e64c64cb6b7e75e19ad01286c25a8830b0e0c328fdfa898c91dc90bb82c509d",
+    "server/services/money.service.js": "59974e2c62dac850bd6e5f1d4f14dbe8596e4ee4824f4fe864d93175d40ff21c",
+    "server/services/intelligence.service.js": "39b60ccaf7fd99512749134d1c6246e6bff5d104e2cb8bf2a7b06c15a8d020fe",
+    "server/services/receipt-precision.service.js": "50ae15acadd2f11460659821ef5eb20260f2f2b55ff088fdff8b37eda09a2b98",
+    "server/services/receipt-evidence.service.js": "7cd9afe26940f0c86a18be8b80bebd7a2572c2978cdd460b7a9878218304e31f",
+    "server/services/receipt-columns.service.js": "2af49507fef47645250651dbcbee0b3514c03d2c7876a7715c5330d33e7dc53f",
+    "server/services/receipt-punctuation.service.js": "395312397c402fa1ab781749e8766adc1224e680f1d33cb76d720e322f304492",
+    "server/services/receipt-continuation.service.js": "69bd12e28cf913c71337f5b39865c9932fd7bfaee997bcea2048f60c68397ca8",
+    "evaluation/real-v8/run.js": "b0e7214a597ff0355250e02bfb0ad0acc15e8b243637527247de6bf4ff00affb",
+    "evaluation/real-v8/metrics.js": "78afe8b94f0cb23d63f395e29fc5968b1ebf24c07b6aeb4c3de206c84b7c666c",
+    "evaluation/real-v8/variants.js": "c548f27170f775c73c716757c4e519c9d0d573d54bdf35f0d485c32c46b7e4c0",
+    "evaluation/real-v8/acquire.js": "6046afbf5abd8df62bcedb64f0f899feabfda7177c332515e2c5ef277feb2597",
+    "evaluation/real-v8/acquire-parquet.py": "711291053e125bc60f2fd2bc7d49c74db197f04ae7cdd32dfc59f375102f4250",
+    "evaluation/real-v8/parquet-source.json": "ec124c3d99f5dc8ae97e1f8bf8ee23bc5e19ea95ecc3eae96eae5ffda7f567a1",
+    "evaluation/real-v8/development.json": "fea506c8fe751bb5db4f22314f731a93e66bd0560e6209046399d0596c678118",
+    "evaluation/real-v8/development-ocr-inputs.json": "94d8001c8f03f483fae9425a935410e5127c32523ad27006e9bc1996862cffbc"
+  },
+  "baselineHashes": {
+    "evaluation/baselines/image-v8/layout.service.js": "2e64c64cb6b7e75e19ad01286c25a8830b0e0c328fdfa898c91dc90bb82c509d",
+    "evaluation/baselines/image-v8/money.service.js": "59974e2c62dac850bd6e5f1d4f14dbe8596e4ee4824f4fe864d93175d40ff21c",
+    "evaluation/baselines/image-v8/ocr-rows.service.js": "1b28ee5cb83e448e071c2e6c53c3a188c0556c337a8e5d4b7b1a0b2d3e6b38c5",
+    "evaluation/baselines/image-v8/ocr.service.js": "b1c87777a35ec4a73de0c7d909f1bdf5193d572c7df285862523127931a72317",
+    "evaluation/baselines/image-v8/receipt-evidence.service.js": "7cd9afe26940f0c86a18be8b80bebd7a2572c2978cdd460b7a9878218304e31f",
+    "evaluation/baselines/image-v8/receipt-precision.service.js": "50ae15acadd2f11460659821ef5eb20260f2f2b55ff088fdff8b37eda09a2b98",
+    "evaluation/baselines/image-v8/receipt-table.service.js": "2c38b30c8f6a5bb0a90ce8ff4ce5f3efda9c64810931f812902b117991d03b08",
+    "evaluation/baselines/image-v8/tables.service.js": "6dfb12cc4cc23a65b85b9851ffb0f8e95ff0c794904ffd2bce07b1f43ab47fbc"
+  }
+}

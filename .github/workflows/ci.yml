@@ -1,0 +1,112 @@
+name: CI
+on:
+  push:
+    branches: [main, feature/document-intelligence-upgrade]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      real_images:
+        description: 'Redownload and rerun the bounded public receipt image experiment'
+        type: boolean
+        default: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+    strategy:
+      matrix:
+        node: ['22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+      - run: npm ci
+        working-directory: server
+      - run: npm test
+        working-directory: server
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr libleptonica-dev cmake pkg-config
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: evaluation/real-v19/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/mindvault-tesseract-5.5.5
+          key: tesseract-5.5.5-b02cf6f37c-${{ runner.os }}-${{ runner.arch }}-v1
+      - run: bash evaluation/build-native-ci.sh
+      - run: "python -m pip install --only-binary=:all: -r evaluation/real-v19/requirements.txt"
+      - run: node evaluation/real-v17/acquire-models.js
+      - run: node evaluation/real-v19/acquire-models.js
+      - run: npm test
+        working-directory: server
+        env:
+          RUN_NATIVE_OCR_TESTS: '1'
+          RUN_NEURAL_OCR_TESTS: '1'
+          QUEUE_TEST_URI: mongodb://127.0.0.1:27017/mindvault_ci
+          RUN_OCR_TESTS: '1'
+          RUN_EMBEDDING_TESTS: '1'
+      - run: node evaluation/real/check.js
+      - run: node evaluation/real-v2/check.js
+      - run: node evaluation/real-v3/check.js
+      - run: node evaluation/real-v4/check.js
+      - run: node evaluation/real-v5/check.js
+      - run: node evaluation/real-v6/check.js
+      - run: node evaluation/real-v7/check.js
+      - run: node evaluation/real-v8/check.js
+      - run: node evaluation/real-v9/check.js
+      - run: node evaluation/real-v10/check.js
+      - run: node evaluation/real-v11/check.js
+      - run: node evaluation/real-v12/check.js
+      - run: node evaluation/real-v13/check.js
+      - run: node evaluation/real-v14/check.js
+      - run: node evaluation/real-v15/check.js
+      - run: node evaluation/real-v17/check.js
+      - run: node evaluation/real-v18/check.js
+      - run: node evaluation/real-v19/check.js
+      - run: node --test evaluation/tests/*.test.js
+        env:
+          RUN_NATIVE_OCR_TESTS: '1'
+          RUN_NEURAL_OCR_TESTS: '1'
+      - if: github.event_name == 'workflow_dispatch' && inputs.real_images
+        run: |
+          python3 -m pip install -r evaluation/real-v8/requirements.txt
+          node evaluation/real-v8/acquire.js development
+          node evaluation/real-v8/acquire.js heldOut
+          node evaluation/real-v8/run.js development
+          node evaluation/real-v8/run.js heldOut
+          node evaluation/real-v8/report.js
+          node evaluation/real-v8/check.js
+      - run: node evaluation/run-public.js
+      - run: node evaluation/run.js
+      - run: node evaluation/run-ocr.js
+      - run: node evaluation/run-tables.js
+      - run: node -e "const r=require('./evaluation/table-results.json'); if(Object.values(r.partitions).some(p=>p.failures || p.rowRecall<1)) process.exit(1)"
+      - run: node -e "const t=require('./evaluation/results.json'),o=require('./evaluation/ocr-results.json'); if(t.development.documents+t.heldOut.documents!==120 || o.results.length!==3 || o.results.some(r=>r.error)) process.exit(1)"
+      - run: npm ci
+        working-directory: client
+      - run: npm run lint
+        working-directory: client
+      - run: npm test
+        working-directory: client
+      - run: npx playwright install --with-deps chromium
+        working-directory: client
+      - run: npm run test:e2e
+        working-directory: client
+        env:
+          E2E_MONGO_URI: mongodb://127.0.0.1:27017/mindvault_e2e_ci
+          E2E_NEURAL_OCR: '1'
+      - run: npm run build
+        working-directory: client
+      - run: npm audit --audit-level=high
+        working-directory: client
+      - run: npm audit --audit-level=high
+        working-directory: server
