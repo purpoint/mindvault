@@ -4,6 +4,12 @@ Ask a question about a PDF and see the passages used to answer it.
 
 **[Try the guest demo](https://mindvault-pink.vercel.app/demo)** · [Open your own vault](https://mindvault-pink.vercel.app/)
 
+## Receipt OCR demo
+
+This 14-second recording from the document intelligence feature branch shows a receipt upload, the extracted line items, and the matching row highlighted on the source receipt.
+
+![MindVault demo showing a receipt upload, the extracted Paper and Folders line items, and the Folders row highlighted on the source receipt](docs/media/receipt-ocr-demo.gif)
+
 ## Try the workshop guide
 
 Open the guest demo and ask **What should I bring?** The answer quotes the equipment list and links to page 1 of the [sample PDF](client/public/samples/atlas-workshop.pdf). You can also ask about the schedule, lunch, or guest Wi-Fi. The demo searches a small set of prepared passages in your browser and needs no account or API key.
